@@ -1,3 +1,26 @@
+ï»¿(*
+MIT License
+
+Copyright (c) 2026 by.LaoZhang qq600585
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*)
 {
  * ============================================================================
  * Z.Cipher.imp_TLBC.inc
@@ -6,7 +29,7 @@
  *
  * Bug fixes applied (FPC -O2 optimization safety):
  *
- *   1. CRITICAL ¡ª EncryptLBC read the per-round subkey through
+ *   1. CRITICAL â€” EncryptLBC read the per-round subkey through
  *      "TBCHalfBlock(Context.SubKeys64[R])[0]" and "[1]". SubKeys64[R] is
  *      a TKey64 (array [0 .. 7] of Byte), which only carries a 1-byte
  *      alignment guarantee; casting it to TBCHalfBlock (array [0 .. 1] of
@@ -17,20 +40,20 @@
  *      local, naturally aligned "keyHalf: TBCHalfBlock" via CopyPtr at
  *      the top of each round.
  *
- *   2. SEVERE ¡ª InitEncryptLBC accepted an odd "Rounds" value after the
+ *   2. SEVERE â€” InitEncryptLBC accepted an odd "Rounds" value after the
  *      "[4 .. 16]" clamp; because subkeys are stored as pairs of TKey64
  *      (8-byte) entries, an odd round count leaves the final pair
  *      un-reversed in the decrypt path and breaks the symmetry between
  *      EncryptLBC and the decrypt-side key schedule. FIXED by rounding
  *      up to the nearest even value and re-clamping.
  *
- *   3. SEVERE ¡ª the local "Temp: TDCPTFSubKeys" used during the key-
+ *   3. SEVERE â€” the local "Temp: TDCPTFSubKeys" used during the key-
  *      schedule reversal was an uninitialized variant record. Although
  *      the code path always writes before reading, under FPC -O2 the
  *      compiler may reuse registers / stack slots across the two loops.
  *      FIXED with an explicit FillPtr at entry and at exit.
  *
- *   4. SEVERE ¡ª InitEncryptLBC accessed the key bytes through an
+ *   4. SEVERE â€” InitEncryptLBC accessed the key bytes through an
  *      unbounded "PDWordArray" cast ("KeyArray := @key"). That relies on
  *      alignment assumptions that FPC -O2 may change on some targets.
  *      FIXED by copying the 16 key bytes into a local "array [0 .. 3] of

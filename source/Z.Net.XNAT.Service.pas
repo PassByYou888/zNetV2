@@ -1205,7 +1205,7 @@ begin
       if MODEL = TXNAT_PHYSICS_MODEL.XNAT_PHYSICS_SERVICE then
           FPhysicsEngine := TXPhysicsServer.Create
       else
-          FPhysicsEngine := TXPhysicsClient.Create;
+          FPhysicsEngine := XNAT_PhysicsClientClass.Create;
     end;
 
   FPhysicsEngine.UserSpecialClass := TPhysicsEngine_Special;
@@ -1295,4 +1295,3 @@ begin
 end;
 
 end.
- 

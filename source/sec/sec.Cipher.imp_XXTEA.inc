@@ -1,3 +1,26 @@
+ï»¿(*
+MIT License
+
+Copyright (c) 2026 by.LaoZhang qq600585
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*)
 {
  * ============================================================================
  * Z.Cipher.imp_XXTEA.inc
@@ -7,7 +30,7 @@
  *
  * Bug fixes applied (FPC -O2 optimization safety):
  *
- *   1. CRITICAL ¡ª the original code performed every 4-byte read/write on
+ *   1. CRITICAL â€” the original code performed every 4-byte read/write on
  *      the key and block through "PDWordArray(@key[0])" and
  *      "PDWordArray(@Block[0])" casts. TKey128 and TXXTEABlock are both
  *      declared as "array [0 .. N] of Byte", which in Pascal only carries

@@ -1,3 +1,26 @@
+ï»¿(*
+MIT License
+
+Copyright (c) 2026 by.LaoZhang qq600585
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*)
 (*
  * ============================================================================
  * Z.Cipher.imp_QuantumCryptography.inc
@@ -7,7 +30,7 @@
  * Bug fixes applied (FPC -O2 optimization safety):
  *   1. GenerateQuantumCryptographyPassword:
  *      empty "passwd" made "buff" a zero-length TBytes, and @buff[0] was
- *      dereferenced regardless ¡ª out-of-bounds access. Now we pass a dummy
+ *      dereferenced regardless â€” out-of-bounds access. Now we pass a dummy
  *      one-byte buffer with BufSize = 0 when the input is empty.
  *   2. CompareQuantumCryptographyPassword:
  *      same empty-input hazard as (1). Fixed with the same dummy-pointer
@@ -138,7 +161,7 @@ var
   pData: PByte;
   nSize: NativeInt;
 begin
-  { FIX: guard nil streams ¡ª previously this would raise an AV. }
+  { FIX: guard nil streams â€” previously this would raise an AV. }
   if (input = nil) or (output = nil) then
       Exit;
 

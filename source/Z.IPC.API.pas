@@ -972,4 +972,3 @@ finalization
   DisposeObjectAndNil(IPC_Status_Critical);
 
 end.
- 

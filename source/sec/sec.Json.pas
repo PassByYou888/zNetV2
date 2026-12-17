@@ -1105,14 +1105,25 @@ function TZ_JsonObject.Parae(buff: TBytes): boolean;
 var
   m64: TMS64;
 begin
+  (* An empty buffer is not a JSON document. Bail out before touching
+     @buff[0] on a zero-length dynamic array (undefined) and before reporting
+     success for a document that was never parsed. *)
+  if length(buff) = 0 then
+      Exit(False);
+
+  Result := False;
+  m64 := TMS64.Create;
   try
-    m64 := TMS64.Create;
-    m64.Mapping(@buff[0], length(buff));
-    LoadFromStream(m64);
-    disposeObject(m64);
-    Result := True;
-  except
-      Result := False;
+    try
+      m64.Mapping(@buff[0], length(buff));
+      LoadFromStream(m64);
+      Result := True;
+    except
+      { Malformed payload: report failure. The stream is released by the
+        finally block below; the previous version leaked it on this path. }
+    end;
+  finally
+      disposeObject(m64);
   end;
 end;
 
@@ -1184,7 +1195,19 @@ begin
 {$ENDIF FPC}
     Result := True;
   except
-      Result := False;
+    { A rejected payload used to leave FInstance = NIL: line 1144 disposes the
+      tree BEFORE the parse, so the exception jumps straight into this handler
+      and every later member access (Count, S[], ToJSONString, SaveToStream)
+      dereferences nil and raises EAccessViolation. Measured on FPC 3.2.2:
+      a duplicate key, a truncated object and plain text all produced
+      "Count -> raised EAccessViolation".
+      Rebuild an empty instance so that a failed parse leaves an EMPTY but
+      USABLE object. Callers still have to honour the boolean result, because
+      an empty object is indistinguishable from a document whose text really was
+      an empty object literal. }
+    Result := False;
+    if FInstance = nil then
+        FInstance := TZ_Instance_JsonObject.Create;
   end;
 end;
 

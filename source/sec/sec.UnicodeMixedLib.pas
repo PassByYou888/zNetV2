@@ -85,7 +85,7 @@ uses
   sec.FPC.GenericList,
 {$IFDEF MSWINDOWS} Windows, {$ENDIF MSWINDOWS}
 {$ELSE FPC}
-{$IFDEF MSWINDOWS} Windows, {$ENDIF MSWINDOWS}
+  {$IFDEF MSWINDOWS} Winapi.Windows, {$ENDIF MSWINDOWS}
   System.IOUtils,
 {$ENDIF FPC}
   SysUtils, Types, Math, Variants,
@@ -409,6 +409,9 @@ function umlFileCreate(const FileName: TPascalString; var IOHnd: TIOHnd): Boolea
 function umlFileOpen(const FileName: TPascalString; var IOHnd: TIOHnd; OnlyRead_: Boolean): Boolean; { Open an existing file on disk, optionally read-only. }
 function umlFileClose(var IOHnd: TIOHnd): Boolean; { Close the I/O handle and free the underlying stream if AutoFree is True. }
 function umlFileUpdate(var IOHnd: TIOHnd): Boolean; { Flush any pending writes and update the handle's Size and Position. }
+function umlStreamSyncHardware(stream: TCore_Stream): Boolean; { Push written data to the physical device (fpfsync / FlushFileBuffers). }
+function umlFileSyncHardware(const FileName_: SystemString): Boolean; { Same, for a file that is already closed. }
+var umlSyncHardware_Calls: Int64; { diagnostic: how many hardware syncs this process issued }
 function umlFileTest(var IOHnd: TIOHnd): Boolean; { Test if the handle is open and valid. }
 procedure umlResetPrepareRead(var IOHnd: TIOHnd); { Reset the read cache for the handle. }
 function umlFilePrepareRead(var IOHnd: TIOHnd; Size: Int64; var buff): Boolean; { Prepare to read Size bytes into buff, using read-ahead cache if possible. Returns True on success. }
@@ -2671,6 +2674,48 @@ begin
   Result := True;
 end;
 
+{$IFDEF FPC}{$IFDEF UNIX}
+function zdb_libc_fsync(fd: Integer): Integer; cdecl; external 'c' name 'fsync';
+{$ENDIF}{$ENDIF}
+
+function umlStreamSyncHardware(stream: TCore_Stream): Boolean;
+begin
+  inc(umlSyncHardware_Calls);
+  Result := False;
+  if stream = nil then
+      exit;
+  if not (stream is TCore_FileStream) then
+      exit;
+{$IFDEF MSWINDOWS}
+  Result := FlushFileBuffers(TCore_FileStream(stream).Handle);
+{$ELSE}
+  {$IFDEF FPC}
+  if TCore_FileStream(stream).Handle >= 0 then
+      Result := zdb_libc_fsync(Integer(TCore_FileStream(stream).Handle)) = 0;
+  {$ENDIF FPC}
+{$ENDIF MSWINDOWS}
+end;
+
+function umlFileSyncHardware(const FileName_: SystemString): Boolean;
+var
+  fs: TCore_FileStream;
+begin
+  Result := False;
+  if not umlFileExists(FileName_) then
+      exit;
+  fs := nil;
+  try
+      try
+          fs := TCore_FileStream.Create(FileName_, fmOpenReadWrite);
+      except
+          fs := TCore_FileStream.Create(FileName_, fmOpenRead);
+      end;
+      Result := umlStreamSyncHardware(fs);
+  finally
+      DisposeObject(fs);
+  end;
+end;
+
 function umlFileUpdate(var IOHnd: TIOHnd): Boolean;
 begin
   if (IOHnd.IsOpen = False) or (IOHnd.Handle = nil) then
@@ -2686,11 +2731,7 @@ begin
   if IOHnd.Handle is TSafe_Flush_Stream then
       TSafe_Flush_Stream(IOHnd.Handle).Flush
   else if IOHnd.Handle is TCore_FileStream then
-    begin
-{$IFDEF MSWINDOWS}
-      FlushFileBuffers(TCore_FileStream(IOHnd.Handle).Handle);
-{$ENDIF MSWINDOWS}
-    end;
+    umlStreamSyncHardware(IOHnd.Handle);
 
   IOHnd.ChangeFromWrite := False;
   Result := True;
@@ -2851,6 +2892,43 @@ begin
   Result := umlFileRead(IOHnd, Size, buff);
 end;
 
+var
+  umlIO_Trace_File: Text;
+  umlIO_Trace_State: Integer = 0;
+
+procedure umlIOTrace(const S: SystemString);
+var
+  fn: SystemString;
+begin
+  if umlIO_Trace_State = 0 then
+    begin
+      fn := GetEnvironmentVariable('ZDB2_IO_TRACE');
+      if fn = '' then
+          umlIO_Trace_State := 2
+      else
+        begin
+          AssignFile(umlIO_Trace_File, fn);
+          try
+            if FileExists(fn) then
+                Append(umlIO_Trace_File)
+            else
+                Rewrite(umlIO_Trace_File);
+            umlIO_Trace_State := 1;
+          except
+            umlIO_Trace_State := 2;
+          end;
+        end;
+    end;
+  if umlIO_Trace_State <> 1 then
+      exit;
+  try
+    WriteLn(umlIO_Trace_File, S);
+    Flush(umlIO_Trace_File);
+  except
+    umlIO_Trace_State := 2;
+  end;
+end;
+
 function umlFilePrepareWrite(var IOHnd: TIOHnd): Boolean;
 begin
   Result := True;
@@ -2866,6 +2944,8 @@ begin
     begin
       m64 := TMS64(IOHnd.Cache.PrepareWriteBuff);
       IOHnd.Cache.PrepareWriteBuff := nil;
+      if umlIO_Trace_State = 1 then
+          umlIOTrace(Format('flush ioh=%p at=%d size=%d', [@IOHnd, IOHnd.Handle.Position, m64.Size]));
       if IOHnd.Handle.Write(m64.Memory^, m64.Size) <> m64.Size then
         begin
           IOHnd.Return := C_FileWriteError;
@@ -2912,6 +2992,8 @@ begin
           Result := False;
           exit;
         end;
+      if umlIO_Trace_State = 1 then
+          umlIOTrace(Format('buffer ioh=%p pos=%d size=%d at=%d total=%d', [@IOHnd, IOHnd.Position, Size, IOHnd.Handle.Position, TMS64(IOHnd.Cache.PrepareWriteBuff).Size]));
 
       inc(IOHnd.Position, Size);
       if IOHnd.Position > IOHnd.Size then

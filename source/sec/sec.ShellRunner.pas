@@ -31,7 +31,7 @@ interface
 
 uses
   Classes, SysUtils, sec.ListEngine,
-{$IFDEF MSWINDOWS} Windows, {$ENDIF}
+{$IFDEF MSWINDOWS} {$IFDEF FPC}Windows{$ELSE}Winapi.Windows{$ENDIF}, {$ENDIF}
 {$IFDEF UNIX}{$IFNDEF ANDROID}{$IFNDEF IOS}
   BaseUnix, Unix, ctypes,
 {$ENDIF}{$ENDIF}{$ENDIF}

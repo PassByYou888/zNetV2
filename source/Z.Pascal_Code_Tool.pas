@@ -45,7 +45,7 @@ uses
 
 type
   TPascal_Keyword = (
-    kUnit, kProgram, kLibrary, kInterface, kUses, kType, kSet, kClass, KArray, kOf, kFunction, kProcedure, kConst, kVar, kRecord, kPacked, kInline,
+    kUnit, kProgram, kLibrary, kInterface, kUses, kType, kSet, kClass, KArray, kOf, kFunction, kProcedure, kConst, kVar, kResourcestring, kThreadVar, kRecord, kPacked, kInline,
     kExternal, kExternal_Name, kExternal_Index,
     kImplementation, kBegin, kEnd, kIn, kOut, kIf, kFor, kWhile, kRepeat, kUntil, kLabel, kContinue, kBreak, kCase,
     kForward, kEol,
@@ -161,6 +161,8 @@ const
     (key: kProcedure; Decl: 'Procedure'),
     (key: kConst; Decl: 'Const'),
     (key: kVar; Decl: 'var'),
+    (key: kResourcestring; Decl: 'resourcestring'),
+    (key: kThreadVar; Decl: 'threadvar'),
     (key: kRecord; Decl: 'record'),
     (key: kPacked; Decl: 'packed'),
     (key: kInline; Decl: 'inline'),
@@ -2938,4 +2940,3 @@ begin
 end;
 
 end.
- 

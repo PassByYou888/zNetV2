@@ -30,7 +30,7 @@ SOFTWARE.
   * unit manually implemented typed containers using pointers, virtual methods,
   * and extensive code duplication. It is considered "over-engineered" because
   * it provides separate hash table implementations for each key/value type
-  * combination (string¡úpointer, Int64¡úobject, UInt32¡úpointer, etc.).
+  * combination (stringï¿½ï¿½pointer, Int64ï¿½ï¿½object, UInt32ï¿½ï¿½pointer, etc.).
   *
   * With the introduction of generics in Delphi 2009 and FPC 2.2+, the
   * Z-framework has transitioned to generic collections (e.g., TDictionary,
@@ -7182,6 +7182,8 @@ var
   i: Integer;
   vl: TCore_List;
   TextValue: SystemString;
+  line_: TPascalString;
+  value_: TPascalString;
 begin
   if FStringList = nil then
       Exit;
@@ -7192,10 +7194,15 @@ begin
       begin
         TextValue := VToStr(PHashStringListData(PHashListData(vl[i])^.Data)^.V);
 
+        // Byte exact concatenation; see THashVariantTextStream.DataExport.
+        line_ := PHashListData(vl[i])^.OriginName;
         if TextValue <> '' then
-            TextList.Add((PHashListData(vl[i])^.OriginName + '=' + TextValue))
-        else
-            TextList.Add(PHashListData(vl[i])^.OriginName);
+          begin
+            line_.Append('=');
+            value_ := TextValue;
+            line_.Append(value_);
+          end;
+        TextList.Add(line_);
       end;
   DisposeObject(vl);
 end;
@@ -8330,6 +8337,8 @@ var
   i: Integer;
   vl: TCore_List;
   TextValue: SystemString;
+  line_: TPascalString;
+  value_: TPascalString;
 begin
   if FVariantList = nil then
       Exit;
@@ -8340,10 +8349,17 @@ begin
       begin
         TextValue := VToStr(PHashVariantListData(PHashListData(vl[i])^.Data)^.V);
 
+        // Concatenate bytes, never native strings: a UTF-8 tagged key added
+        // to a source literal is re-encoded to the system code page (CP936),
+        // which corrupts every non ASCII section/key name written to disk.
+        line_ := PHashListData(vl[i])^.OriginName;
         if TextValue <> '' then
-            TextList.Add((PHashListData(vl[i])^.OriginName + '=' + TextValue))
-        else
-            TextList.Add(PHashListData(vl[i])^.OriginName);
+          begin
+            line_.Append('=');
+            value_ := TextValue;
+            line_.Append(value_);
+          end;
+        TextList.Add(line_);
       end;
   DisposeObject(vl);
 end;
@@ -8618,16 +8634,22 @@ begin
 end;
 
 procedure TListString.SaveToStream(stream: TCore_Stream);
+const
+  CRLF_: array [0..1] of Byte = (13, 10);
 var
   i: Integer;
   n: TPascalString;
   b: TBytes;
 begin
+  // Same rule as TListPascalString.SaveToStream: copy the bytes, never build a
+  // SystemString concatenation with the CRLF literal, which re-encodes text.
   for i := 0 to FList.Count - 1 do
     begin
-      n.Text := PListStringData(FList[i])^.Data + #13#10;
+      n := PListStringData(FList[i])^.Data;
       b := n.Bytes;
-      stream.write(b[0], Length(b));
+      if Length(b) > 0 then
+          stream.write(b[0], Length(b));
+      stream.write(CRLF_[0], 2);
       n := '';
     end;
 end;
@@ -8657,16 +8679,52 @@ begin
 end;
 
 function TListPascalString.GetText: SystemString;
+{ * Joins all items with CR/LF.
+  * The previous implementation appended one item at a time, so every append
+  * copied the complete accumulated string and made this method quadratic in
+  * the total text size. Large VCL/RTL units (for example Vcl.Forms.pas)
+  * therefore spent seconds inside this getter. The buffer is now sized once
+  * and each line is copied directly into its final position. }
 var
-  i: Integer;
+  i, total, p, len: Integer;
+  ps: TPascalString;
 begin
-  Result := '';
+  total := 0;
   if Count > 0 then
     begin
-      Result := Items[0];
-      for i := 1 to Count - 1 do
-          Result := Result + #13#10 + Items[i];
+      for i := 0 to Count - 1 do
+          Inc(total, Items[i].Len);
+      Inc(total, 2 * (Count - 1));
     end;
+
+  if total <= 0 then
+      Exit('');
+
+  SetLength(Result, total);
+  p := 1;
+  for i := 0 to Count - 1 do
+    begin
+      ps := Items[i];
+      len := ps.Len;
+      if len > 0 then
+        begin
+          Move(ps.buff[0], Result[p], len * SizeOf(SystemChar));
+          Inc(p, len);
+        end;
+      if i < Count - 1 then
+        begin
+          Result[p] := #13;
+          Result[p + 1] := #10;
+          Inc(p, 2);
+        end;
+    end;
+{$IFDEF FPC}
+  // The result holds the raw item bytes, which are UTF-8 in this library.
+  // A freshly created AnsiString is tagged with DefaultSystemCodePage (CP936
+  // here), so any later comparison or conversion would decode it wrongly and
+  // turn "ç§‘æŠ€" into "??".  Declare the tag, do not convert.
+  SetCodePage(RawByteString(Result), CP_UTF8, False);
+{$ENDIF FPC}
 end;
 
 procedure TListPascalString.SetText(const Value: SystemString);
@@ -8770,7 +8828,11 @@ var
   p: PListPascalStringData;
 begin
   new(p);
-  p^.Data.Text := Value.Text;
+  // Route through the U -> P conversion operator so the stored item keeps the
+  // UTF-8 bytes.  "p^.Data.Text := Value.Text" flattened a wide string into the
+  // byte container with DefaultSystemCodePage (CP936 here), which turned every
+  // word produced by BigWord / WordPart into GBK and broke every later lookup.
+  p^.Data := TPascalString(Value);
   p^.Obj := nil;
   p^.hash := MakeHashPas(@p^.Data);
   Result := FList.Add(p);
@@ -8803,7 +8865,8 @@ var
   p: PListPascalStringData;
 begin
   new(p);
-  p^.Data.Text := Value.Text;
+  // Same reason as the single argument overload above: keep the UTF-8 bytes.
+  p^.Data := TPascalString(Value);
   p^.Obj := Obj;
   p^.hash := MakeHashPas(@p^.Data);
   Result := FList.Add(p);
@@ -9143,10 +9206,25 @@ procedure TListPascalString.LoadFromStream(stream: TCore_Stream);
 var
   bp: Int64;
   R: TStreamReader;
+{$IFDEF FPC}
+  bom: array [0 .. 2] of Byte;
+{$ENDIF FPC}
 begin
   Clear;
   bp := stream.Position;
 {$IFDEF FPC}
+  // FPC's streamex.TStreamReader is a pure byte reader: it has no encoding
+  // parameter and, unlike Delphi's TStreamReader(.., TEncoding.UTF8), it does
+  // NOT consume a UTF-8 BOM.  Every dictionary file in this library starts
+  // with EF BB BF, so the BOM must be skipped here; otherwise the first line
+  // keeps U+FEFF and every "first character" consumer (Z.FastGBK and all
+  // dictionary loaders) silently loses one entry.
+  if stream.Size - bp >= 3 then
+    begin
+      stream.Read(bom, 3);
+      if not ((bom[0] = $EF) and (bom[1] = $BB) and (bom[2] = $BF)) then
+          stream.Position := bp;
+    end;
   R := TStreamReader.Create(stream);
   while not R.Eof do
       Add(R.ReadLine);
@@ -9168,17 +9246,22 @@ begin
 end;
 
 procedure TListPascalString.SaveToStream(stream: TCore_Stream);
+const
+  CRLF_: array [0..1] of Byte = (13, 10);
 var
   i: Integer;
-  n: TPascalString;
   b: TBytes;
 begin
+  // Write the raw bytes of every entry followed by CRLF.  Building
+  // "Data.Text + #13#10" would concatenate a SystemString with a literal that
+  // carries the system code page, which silently re-encodes non-ASCII text
+  // (CP936 under a Chinese Windows) and corrupts the file.
   for i := 0 to FList.Count - 1 do
     begin
-      n := FList[i]^.Data.Text + #13#10;
-      b := n.Bytes;
-      stream.write(b[0], Length(b));
-      n := '';
+      b := FList[i]^.Data.Bytes;
+      if Length(b) > 0 then
+          stream.write(b[0], Length(b));
+      stream.write(CRLF_[0], 2);
     end;
 end;
 
@@ -9368,4 +9451,3 @@ begin
 end;
 
 end.
- 

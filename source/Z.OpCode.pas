@@ -1,4 +1,4 @@
-(*
+ï»¿(*
 MIT License
 
 Copyright (c) 2026 by.LaoZhang qq600585
@@ -183,7 +183,7 @@ type
     function DoSqrt(var OP_Param: TOpParam): Variant; // Sums all parameters and returns the square root.
     function DoSqr(var OP_Param: TOpParam): Variant; // Sums all parameters and returns the square.
     function DoTan(var OP_Param: TOpParam): Variant; // Sums all parameters and returns the tangent (radians).
-    function DoRound(var OP_Param: TOpParam): Variant; // Sums all parameters and rounds to the nearest integer (banker¡¯s rounding).
+    function DoRound(var OP_Param: TOpParam): Variant; // Sums all parameters and rounds to the nearest integer (bankerâ€™s rounding).
     function DoTrunc(var OP_Param: TOpParam): Variant; // Sums all parameters and truncates toward zero.
     function DoDeg(var OP_Param: TOpParam): Variant; // Sums all parameters and normalizes angle to [-180, 180] degrees.
     function DoPower(var OP_Param: TOpParam): Variant; // Raises first parameter to the power of second parameter (requires exactly 2 params).
@@ -3397,4 +3397,3 @@ DisposeObject(SystemOpRunTime);
 FreeOpRegClass;
 
 end.
- 

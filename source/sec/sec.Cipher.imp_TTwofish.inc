@@ -1,3 +1,26 @@
+ï»¿(*
+MIT License
+
+Copyright (c) 2026 by.LaoZhang qq600585
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*)
 {
  * ============================================================================
  * Z.Cipher.imp_TTwofish.inc
@@ -7,7 +30,7 @@
  *
  * Bug fixes applied (FPC -O2 optimization safety):
  *
- *   1. CRITICAL ¡ª InitKey used "Cnt := (Size shl 3 + 63) shr 6" to decide
+ *   1. CRITICAL â€” InitKey used "Cnt := (Size shl 3 + 63) shr 6" to decide
  *      how many SBoxKey entries to fill. For Size < 16 (key shorter than
  *      128 bits) Cnt < 2, so SBoxKey[1] was never written; however the
  *      subsequent TwofishCalculateSBoxes call always reads bytes 4..7 of
@@ -18,15 +41,15 @@
  *      FillPtr + CopyPtr, long keys are truncated, and the effective size
  *      is used for the KeyLen computation.
  *
- *   2. CRITICAL ¡ª KeyContext.KeyLen was computed from the raw Size before
+ *   2. CRITICAL â€” KeyContext.KeyLen was computed from the raw Size before
  *      clamping; with Size = 0, KeyLen became 0 while TwofishH still read
  *      L[0..7]. FIXED by deriving KeyLen from the effective size.
  *
- *   3. SEVERE ¡ª SBoxKey, KE, KO and ExpandedKey are now explicitly
+ *   3. SEVERE â€” SBoxKey, KE, KO and ExpandedKey are now explicitly
  *      zeroed with FillPtr before use, removing any FPC -O2 dependency on
  *      stack/register initialization order.
  *
- *   4. Defensive ¡ª Cnt is capped at 4 to match the declared SBoxKey array
+ *   4. Defensive â€” Cnt is capped at 4 to match the declared SBoxKey array
  *      bound and to guard against integer overflow for pathological Size.
  *
  * ============================================================================

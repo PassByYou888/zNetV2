@@ -1,4 +1,4 @@
-﻿(*
+(*
 MIT License
 
 Copyright (c) 2026 by.LaoZhang qq600585
@@ -31,7 +31,7 @@ interface
 
 uses
   Classes, SysUtils, Z.ListEngine,
-{$IFDEF MSWINDOWS} Windows, {$ENDIF}
+{$IFDEF MSWINDOWS} {$IFDEF FPC}Windows{$ELSE}Winapi.Windows{$ENDIF}, {$ENDIF}
 {$IFDEF UNIX}{$IFNDEF ANDROID}{$IFNDEF IOS}
   BaseUnix, Unix, ctypes,
 {$ENDIF}{$ENDIF}{$ENDIF}
@@ -2332,4 +2332,3 @@ initialization
 
 
 end.
- 

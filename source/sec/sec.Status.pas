@@ -50,7 +50,7 @@ interface
 
 uses
 {$IFDEF MSWINDOWS}
-  Windows,
+  {$IFDEF FPC}Windows{$ELSE}Winapi.Windows{$ENDIF},
 {$ENDIF}
   SysUtils, Classes, SyncObjs,
 {$IFDEF FPC}
@@ -925,7 +925,10 @@ var
   i: Integer;
   p: TText_Queue_Data_Pool__.PQueueStruct;
 begin
-  if Status_Critical__ = nil then
+  { CheckDoStatus can be reached from a UI timer that fires while the process
+    is already finalising; both locks and the queue must still exist. }
+  if (Status_Critical__ = nil) or (Check_Status_Critical__ = nil)
+    or (Text_Queue_Data_Pool__ = nil) then
       exit;
 
   Check_Status_Critical__.Acquire;
@@ -1037,6 +1040,11 @@ procedure Post_To_DoStatus_Queue(Th: TCore_Thread; Text_: SystemString; const ID
 var
   pSS: PText_Queue_Data;
 begin
+  { A status message can still arrive while the process is shutting down, i.e.
+    after _DoFree has released the queues.  Refuse to touch freed globals. }
+  if (Status_Critical__ = nil) or (Text_Queue_Data_Pool__ = nil) then
+      exit;
+
   new(pSS);
   if StatusThreadID then
       pSS^.S := '[' + IntToStr(Cardinal(Th.ThreadID)) + '] ' + umlReplace(Text_, #10, #10 + '[' + IntToStr(Cardinal(Th.ThreadID)) + '] ', False, False)
@@ -1063,7 +1071,10 @@ procedure InternalDoStatus(Text_: SystemString; const ID: Integer);
 var
   Th: TCore_Thread;
 begin
-  if not Status_Active__ then
+  { Late status messages must die here, not crash in the queues: _DoFree
+    clears the globals, so an active flag alone is not enough. }
+  if (not Status_Active__) or (Status_Critical__ = nil)
+    or (Text_Queue_Data_Pool__ = nil) then
       exit;
 
   Th := TCore_Thread.CurrentThread;
@@ -1254,13 +1265,23 @@ end;
   ****************************************************************************** }
 procedure _DoFree;
 begin
+  { Order matters.  Status_Active__ must go False before the pools disappear,
+    else a message raised by another unit's finalization would walk into
+    freed queues.  Every global is nilled so the guards above can tell
+    "shut down" from "alive". }
+  Status_Active__ := False;
+
   Event_Pool__.Free;
+  Event_Pool__ := nil;
   Text_Queue_Data_Pool__.Free;
+  Text_Queue_Data_Pool__ := nil;
   No_Ln_Text_Pool__.Free;
+  No_Ln_Text_Pool__ := nil;
   Status_Critical__.Free;
-  Check_Status_Critical__.Free;
-  Status_Active__ := True;
   Status_Critical__ := nil;
+  Check_Status_Critical__.Free;
+  Check_Status_Critical__ := nil;
+
   sec.Core.OnCheckThreadSynchronize := Hooked_OnCheckThreadSynchronize;
   sec.Core.On_Raise_Info := Hooked_OnRaiseInfo;
 end;

@@ -7382,4 +7382,3 @@ DisposeObject(C40_UID);
 Z.Core.OnCheckThreadSynchronize := Hooked_OnCheckThreadSynchronize;
 
 end.
- 

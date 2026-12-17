@@ -1,5 +1,28 @@
+ï»¿(*
+MIT License
+
+Copyright (c) 2026 by.LaoZhang qq600585
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*)
 {===============================================================================
- * Z.Cipher.imp_THashMD5.inc  ¡ª  MD5 message digest implementation
+ * Z.Cipher.imp_THashMD5.inc  â€”  MD5 message digest implementation
  *
  * Bug fixes applied (FPC O2 optimization safety):
  *   1. CRITICAL: GenerateMD5Key computed a local digest "d" but never copied
@@ -153,7 +176,7 @@ begin
   UpdateMD5(Context, Padding, PadLen);
 
   { FIX: the original code had a no-op CopyPtr(@Context, @Context, ...)
-    here. Removed ¡ª under -O2 this self-copy may expand to a memmove with
+    here. Removed â€” under -O2 this self-copy may expand to a memmove with
     overlap detection and cause UB / warning noise. }
 
   { Rebuild the last 512-bit block as 16 little-endian DWORDs.

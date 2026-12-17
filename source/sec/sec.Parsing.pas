@@ -2667,6 +2667,12 @@ begin
   if cPos > L then
       exit(False);
 
+  if Char_is(ParsingData.Text[cPos], declChar) then
+    begin
+      OutPos := cPos;
+      Exit(True);
+    end;
+
   while isWordSplitChar(ParsingData.Text[cPos], True, '') or (isTextOrComment(cPos)) do
     begin
       Inc(cPos);
@@ -3834,6 +3840,12 @@ function TTextParsing.GetStr(bPos, ePos: integer): TP_String;
   * If ePos is beyond the text length, it adjusts to include up to the end.
 }
 begin
+  if bPos < 1 then
+      bPos := 1;
+  if ePos <= bPos then
+      Exit('');
+  if bPos > ParsingData.L then
+      Exit('');
   if ePos >= ParsingData.L then
     begin
       Result := ParsingData.Text.GetString(bPos, ePos + 1);

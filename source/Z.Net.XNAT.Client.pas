@@ -1,4 +1,4 @@
-﻿(*
+(*
 MIT License
 
 Copyright (c) 2026 by.LaoZhang qq600585
@@ -49,7 +49,14 @@ uses
 {$ENDIF FPC}
   Z.Core, Z.PascalStrings, Z.UPascalStrings, Z.Status, Z.UnicodeMixedLib, Z.ListEngine, Z.TextDataEngine,
   Z.Cipher, Z.DFE, Z.MemoryStream, Z.Net, Z.Notify,
-  Z.HashList.Templet, Z.Net.XNAT.Physics;
+  Z.HashList.Templet, Z.Net.XNAT.Physics
+  { The Delphi CrossSocket client is the ancestor only on the Delphi branch;
+    naming that unit on FPC made every XNAT client build abort with a
+    missing-unit error, so it stays out of the FPC path. }
+{$IFNDEF FPC}
+  , Z.Net.Client.CrossSocket
+{$ENDIF FPC}
+  ;
 
 type
   TXNATClient = class;
@@ -110,7 +117,19 @@ type
 
   TXClientMapping_Class = class of TXClientMapping;
 
-  TXClientCustomProtocol = class(TXPhysicsClient)
+  { One bridged visitor connection. Its engine cannot follow
+    XNAT_PhysicsClientClass because the ancestor is fixed at compile time, and the
+    machine default (the FPC CrossSocket client) never fires its async connect
+    callback in a Delphi build -- the bridge would dial 127.0.0.1 and stay silent.
+    A Delphi build therefore derives from the Delphi CrossSocket client; FPC keeps
+    the old ancestor. Nothing else about the mapping code changes. }
+  TXClientCustomProtocol = class(
+{$IFDEF FPC}
+    TXPhysicsClient
+{$ELSE FPC}
+    TZNet_Client_CrossSocket
+{$ENDIF FPC}
+    )
   protected
     procedure DoConnected(Sender: TPeerIO); override;
     procedure DoDisconnect(Sender: TPeerIO); override;
@@ -503,7 +522,9 @@ var
 begin
   if Activted then
     begin
-      Build_XNAT_Buff(buffer, Size, LocalProtocol_ID, RemoteProtocol_ID, nSiz, nBuff);
+      { BUGFIX: slot1 must be the visitor peer id (RemoteProtocol_ID) and slot2 the local protocol id, }
+      { otherwise the service looks the visitor up by the client side counter and drops the reply. }
+      Build_XNAT_Buff(buffer, Size, RemoteProtocol_ID, LocalProtocol_ID, nSiz, nBuff);
       FMapping.FSendTunnel.SendCompleteBuffer(C_Data, nBuff, nSiz, True);
       inc(FMapping.Complete_Buffer_Sum, nSiz);
       if FMapping.Complete_Buffer_Sum > 10 * 1024 * 1024 then
@@ -546,7 +567,7 @@ begin
       Activted := True;
       if RequestBuffer.Size > 0 then
         begin
-          Build_XNAT_Buff(RequestBuffer.Memory, RequestBuffer.Size, LocalProtocol_ID, RemoteProtocol_ID, nSiz, nBuff);
+          Build_XNAT_Buff(RequestBuffer.Memory, RequestBuffer.Size, RemoteProtocol_ID, LocalProtocol_ID, nSiz, nBuff);
           FMapping.FSendTunnel.SendCompleteBuffer(C_Data, nBuff, nSiz, True);
           RequestBuffer.Clear;
         end;
@@ -838,9 +859,9 @@ begin
   if FPhysicsEngine = nil then
     begin
       if MODEL = TXNAT_PHYSICS_MODEL.XNAT_PHYSICS_SERVICE then
-          FPhysicsEngine := TXPhysicsServer.Create
+          FPhysicsEngine := XNAT_PhysicsServerClass.Create
       else
-          FPhysicsEngine := TXPhysicsClient.Create;
+          FPhysicsEngine := XNAT_PhysicsClientClass.Create;
     end;
 
   FPhysicsEngine.UserSpecialClass := TPhysicsEngine_Special;
@@ -942,4 +963,3 @@ begin
 end;
 
 end.
- 

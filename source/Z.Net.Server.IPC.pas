@@ -574,4 +574,3 @@ TZNet_Server_IPC.IPC_Serv_MaxMsgSize := 1024;
 finalization
 
 end.
- 

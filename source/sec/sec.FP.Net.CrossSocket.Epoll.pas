@@ -63,7 +63,7 @@ unit sec.FP.Net.CrossSocket.Epoll;
 
 interface
 
-{$IFDEF LINUX}
+{$IF defined(LINUX) or defined(ANDROID)}
 uses
   sec.Core,
   sec.PascalStrings,
@@ -119,7 +119,7 @@ type
     function _ReadEnabled: Boolean;
     function _UpdateIoEvent(const Inst:TEpollCrossSocket; const AIoEvents: TIoEvents): Boolean;
   public
-    constructor Create(AOwner: ICrossSocket; AListenSocket: THandle;
+    constructor Create(AOwner: TAbstractCrossSocket; AListenSocket: THandle;
       AFamily, ASockType, AProtocol: Integer); override;
     destructor Destroy; override;
     function Get_Owner_: TEpollCrossSocket;
@@ -159,7 +159,7 @@ type
     function _WriteEnabled: Boolean;
     function _UpdateIoEvent(const Inst:TEpollCrossSocket; const AIoEvents: TIoEvents): Boolean;
   public
-    constructor Create(AOwner: ICrossSocket; AClientSocket: THandle;
+    constructor Create(AOwner: TAbstractCrossSocket; AClientSocket: THandle;
       AConnectType: TConnectType); override;
     destructor Destroy; override;
     function Get_Owner_: TEpollCrossSocket;
@@ -205,11 +205,15 @@ type
     procedure _HandleConnect(AConnection: ICrossConnection);
     procedure _HandleRead(AConnection: ICrossConnection);
     procedure _HandleWrite(AConnection: ICrossConnection);
+
+    { Resolve ALocalHost and bind ASocket to it before connect. }
+    function _Bind_Local(ASocket: THandle; const ALocalHost: SystemString;
+      AFamily: Integer): Boolean;
   protected
     // Factory methods
-    function CreateConnection(AOwner: ICrossSocket; AClientSocket: THandle;
+    function CreateConnection(AOwner: TAbstractCrossSocket; AClientSocket: THandle;
       AConnectType: TConnectType): ICrossConnection; override;
-    function CreateListen(AOwner: ICrossSocket; AListenSocket: THandle;
+    function CreateListen(AOwner: TAbstractCrossSocket; AListenSocket: THandle;
       AFamily, ASockType, AProtocol: Integer): ICrossListen; override;
 
     // Lifecycle
@@ -220,6 +224,9 @@ type
     procedure Listen(const AHost: SystemString; APort: Word;
       const ACallback: TProc_ICrossListen_Boolean = nil); override;
     procedure Connect(const AHost: SystemString; APort: Word;
+      const ACallback: TProc_ICrossConnection_Boolean = nil); override;
+    procedure Connect_From(const AHost: SystemString; APort: Word;
+      const ALocalHost: SystemString;
       const ACallback: TProc_ICrossConnection_Boolean = nil); override;
     procedure Send(AConnection: ICrossConnection; ABuf: Pointer; ALen: Integer;
       const ACallback: TProc_ICrossConnection_Boolean = nil); override;
@@ -235,7 +242,7 @@ type
 
 implementation
 
-{$IFDEF LINUX}
+{$IF defined(LINUX) or defined(ANDROID)}
 
 {$IFDEF FPC}
 const
@@ -263,7 +270,7 @@ function eventfd(initval: Cardinal; flags: Integer): Integer; cdecl; external;
 { *
   * TEpollListen – constructor: initialise lock and opcode.
 }
-constructor TEpollListen.Create(AOwner: ICrossSocket; AListenSocket: THandle;
+constructor TEpollListen.Create(AOwner: TAbstractCrossSocket; AListenSocket: THandle;
   AFamily, ASockType, AProtocol: Integer);
 begin
   inherited;
@@ -348,7 +355,7 @@ end;
 { *
   * TEpollConnection – constructor: create send queue and lock, set initial opcode.
 }
-constructor TEpollConnection.Create(AOwner: ICrossSocket;
+constructor TEpollConnection.Create(AOwner: TAbstractCrossSocket;
   AClientSocket: THandle; AConnectType: TConnectType);
 begin
   inherited;
@@ -504,6 +511,40 @@ end;
 { *
   * _OpenIdleHandle – open /dev/null to have a spare file descriptor for EMFILE.
 }
+{ *
+  * _Bind_Local - bind ASocket to ALocalHost (port 0) before connecting.
+  * Only the address family of the remote endpoint is considered, otherwise
+  * bind() fails with EAFNOSUPPORT on mixed results.
+}
+function TEpollCrossSocket._Bind_Local(ASocket: THandle;
+  const ALocalHost: SystemString; AFamily: Integer): Boolean;
+var
+  LHints: TRawAddrInfo;
+  LHead, LScan: PRawAddrInfo;
+begin
+  Result := False;
+  FillChar(LHints, SizeOf(TRawAddrInfo), 0);
+  LHints.ai_family := AFamily;
+  LHints.ai_socktype := SOCK_STREAM;
+  LHints.ai_protocol := IPPROTO_TCP;
+
+  LHead := TSocketAPI.GetAddrInfo(ALocalHost, 0, LHints);
+  if LHead = nil then
+    Exit;
+
+  try
+    LScan := LHead;
+    while LScan <> nil do
+      begin
+        if LScan^.ai_family = AFamily then
+          Exit(TSocketAPI.Bind(ASocket, LScan^.ai_addr, LScan^.ai_addrlen) = 0);
+        LScan := PRawAddrInfo(LScan^.ai_next);
+      end;
+  finally
+    TSocketAPI.FreeAddrInfo(LHead);
+  end;
+end;
+
 procedure TEpollCrossSocket._OpenIdleHandle;
 begin
   FIdleHandle := FileOpen('/dev/null', fmOpenRead);
@@ -733,18 +774,26 @@ begin
     Exit;
   end;
 
-  // Partial send: update the item and re‑arm
+  // Partial send: keep the item queued and let EPOLLOUT fire again.
   if (LSent > 0) then
   begin
     dec(LSendItem^.Size, LSent);
     inc(LSendItem^.Data, LSent);
     LEpConnection._Unlock;
   end
-  else if (LSent < 0) then
+  // Nothing could be written: PosixSend reports EAGAIN as 0. The item must
+  // stay queued and the write interest must stay armed. Treating this as a
+  // failure would silently drop data, and skipping the unlock (the previous
+  // code did exactly that) freezes the connection forever.
+  else if (LSent = 0) then
   begin
-    LCallback := LSendItem.Callback;
-    if (LEpConnection.FSendQueue.Num > 0) then
-      LEpConnection.FSendQueue.Next;
+    LEpConnection._Unlock;
+  end
+  // Real socket error: fail this item only, the rest stays queued.
+  else
+  begin
+    LCallback := LSendItem^.Callback;
+    LEpConnection.FSendQueue.Next;
     LEpConnection._Unlock;
     if Assigned(LCallback) then
       LCallback(LConnection, False);
@@ -774,9 +823,6 @@ end;
   * StopLoop – signal shutdown, wait for threads to finish.
 }
 procedure TEpollCrossSocket.StopLoop;
-var
-  I: Integer;
-  LCurrentThreadID: TThreadID;
 begin
   if (FIoThreads = nil) then Exit;
 
@@ -785,17 +831,7 @@ begin
 
   _PostStopCommand;
 
-  LCurrentThreadID := GetCurrentThreadId;
-  for I := 0 to Length(FIoThreads) - 1 do
-  begin
-    if (FIoThreads[I].ThreadID = LCurrentThreadID) then
-      raise ECrossSocket.Create('Cannot call StopLoop from within an I/O thread!');
-
-    while FIoThreads[I].IO_Is_Busy do
-      Check_Soft_Thread_Synchronize(10, False);
-    DisposeObjectAndNil(FIoThreads[I]);
-  end;
-  FIoThreads := nil;
+  Stop_Io_Threads(FIoThreads);
 
   FileClose(FEpollHandle);
   _CloseIdleHandle;
@@ -818,12 +854,23 @@ var
 
   procedure _Failed;
   begin
+    // Only this attempt's descriptor may be closed here. One Listen call walks
+    // every address family the resolver returned, so a family that fails later
+    // must not tear down a listener an earlier family already created - doing
+    // that left a serving listener unregistered and leaked one descriptor per
+    // call. The listen object owns its descriptor once it exists, so ownership
+    // is transferred by clearing LListenSocket right after CreateListen.
+    if (LListenSocket <> INVALID_HANDLE_VALUE) then
+      TSocketAPI.CloseSocket(LListenSocket);
+
     if Assigned(ACallback) then
       ACallback(nil, False);
   end;
 var
   si__:Integer;
 begin
+  LListen := nil;
+  LListenSocket := INVALID_HANDLE_VALUE;
   si__:=SizeOf(TEPoll_Event);
 
   FillChar(LHints, SizeOf(TRawAddrInfo), 0);
@@ -843,6 +890,7 @@ begin
   try
     while (LAddrInfo <> nil) do
     begin
+      LListen := nil;
       LListenSocket := TSocketAPI.NewSocket(LAddrInfo^.ai_family, LAddrInfo^.ai_socktype,
         LAddrInfo^.ai_protocol);
       if (LListenSocket = INVALID_HANDLE_VALUE) then
@@ -873,6 +921,7 @@ begin
 
       LListen := CreateListen(Self, LListenSocket, LAddrInfo.ai_family,
         LAddrInfo.ai_socktype, LAddrInfo.ai_protocol);
+      LListenSocket := INVALID_HANDLE_VALUE;
       LEpListen := LListen as TEpollListen;
 
       LEpListen._Lock;
@@ -885,6 +934,7 @@ begin
       if not LSuccess then
       begin
         _LogLastOsError('LEpListen._UpdateIoEvent');
+        LListen.Close;
         _Failed;
         Exit;
       end;
@@ -909,6 +959,18 @@ end;
   * arms the socket for EPOLLOUT to detect completion.
 }
 procedure TEpollCrossSocket.Connect(const AHost: SystemString; APort: Word;
+  const ACallback: TProc_ICrossConnection_Boolean);
+begin
+  Connect_From(AHost, APort, '', ACallback);
+end;
+
+{ *
+  * Connect_From - same as Connect, but binds the socket to ALocalHost first.
+  * A distinct source address is what allows more than one port range worth of
+  * outbound connections from a single host.
+}
+procedure TEpollCrossSocket.Connect_From(const AHost: SystemString; APort: Word;
+  const ALocalHost: SystemString;
   const ACallback: TProc_ICrossConnection_Boolean);
 
   procedure _Failed1;
@@ -943,9 +1005,10 @@ procedure TEpollCrossSocket.Connect(const AHost: SystemString; APort: Word;
       end;
     end else
     begin
+      { Close only: the failure callback is emitted once by the caller, after
+        every candidate address has been tried. Reporting here as well made a
+        single failed connect fire the callback twice. }
       TSocketAPI.CloseSocket(ASocket);
-      if Assigned(ACallback) then
-        ACallback(nil, False);
       Exit(False);
     end;
 
@@ -983,6 +1046,12 @@ begin
       TSocketAPI.SetNonBlock(LSocket, True);
       SetKeepAlive(LSocket);
 
+      if (ALocalHost <> '') and (not _Bind_Local(LSocket, ALocalHost, LAddrInfo^.ai_family)) then
+      begin
+        TSocketAPI.CloseSocket(LSocket);
+        Continue;
+      end;
+
       if _Connect(LSocket, LAddrInfo) then Exit;
 
       LAddrInfo := PRawAddrInfo(LAddrInfo^.ai_next);
@@ -997,7 +1066,7 @@ end;
 { *
   * CreateConnection – returns a TEpollConnection instance.
 }
-function TEpollCrossSocket.CreateConnection(AOwner: ICrossSocket;
+function TEpollCrossSocket.CreateConnection(AOwner: TAbstractCrossSocket;
   AClientSocket: THandle; AConnectType: TConnectType): ICrossConnection;
 begin
   Result := TEpollConnection.Create(AOwner, AClientSocket, AConnectType);
@@ -1006,7 +1075,7 @@ end;
 { *
   * CreateListen – returns a TEpollListen instance.
 }
-function TEpollCrossSocket.CreateListen(AOwner: ICrossSocket;
+function TEpollCrossSocket.CreateListen(AOwner: TAbstractCrossSocket;
   AListenSocket: THandle; AFamily, ASockType, AProtocol: Integer): ICrossListen;
 begin
   Result := TEpollListen.Create(AOwner, AListenSocket, AFamily, ASockType, AProtocol);

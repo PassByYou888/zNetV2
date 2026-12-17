@@ -1,4 +1,4 @@
-(*
+ï»¿(*
 MIT License
 
 Copyright (c) 2026 by.LaoZhang qq600585
@@ -22,7 +22,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 *)
 (*
-  *  Z.MediaCenter ¨C Unified Media Resource Access Layer
+  *  Z.MediaCenter â€“ Unified Media Resource Access Layer
   *
   *  This unit provides a centralized file I/O and resource lookup system for
   *  media assets (sounds, images, tiles, brushes, fonts, AI data, models,
@@ -46,9 +46,9 @@ SOFTWARE.
   *      application's resources (Win32), then falls back to FileIO.
   *
   *  Dependencies:
-  *    - Z.ZDB (TObjectDataManager, TItemStream, etc.) ¨C legacy ZDB1.0 core.
-  *    - Z.ZDB.HashField_LIB, Z.ZDB.HashItem_LIB ¨C legacy hash field/item wrappers.
-  *    - Z.ZDB2.FileEncoder (TZDB2_File_Decoder) ¨C ZDB2 archive reader.
+  *    - Z.ZDB (TObjectDataManager, TItemStream, etc.) â€“ legacy ZDB1.0 core.
+  *    - Z.ZDB.HashField_LIB, Z.ZDB.HashItem_LIB â€“ legacy hash field/item wrappers.
+  *    - Z.ZDB2.FileEncoder (TZDB2_File_Decoder) â€“ ZDB2 archive reader.
   *    - Z.Core, Z.PascalStrings, Z.UnicodeMixedLib, Z.MemoryStream, etc.
   *
   *  Use Cases:
@@ -96,10 +96,10 @@ type
 
   // Configuration record for a single search entry (priority container).
   TSearchConfigInfo = record
-    Recursion: Boolean; // If True, search recursively within the container ¨C set by user via AddSearchObj.
-    Intf: TCore_Object; // The container object (TObjectDataManager, TObjectDataHashField, TObjectDataHashItem, TZDB2_File_Decoder, or nil for file system) ¨C set by user.
-    Info: SystemString; // Additional info: for file system, the root directory path; for database, the root field path ¨C set by user.
-    Alias: THashStringList; // Optional mapping of external file names to internal keys (e.g., alias 'foo.png' -> 'bar') ¨C set by user via SetSearchObjAlias.
+    Recursion: Boolean; // If True, search recursively within the container â€“ set by user via AddSearchObj.
+    Intf: TCore_Object; // The container object (TObjectDataManager, TObjectDataHashField, TObjectDataHashItem, TZDB2_File_Decoder, or nil for file system) â€“ set by user.
+    Info: SystemString; // Additional info: for file system, the root directory path; for database, the root field path â€“ set by user.
+    Alias: THashStringList; // Optional mapping of external file names to internal keys (e.g., alias 'foo.png' -> 'bar') â€“ set by user via SetSearchObjAlias.
   end;
 
   TSearchConfigInfo_List_Decl = TGenericsList<PSearchConfigInfo>;
@@ -107,8 +107,8 @@ type
   // Main file I/O and resource lookup manager (singleton).
   TFileIO = class(TCore_Object_Intermediate)
   private
-    FCritical: TCritical; // Lock for thread-safe access ¨C created by constructor.
-    FList: TSearchConfigInfo_List_Decl; // Ordered search list (higher priority first) ¨C created by constructor, populated by AddSearchObj/AddPrioritySearchObj.
+    FCritical: TCritical; // Lock for thread-safe access â€“ created by constructor.
+    FList: TSearchConfigInfo_List_Decl; // Ordered search list (higher priority first) â€“ created by constructor, populated by AddSearchObj/AddPrioritySearchObj.
 
     function GetSearchItems(index: Integer): PSearchConfigInfo;
     procedure SetSearchItems(index: Integer; const Value: PSearchConfigInfo);
@@ -159,7 +159,7 @@ type
   end;
 
 var
-  FileIO: TFileIO = nil; // Global singleton ¨C initialized in initialization section.
+  FileIO: TFileIO = nil; // Global singleton â€“ initialized in initialization section.
 
   // Legacy ZDB1.0 media libraries (TObjectDataHashField wrappers).
   SoundLibrary: TObjectDataHashField = nil; // Sound assets.
@@ -1065,4 +1065,3 @@ if FileIO <> nil then
   end;
 
 end.
- 

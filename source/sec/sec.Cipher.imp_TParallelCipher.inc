@@ -1,3 +1,26 @@
+ï»¿(*
+MIT License
+
+Copyright (c) 2026 by.LaoZhang qq600585
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*)
 {
  * ============================================================================
  * Z.Cipher.imp_TParallelCipher.inc
@@ -7,7 +30,7 @@
  *
  * Bug fixes applied (FPC -O2 optimization safety):
  *
- *   1. CRITICAL ¡ª integer divide-by-zero in every TParallelCipher.XXX method:
+ *   1. CRITICAL â€” integer divide-by-zero in every TParallelCipher.XXX method:
  *      the tail-size computation was "tailSiz := Size mod JobData.L", but
  *      JobData.L was only assigned inside the "if Size >= BlockSize" branch.
  *      When 0 < Size < BlockSize, JobData.L held an uninitialized stack
@@ -15,11 +38,11 @@
  *      silent garbage). FIXED by introducing a local "BlockSize" constant
  *      and using "Size mod BlockSize" for the tail computation.
  *
- *   2. SEVERE ¡ª race condition on JobData^.CompletedBlock: multiple worker
+ *   2. SEVERE â€” race condition on JobData^.CompletedBlock: multiple worker
  *      threads performed "inc(JobData^.CompletedBlock, n)" concurrently,
  *      losing updates. FIXED with AtomInc from Z.Core.
  *
- *   3. SEVERE ¡ª ParallelCipher_C could be invoked with ToIndex <= FromIndex
+ *   3. SEVERE â€” ParallelCipher_C could be invoked with ToIndex <= FromIndex
  *      (empty range), producing newBuffSiz <= 0 and passing a zero-length
  *      buffer to the cipher function. Some ciphers divide by block size.
  *      FIXED with an explicit early exit.
@@ -1248,7 +1271,7 @@ begin
 end;
 
 {
- * SequEncryptWithDirect ¡ª apply one cipher in-place, generating the key
+ * SequEncryptWithDirect â€” apply one cipher in-place, generating the key
  * from the supplied raw key buffer first.
  *}
 function SequEncryptWithDirect(const cs: TCipherSecurity; sour: Pointer;
@@ -1265,7 +1288,7 @@ begin
 end;
 
 {
- * SequEncryptWithDirect ¡ª chained variant.
+ * SequEncryptWithDirect â€” chained variant.
  *   Encrypt: apply ca[0], ca[1], ..., ca[N-1] in order.
  *   Decrypt: apply ca[N-1], ..., ca[0] in reverse order.
  *}
@@ -1291,7 +1314,7 @@ end;
 {$IFDEF Parallel}
 
 {
- * SequEncryptWithParallel ¡ª single-cipher parallel path.
+ * SequEncryptWithParallel â€” single-cipher parallel path.
  * Allocates a fresh TParallelCipher per call, no shared mutable state.
  *}
 function SequEncryptWithParallel(const cs: TCipherSecurity; sour: Pointer;
@@ -1337,7 +1360,7 @@ end;
 {$ENDIF}
 
 {
- * SequEncrypt ¡ª public entry points.
+ * SequEncrypt â€” public entry points.
  * If the payload is large enough (>= ParallelTriggerCondition) and the
  * Parallel define is active, dispatch to the parallel implementation;
  * otherwise fall back to the serial path.
@@ -1365,7 +1388,7 @@ begin
 end;
 
 {
- * CBC variants ¡ª identical structure, but invoke TCipher.EncryptBufferCBC
+ * CBC variants â€” identical structure, but invoke TCipher.EncryptBufferCBC
  * which XORs with the SystemCBC salt before/after the block cipher.
  *}
 function SequEncryptCBCWithDirect(const cs: TCipherSecurity; sour: Pointer;
@@ -1623,7 +1646,7 @@ begin
 end;
 
 {
- * GenerateMemoryHash ¡ª produce a Base64-encoded blob of the hash list,
+ * GenerateMemoryHash â€” produce a Base64-encoded blob of the hash list,
  * wrapped in parentheses. Used as a portable fingerprint.
  *}
 function GenerateMemoryHash(hssArry: THashSecuritys; sour: Pointer; Size: NativeInt): TCipherString;

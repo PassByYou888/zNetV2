@@ -6071,7 +6071,7 @@ end;
 destructor TDataWriter.Destroy;
 var
   FlagCompressed: Boolean;
-  verflag: TBytes;
+  VerFlag: array [0..3] of AnsiChar;
   siz: Int64;
   M: TMS64;
 begin
@@ -6082,8 +6082,14 @@ begin
       siz := M.Size;
 
       // write version flag
-      verflag := umlBytesOf('0001');
-      FStream.write(verflag, 4);
+      // A fixed array avoids the compiler dependent behaviour of passing a
+      // dynamic array to an untyped TStream buffer parameter.  FPC would
+      // otherwise write the array pointer instead of the four characters.
+      VerFlag[0] := '0';
+      VerFlag[1] := '0';
+      VerFlag[2] := '0';
+      VerFlag[3] := '1';
+      FStream.WriteBuffer(VerFlag, 4);
 
       // write compressed flag
       FlagCompressed := False;
@@ -6396,7 +6402,7 @@ end;
 
 constructor TDataReader.Create(Stream_: TCore_Stream);
 var
-  verflag: TBytes;
+  VerFlag: array [0..3] of AnsiChar;
   FlagCompressed: Boolean;
   siz: Int64;
   M: TMS64;
@@ -6406,9 +6412,11 @@ begin
   if Stream_ <> nil then
     begin
       // read version flag
-      SetLength(verflag, 4);
-      Stream_.Read(verflag, 4);
-      if umlStringOf(verflag) <> '0001' then
+      // Fixed array; reading into a TBytes variable would overwrite its
+      // pointer under FPC and crash on the following string conversion.
+      Stream_.ReadBuffer(VerFlag, 4);
+      if (VerFlag[0] <> '0') or (VerFlag[1] <> '0') or
+         (VerFlag[2] <> '0') or (VerFlag[3] <> '1') then
           raise Exception.Create('Version flag Does not match!');
 
       // read compressed flag
@@ -6738,4 +6746,3 @@ begin
 end;
 
 end.
- 

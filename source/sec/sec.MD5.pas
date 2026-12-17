@@ -100,13 +100,13 @@ uses sec.Core, sec.UnicodeMixedLib;
   * chunk of data. Implemented in assembly (Windows / Delphi / FPC).
   * Do not call directly; use FastMD5 instead.
 }
-{$IF Defined(MSWINDOWS) and (Defined(Delphi) or Defined(FPC))}
+{$IF Defined(MSWINDOWS) and Defined(Delphi)}
   {$IF Defined(WIN32)}
   procedure MD5_Transform(var Accu; const Buf); register;
   {$ELSEIF Defined(WIN64)}
   procedure MD5_Transform(var Accu; const Buf);
   {$ENDIF}
-{$ENDIF Defined(MSWINDOWS) and (Defined(Delphi) or Defined(FPC))}
+{$ENDIF Defined(MSWINDOWS) and Defined(Delphi)}
 
 {
   * FastMD5 – computes the MD5 digest of a memory buffer.
@@ -130,7 +130,7 @@ function FastMD5(stream: TCore_Stream; StartPos, EndPos: Int64): TMD5; overload;
 
 implementation
 
-{$IF Defined(MSWINDOWS) and (Defined(Delphi) or Defined(FPC))}
+{$IF Defined(MSWINDOWS) and Defined(Delphi)}
 
 uses sec.MemoryStream;
 
@@ -152,27 +152,16 @@ uses sec.MemoryStream;
 
 {$IF Defined(WIN32)}
 
-  {$L Z.MD5_32.obj}
-
-  {$IF Defined(FPC)}
-    {
-      FPC on Windows x86 automatically decorates external symbols with a
-      leading underscore. Since the COFF object exports "MD5_Transform"
-      (no underscore), we must use `external name` to bypass decoration.
-    }
-    procedure MD5_Transform(var Accu; const Buf); register;
-      external name 'MD5_Transform';
-  {$ELSE}
+  {$L .\Z.MD5_32.obj}
     {
       Delphi on Windows x86 uses the register calling convention without
       decorating the symbol name, so the plain `external` declaration works.
     }
     procedure MD5_Transform(var Accu; const Buf); register; external;
-  {$ENDIF}
 
 {$ELSEIF Defined(WIN64)}
 
-  {$L Z.MD5_64.obj}
+  {$L .\Z.MD5_64.obj}
 
   {
     On Windows x64, neither Delphi nor FPC decorate external symbols,
@@ -393,6 +382,6 @@ begin
   Result := umlStreamMD5(stream, StartPos, EndPos);
 end;
 
-{$ENDIF Defined(MSWINDOWS) and (Defined(Delphi) or Defined(FPC))}
+{$ENDIF Defined(MSWINDOWS) and Defined(Delphi)}
 
 end.

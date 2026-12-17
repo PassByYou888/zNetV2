@@ -1,3 +1,26 @@
+ï»¿(*
+MIT License
+
+Copyright (c) 2026 by.LaoZhang qq600585
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*)
 {
  * ============================================================================
  * Z.Cipher.imp_TSHA512.inc
@@ -8,7 +31,7 @@
  *
  * Bug fixes applied (FPC -O2 optimization safety):
  *
- *   1. CRITICAL ¡ª the previous implementation accessed the 512-bit digest
+ *   1. CRITICAL â€” the previous implementation accessed the 512-bit digest
  *      state via "PUInt64(@Digest[0])^", assuming 8-byte alignment of the
  *      caller's TSHA512Digest. That holds for stack variables but not for
  *      an arbitrary PByte slice of a larger buffer, and on ARM with strict
@@ -18,14 +41,14 @@
  *      "State: array [0 .. 7] of UInt64" buffer via CopyPtr, exactly as
  *      done for SHA-256.
  *
- *   2. CRITICAL ¡ª the final-block workspace "ChunkBuf: array [0 .. 127] of
+ *   2. CRITICAL â€” the final-block workspace "ChunkBuf: array [0 .. 127] of
  *      Byte" was not initialised. Under FPC -O2 the compiler may reuse the
  *      same stack slot for ChunkBuf and other temporaries; without an
  *      explicit clear, stale bytes can leak into the length field of the
  *      final block, producing a non-deterministic digest. FIXED by a
  *      FillPtr at entry.
  *
- *   3. SEVERE ¡ª the 80-word message schedule "w" in Compute is now
+ *   3. SEVERE â€” the 80-word message schedule "w" in Compute is now
  *      explicitly zeroed before use, for the same reason as (2).
  *
  *   4. Loop counters in Compute were "ShortInt". Although 0..79 fits in

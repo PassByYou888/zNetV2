@@ -576,4 +576,3 @@ end;
 {$I Z.Pascal_Func_Tool.decl_to_c.inc}
 
 end.
- 

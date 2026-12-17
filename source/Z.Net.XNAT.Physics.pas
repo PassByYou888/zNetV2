@@ -1,4 +1,4 @@
-﻿(*
+(*
 MIT License
 
 Copyright (c) 2026 by.LaoZhang qq600585
@@ -44,13 +44,25 @@ unit Z.Net.XNAT.Physics;
 
 interface
 
-uses Z.Core, Z.PascalStrings, Z.UPascalStrings, Z.Net.PhysicsIO;
+uses Z.Core, Z.PascalStrings, Z.UPascalStrings, Z.Net, Z.Net.PhysicsIO;
 
 type
   TXPhysicsServer = TPhysicsServer;
   TXPhysicsClient = TPhysicsClient;
 
   TXNAT_PHYSICS_MODEL = (XNAT_PHYSICS_SERVICE, XNAT_PHYSICS_CLIENT);
+
+var
+  { Which client engine XNAT builds when an endpoint dials out. It defaults to
+    the PhysicsIO alias, so nothing changes for existing hosts; a host whose
+    backend cannot finish the handshake (see Z.Define.inc) points this at the
+    client class that can. Both the client and the service side read it. }
+  XNAT_PhysicsClientClass: TZNet_ClientClass = TXPhysicsClient;
+  { Mirror of XNAT_PhysicsClientClass for the listening side. The knob existed
+    only for the dial-out engine, so a build whose default server backend cannot
+    handshake had no way to swap the listener. Default keeps the historical
+    class, so Delphi behaviour is unchanged. }
+  XNAT_PhysicsServerClass: TZNet_ServerClass = TXPhysicsServer;
 
 procedure Build_XNAT_Buff(buff: PByte; siz: NativeInt; local_id, remote_id: Cardinal; var NewSiz: NativeInt; var NewBuff: PByte);
 procedure Extract_XNAT_Buff(sour: PByte; siz: NativeInt; var local_id, remote_id: Cardinal; var destSiz: NativeInt; var destBuff: PByte);
@@ -103,4 +115,3 @@ begin
 end;
 
 end.
- 

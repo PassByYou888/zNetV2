@@ -1,4 +1,4 @@
-﻿(*
+(*
 MIT License
 
 Copyright (c) 2026 by.LaoZhang qq600585
@@ -99,7 +99,7 @@ uses
   SysUtils, Classes,
   sec.Core, sec.Status, sec.PascalStrings
 {$IFDEF MSWINDOWS}
-    , Windows
+    , {$IFDEF FPC}Windows{$ELSE}Winapi.Windows{$ENDIF}
 {$ENDIF}
 {$IFDEF FPC}
     , lineinfo
@@ -611,11 +611,12 @@ var
   * recursion.
   *
   * Note on SIG_DFL
-  *   In some FPC versions SIG_DFL is just the integer constant 0,
-  *   whose inferred type (ShortInt) does not match the signalhandler_t
-  *   parameter expected by fpSignal. The explicit cast to
-  *   signalhandler_t resolves the mismatch and is a no-op at the
-  *   machine level.
+  *   SIG_DFL is zero, and old code spelled that as a cast to signalhandler_t
+  *   because fpSignal's parameter is that procedural type.  FPC only publishes
+  *   signalhandler_t on some targets - FreeBSD 3.2.3 does not - so the cast
+  *   made the whole unit uncompilable there for the sake of restoring the
+  *   default disposition.  Passing nil says the same thing in every dialect
+  *   and on every target.
   *}
 procedure Posix_Signal_Handler(sig: cint); cdecl;
 var
@@ -624,7 +625,7 @@ begin
   if In_Signal_Handler then
     begin
 {$IFDEF FPC}
-      fpSignal(sig, signalhandler_t(SIG_DFL));
+      fpSignal(sig, nil);
       fpKill(fpGetPid, sig);
 {$ELSE}
       c_signal(sig, nil);
@@ -649,7 +650,7 @@ begin
   end;
 
 {$IFDEF FPC}
-  fpSignal(sig, signalhandler_t(SIG_DFL));
+  fpSignal(sig, nil);
   fpKill(fpGetPid, sig);
 {$ELSE}
   c_signal(sig, nil);
@@ -697,10 +698,10 @@ end;
 procedure Uninstall_Platform_Hooks;
 begin
 {$IFDEF FPC}
-  fpSignal(CSIG_ILL,  signalhandler_t(SIG_DFL));
-  fpSignal(CSIG_ABRT, signalhandler_t(SIG_DFL));
-  fpSignal(CSIG_FPE,  signalhandler_t(SIG_DFL));
-  fpSignal(CSIG_SEGV, signalhandler_t(SIG_DFL));
+  fpSignal(CSIG_ILL, nil);
+  fpSignal(CSIG_ABRT, nil);
+  fpSignal(CSIG_FPE, nil);
+  fpSignal(CSIG_SEGV, nil);
 {$ELSE}
   c_signal(CSIG_ILL,  nil);
   c_signal(CSIG_ABRT, nil);

@@ -1,4 +1,4 @@
-﻿(*
+(*
 MIT License
 
 Copyright (c) 2026 by.LaoZhang qq600585
@@ -7413,4 +7413,3 @@ ZDB_Header_Multiple_String__ := '*';
 ZDB_Field_Separator__ := '/\';
 
 end.
- 

@@ -1,3 +1,26 @@
+(*
+MIT License
+
+Copyright (c) 2026 by.LaoZhang qq600585
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*)
 { ****************************************************************************** }
 { * json object library objfpc                                                 * }
 { ****************************************************************************** }
@@ -412,7 +435,20 @@ begin
     exit;
   end;
 
-  j := GetJSON(stream);
+  { GetJSON raises on malformed input. FInstance was disposed a few lines
+    above, so without this guard the object stays with FInstance = NIL and
+    every later member access (Count, S[], ToJSONString) raises
+    EAccessViolation. Measured: duplicate keys, a truncated object and plain
+    text all produced "Count -> raised EAccessViolation".
+    Restore an empty instance, then re-raise: Parae / LoadFromFile need the
+    exception to report the failure, but the object must remain usable. }
+  try
+    j := GetJSON(stream);
+  except
+    FInstance := TZ_Instance_JsonObject.Create;
+    raise;
+  end;
+
   if Assigned(j) and (j is TZ_Instance_JsonObject) then
     FInstance := TZ_Instance_JsonObject(j)
   else

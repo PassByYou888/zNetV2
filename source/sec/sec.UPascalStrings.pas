@@ -714,6 +714,12 @@ const
   UFirstCharPos = 1;
 {$ENDIF FirstCharInZero}
 
+// Byte exact conversions between TPascalString and TUPascalString.  Delphi only
+// applies conversion operators that are declared inside the destination type, so
+// a plain assignment across the two string types does not compile there; these
+// helpers copy the UTF-8 bytes and therefore behave identically in both compilers.
+function P_From_U(const s: TUPascalString): TPascalString;
+function U_From_P(const s: TPascalString): TUPascalString;
 implementation
 
 uses SysUtils, Variants;
@@ -1653,14 +1659,34 @@ begin
   Result.Bytes := c.Bytes;
 end;
 
+// Convert a wide PascalString into its UTF-8 byte form, tagged as CP_UTF8.
+// This is the single definition of "the byte-string form of a TUPascalString"
+// for FPC, used by the two byte-string conversion operators below.
+function U_To_UTF8_SystemString(const s: TUPascalString): SystemString;
+var
+  b: TBytes;
+begin
+  b := s.Bytes;
+  SetLength(Result, Length(b));
+  if Length(b) > 0 then
+      CopyPtr(@b[0], @Result[1], Length(b));
+  if Length(Result) > 0 then
+      SetCodePage(RawByteString(Result), CP_UTF8, False);
+end;
+
 operator := (const s: TUPascalString)r: AnsiString;
 begin
-  r := s.Text;
+  // The byte form of a TUPascalString is its UTF-8 encoding: every dictionary,
+  // corpus file and hash-table key in this library is stored that way.  A plain
+  // "r := s.Text" would encode with DefaultSystemCodePage (CP936 on a Chinese
+  // Windows), so a THashList lookup driven by a wide string never matched its
+  // UTF-8 key - S2T/PYDict/WordPart/bigWord lookups all silently missed.
+  r := U_To_UTF8_SystemString(s);
 end;
 
 operator := (const s: TUPascalString)r: RawByteString;
 begin
-  r := s.Text;
+  r := U_To_UTF8_SystemString(s);
 end;
 
 operator := (const s: TUPascalString)r: UnicodeString;
@@ -2829,4 +2855,16 @@ begin
   SetLength(UTF8_Buff, 0);
 end;
 
+
+// Byte exact bridge helpers (see the interface comment).  Both sides store UTF-8
+// bytes, so the copy is lossless and needs no code page handling.
+function P_From_U(const s: TUPascalString): TPascalString;
+begin
+  Result.Bytes := s.Bytes;
+end;
+
+function U_From_P(const s: TPascalString): TUPascalString;
+begin
+  Result.Bytes := s.Bytes;
+end;
 end.
