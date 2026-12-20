@@ -1,4 +1,4 @@
-ï»¿(*
+(*
 MIT License
 
 Copyright (c) 2026 by.LaoZhang qq600585
@@ -22,7 +22,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 *)
 {===============================================================================
- * Z.Cipher.imp_THashMD5.inc  â€”  MD5 message digest implementation
+ * Z.Cipher.imp_THashMD5.inc  ¡ª  MD5 message digest implementation
  *
  * Bug fixes applied (FPC O2 optimization safety):
  *   1. CRITICAL: GenerateMD5Key computed a local digest "d" but never copied
@@ -176,7 +176,7 @@ begin
   UpdateMD5(Context, Padding, PadLen);
 
   { FIX: the original code had a no-op CopyPtr(@Context, @Context, ...)
-    here. Removed â€” under -O2 this self-copy may expand to a memmove with
+    here. Removed ¡ª under -O2 this self-copy may expand to a memmove with
     overlap detection and cause UB / warning noise. }
 
   { Rebuild the last 512-bit block as 16 little-endian DWORDs.

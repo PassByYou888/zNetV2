@@ -1,4 +1,4 @@
-ï»¿(*
+(*
 MIT License
 
 Copyright (c) 2026 by.LaoZhang qq600585
@@ -22,14 +22,14 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 *)
 {===============================================================================
- * Z.Cipher.imp_TSHA1.inc  â€”  SHA-1 message digest implementation
+ * Z.Cipher.imp_TSHA1.inc  ¡ª  SHA-1 message digest implementation
  *
  * Bug fixes applied (FPC O2 optimization safety):
  *   1. CRITICAL: "CopyPtr(@sdBuf, @w, SizeOf(w))" in SHA1Hash read 320 bytes
  *      from a 64-byte source buffer, overflowing 256 bytes into adjacent
  *      stack variables. Under FPC -O2 this causes non-deterministic hash
  *      values (or crashes) because the stack layout differs from -O0.
- *      FIXED: use "CopyPtr(@sdBuf[0], @w[0], SizeOf(sdBuf))" â€” copy exactly
+ *      FIXED: use "CopyPtr(@sdBuf[0], @w[0], SizeOf(sdBuf))" ¡ª copy exactly
  *      64 bytes (16 DWORDs). The remaining w[16..79] are computed by the
  *      message-schedule expansion loop.
  *   2. Explicitly zero-fill the entire w[] array before use (FillPtr), so

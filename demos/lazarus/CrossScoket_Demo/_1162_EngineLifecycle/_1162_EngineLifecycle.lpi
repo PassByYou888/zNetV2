@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG>
+  <ProjectOptions>
+    <Version Value="12"/>
+    <General>
+      <Flags>
+        <MainUnitHasCreateFormStatements Value="False"/>
+        <MainUnitHasTitleStatement Value="False"/>
+      </Flags>
+      <SessionStorage Value="InProjectDir"/>
+      <MainUnit Value="0"/>
+      <Title Value="_1162_EngineLifecycle"/>
+      <UseAppBundle Value="False"/>
+      <ResourceType Value="res"/>
+    </General>
+    <BuildModes Count="1">
+      <Item1 Name="Default" Default="True"/>
+    </BuildModes>
+    <Units Count="2">
+      <Unit0>
+        <Filename Value="_1162_EngineLifecycle.lpr"/>
+        <IsPartOfProject Value="True"/>
+      </Unit0>
+      <Unit1>
+        <Filename Value="_1162_EngineLifecycleForm.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormEngineLifecycle"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+      </Unit1>
+    </Units>
+    <RequiredPackages Count="2">
+      <Item1>
+        <PackageName Value="LCL"/>
+      </Item1>
+      <Item2>
+        <PackageName Value="FCL"/>
+      </Item2>
+    </RequiredPackages>
+  </ProjectOptions>
+  <CompilerOptions>
+    <Version Value="11"/>
+    <Target>
+      <Filename Value="../binary/_1162_EngineLifecycle"/>
+    </Target>
+    <SearchPaths>
+      <OtherUnitFiles Value="../Common"/>
+      <UnitOutputDirectory Value="../Temp/lib/_1162_EngineLifecycle"/>
+    </SearchPaths>
+    <Parsing>
+      <SyntaxMode Value="Delphi"/>
+    </Parsing>
+    <CodeGeneration>
+      <SmartLinkUnit Value="True"/>
+      <RelocatableUnit Value="True"/>
+    </CodeGeneration>
+    <Linking>
+      <DebugInfo>
+        <LinkSmart Value="True"/>
+      </DebugInfo>
+    </Linking>
+  </CompilerOptions>
+</CONFIG>

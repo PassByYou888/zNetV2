@@ -1,4 +1,4 @@
-ï»¿(*
+(*
 MIT License
 
 Copyright (c) 2026 by.LaoZhang qq600585
@@ -31,7 +31,7 @@ SOFTWARE.
  *
  * Bug fixes applied (FPC -O2 optimization safety):
  *
- *   1. CRITICAL â€” every TCipher_X.Create constructor called
+ *   1. CRITICAL ¡ª every TCipher_X.Create constructor called
  *      "TCipher.GetKey(@KeyBuffer_, k)" but ignored the Boolean result.
  *      When the stored key style did not match the cipher (e.g. a 64-bit
  *      key handed to AES-128, which expects a dynamic byte key), GetKey
@@ -41,20 +41,20 @@ SOFTWARE.
  *      FIXED by pre-zeroing the local key context with FillPtr and
  *      checking the GetKey result where it affects control flow.
  *
- *   2. CRITICAL â€” TCipher_Base.Test set "m64.Size := 999" and then
+ *   2. CRITICAL ¡ª TCipher_Base.Test set "m64.Size := 999" and then
  *      filled only "999 div 4 = 249" DWORDs (= 996 bytes). The last
  *      3 bytes were never written; umlStreamMD5 then read uninitialized
  *      memory, and the round-trip MD5 comparison failed non-
  *      deterministically. FIXED by using m64.Size := 1000, which is
  *      divisible by 4 and fully covered by the MT19937 fill.
  *
- *   3. CRITICAL â€” CreateCipherClassFromBuffer (both overloads) called
+ *   3. CRITICAL ¡ª CreateCipherClassFromBuffer (both overloads) called
  *      "CopyPtr(@key[0], @Result.FLastGenerateKey[0], Length(key))"
  *      without guarding against Length(key) = 0. For an empty buffer this
  *      dereferences @key[0] out of bounds. FIXED with explicit length
  *      checks and by falling back to an empty-password key schedule.
  *
- *   4. SEVERE â€” TCipher_Base.Process accepted a caller-supplied Level_
+ *   4. SEVERE ¡ª TCipher_Base.Process accepted a caller-supplied Level_
  *      without range checking. A negative value produced "FLevel - 1"
  *      as the upper bound of the encrypt loop, whose behaviour on
  *      ordinal-for-loops is implementation-defined. FIXED by clamping
@@ -71,7 +71,7 @@ SOFTWARE.
  *}
 
 {===============================================================================
- * TCipher_Base â€” abstract base class
+ * TCipher_Base ¡ª abstract base class
  *===============================================================================}
 
 constructor TCipher_Tool_Base.Create(KeyBuffer_: TCipherKeyBuffer);

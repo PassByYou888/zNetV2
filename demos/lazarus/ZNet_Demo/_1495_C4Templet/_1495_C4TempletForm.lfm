@@ -1,0 +1,412 @@
+object FormC4Templet: TFormC4Templet
+  Left = 0
+  Top = 0
+  Caption = 'C4 应用模板生成器 · 从注册表挑类，生成可直接粘贴的 templet（1495）'
+  ClientHeight = 940
+  ClientWidth = 1180
+  Color = 15922165
+  Font.Color = 2105376
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  Constraints.MinWidth = 1080
+  Constraints.MinHeight = 860
+  LCLVersion = '4.8.0.0'
+  object FHeader: TPanel
+    Left = 0
+    Top = 0
+    Width = 1180
+    Height = 88
+    Align = alTop
+    BevelOuter = bvNone
+    BorderStyle = bsNone
+    Color = 16777215
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object FTitle: TLabel
+      Left = 24
+      Top = 14
+      Width = 300
+      Height = 34
+      Caption = 'C4 应用模板生成器'
+      Font.Color = 2105376
+      Font.Height = -29
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object FSubTitle: TLabel
+      Left = 26
+      Top = 52
+      Width = 900
+      Height = 22
+      Caption = '类清单直接读 C4 注册表（C40_Registed），勾选后生成一份带注释的 templet；不联网、不写注册表，只产出文本'
+      Font.Color = 5921370
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      Transparent = True
+    end
+    object FBadge: TLabel
+      Left = 960
+      Top = 28
+      Width = 192
+      Height = 26
+      Alignment = taRightJustify
+      Caption = '只读注册表'
+      Font.Color = 11842740
+      Font.Height = -17
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+  end
+  object FCardApp: TPanel
+    Left = 20
+    Top = 96
+    Width = 1140
+    Height = 148
+    BevelOuter = bvNone
+    Color = 16777215
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 1
+    object FCardAppTitle: TLabel
+      Left = 20
+      Top = 12
+      Width = 300
+      Height = 28
+      Caption = '应用参数'
+      Font.Color = 2105376
+      Font.Height = -21
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object FAppCap: TLabel
+      Left = 20
+      Top = 50
+      Width = 60
+      Height = 20
+      Caption = '应用名'
+      Font.Color = 9211020
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      Transparent = True
+    end
+    object FEdApp: TEdit
+      Left = 20
+      Top = 72
+      Width = 220
+      Height = 30
+      TabOrder = 0
+      Text = 'DemoApp'
+    end
+    object FHostCap: TLabel
+      Left = 260
+      Top = 50
+      Width = 40
+      Height = 20
+      Caption = '主机'
+      Font.Color = 9211020
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      Transparent = True
+    end
+    object FEdHost: TEdit
+      Left = 260
+      Top = 72
+      Width = 140
+      Height = 30
+      TabOrder = 1
+      Text = '127.0.0.1'
+    end
+    object FPortCap: TLabel
+      Left = 420
+      Top = 50
+      Width = 40
+      Height = 20
+      Caption = '端口'
+      Font.Color = 9211020
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      Transparent = True
+    end
+    object FEdPort: TEdit
+      Left = 420
+      Top = 72
+      Width = 100
+      Height = 30
+      TabOrder = 2
+      Text = '10100'
+    end
+    object FDepCap: TLabel
+      Left = 540
+      Top = 50
+      Width = 260
+      Height = 20
+      Caption = '服务依赖（逗号分隔，可空）'
+      Font.Color = 9211020
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      Transparent = True
+    end
+    object FEdDepend: TEdit
+      Left = 540
+      Top = 72
+      Width = 360
+      Height = 30
+      TabOrder = 3
+      Text = 'DP'
+    end
+    object FBtnFill: TButton
+      Left = 920
+      Top = 70
+      Width = 100
+      Height = 34
+      Caption = '填默认'
+      TabOrder = 4
+      OnClick = BtnFillClick
+    end
+    object FBtnClearSel: TButton
+      Left = 1030
+      Top = 70
+      Width = 90
+      Height = 34
+      Caption = '清空勾选'
+      TabOrder = 5
+      OnClick = BtnClearSelClick
+    end
+  end
+  object FCardLists: TPanel
+    Left = 20
+    Top = 256
+    Width = 1140
+    Height = 268
+    BevelOuter = bvNone
+    Color = 16777215
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 2
+    object FCardListsTitle: TLabel
+      Left = 20
+      Top = 12
+      Width = 520
+      Height = 28
+      Caption = '注册表里的类（勾选后进模板）'
+      Font.Color = 2105376
+      Font.Height = -21
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object FCliCap: TLabel
+      Left = 20
+      Top = 50
+      Width = 80
+      Height = 20
+      Caption = '客户端类'
+      Font.Color = 9211020
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      Transparent = True
+    end
+    object FSvcCap: TLabel
+      Left = 590
+      Top = 50
+      Width = 80
+      Height = 20
+      Caption = '服务端类'
+      Font.Color = 9211020
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      Transparent = True
+    end
+    object FListCli: TCheckListBox
+      Left = 20
+      Top = 74
+      Width = 540
+      Height = 174
+      ItemHeight = 22
+      TabOrder = 0
+      OnClickCheck = ListClickCheck
+    end
+    object FListSvc: TCheckListBox
+      Left = 590
+      Top = 74
+      Width = 530
+      Height = 174
+      ItemHeight = 22
+      TabOrder = 1
+      OnClickCheck = ListClickCheck
+    end
+  end
+  object FCardOut: TPanel
+    Left = 20
+    Top = 536
+    Width = 1140
+    Height = 196
+    BevelOuter = bvNone
+    Color = 16777215
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 3
+    object FCardOutTitle: TLabel
+      Left = 20
+      Top = 12
+      Width = 400
+      Height = 28
+      Caption = '生成的 templet 片段'
+      Font.Color = 2105376
+      Font.Height = -21
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object FOutMemo: TMemo
+      Left = 20
+      Top = 48
+      Width = 1100
+      Height = 96
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      ScrollBars = ssBoth
+      TabOrder = 0
+      WordWrap = False
+    end
+    object FBtnGen: TButton
+      Left = 20
+      Top = 152
+      Width = 110
+      Height = 32
+      Caption = '生成'
+      TabOrder = 1
+      OnClick = BtnGenClick
+    end
+    object FBtnSave: TButton
+      Left = 142
+      Top = 152
+      Width = 130
+      Height = 32
+      Caption = '保存到文件'
+      TabOrder = 2
+      OnClick = BtnSaveClick
+    end
+    object FGenNote: TLabel
+      Left = 290
+      Top = 158
+      Width = 520
+      Height = 20
+      Caption = '保存成 _1495_C4Templet_templet.pas，就在 exe 同目录'
+      Font.Color = 9211020
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      Transparent = True
+    end
+  end
+  object FLogCard: TPanel
+    Left = 20
+    Top = 744
+    Width = 1140
+    Height = 148
+    BevelOuter = bvNone
+    Color = 16777215
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 4
+    object FLogTitle: TLabel
+      Left = 20
+      Top = 10
+      Width = 300
+      Height = 26
+      Caption = '日志'
+      Font.Color = 2105376
+      Font.Height = -19
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object FLogMemo: TMemo
+      Left = 20
+      Top = 42
+      Width = 1100
+      Height = 96
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      ScrollBars = ssVertical
+      TabOrder = 0
+    end
+  end
+  object FStatus: TPanel
+    Left = 0
+    Top = 908
+    Width = 1180
+    Height = 32
+    Align = alBottom
+    BevelOuter = bvNone
+    Color = 16777215
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 5
+    object FStatusLeft: TLabel
+      Left = 12
+      Top = 6
+      Width = 700
+      Height = 20
+      Caption = '勾选左边两列，点「生成」；勾几项就写几项，模板只反映这一次的选择'
+      Font.Color = 9211020
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      Transparent = True
+    end
+    object FStatusRight: TLabel
+      Left = 1000
+      Top = 6
+      Width = 168
+      Height = 20
+      Alignment = taRightJustify
+      Caption = '--:--:--'
+      Font.Color = 9211020
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      Transparent = True
+    end
+  end
+  object FTick: TTimer
+    Interval = 250
+    OnTimer = TimerTick
+    Left = 8
+    Top = 8
+  end
+end

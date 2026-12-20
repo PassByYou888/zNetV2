@@ -1,0 +1,272 @@
+object FormParallelDigest: TFormParallelDigest
+  Left = 0
+  Top = 0
+  Caption = 'ZNet 摘要核心校验台 · 并行摘要的七条不变量（1488）'
+  ClientHeight = 760
+  ClientWidth = 1180
+  Color = 15922165
+  Font.Color = 2105376
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  Constraints.MinWidth = 1080
+  Constraints.MinHeight = 720
+  LCLVersion = '4.8.0.0'
+  object FHeader: TPanel
+    Left = 0
+    Top = 0
+    Width = 1180
+    Height = 88
+    Align = alTop
+    BevelOuter = bvNone
+    BorderStyle = bsNone
+    Color = 16777215
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object FTitle: TLabel
+      Left = 24
+      Top = 14
+      Width = 300
+      Height = 34
+      Caption = '摘要核心校验台'
+      Font.Color = 2105376
+      Font.Height = -29
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object FSubTitle: TLabel
+      Left = 26
+      Top = 52
+      Width = 1000
+      Height = 22
+      Caption = '把 1488_DigestCoreTest 的控制台断言搬到窗口里：并行摘要必须与串行结果逐字节一致，取消必须真的停得下来'
+      Font.Color = 5921370
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      Transparent = True
+    end
+    object FBadge: TLabel
+      Left = 1040
+      Top = 28
+      Width = 112
+      Height = 26
+      Alignment = taRightJustify
+      Caption = 'idle'
+      Font.Color = 11842740
+      Font.Height = -17
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+  end
+  object FCard: TPanel
+    Left = 20
+    Top = 100
+    Width = 560
+    Height = 360
+    BevelOuter = bvNone
+    Color = 16777215
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 1
+    object FCardTitle: TLabel
+      Left = 20
+      Top = 14
+      Width = 220
+      Height = 28
+      Caption = '参数'
+      Font.Color = 2105376
+      Font.Height = -21
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object FHint: TLabel
+      Left = 20
+      Top = 46
+      Width = 520
+      Height = 20
+      Caption = '块大小决定任务粒度；workers 决定并行度；big 决定峰值与取消检查用的大文件'
+      Font.Color = 5921370
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      Transparent = True
+    end
+    object FBlockCap: TLabel
+      Left = 20
+      Top = 82
+      Width = 90
+      Height = 22
+      Caption = '块大小'
+      Font.Color = 5921370
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object FBlockEdit: TEdit
+      Left = 130
+      Top = 78
+      Width = 120
+      Height = 30
+      TabOrder = 0
+      Text = '65536'
+    end
+    object FWorkersCap: TLabel
+      Left = 20
+      Top = 122
+      Width = 90
+      Height = 22
+      Caption = '工作线程'
+      Font.Color = 5921370
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object FWorkersEdit: TEdit
+      Left = 130
+      Top = 118
+      Width = 120
+      Height = 30
+      TabOrder = 1
+      Text = '8'
+    end
+    object FBigCap: TLabel
+      Left = 20
+      Top = 162
+      Width = 100
+      Height = 22
+      Caption = '大文件 MB'
+      Font.Color = 5921370
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object FBigEdit: TEdit
+      Left = 130
+      Top = 158
+      Width = 120
+      Height = 30
+      TabOrder = 2
+      Text = '8'
+    end
+    object FBtnRun: TButton
+      Left = 20
+      Top = 208
+      Width = 180
+      Height = 44
+      Caption = 'Run checks'
+      TabOrder = 3
+      OnClick = BtnRunClick
+    end
+    object FBtnCancel: TButton
+      Left = 216
+      Top = 208
+      Width = 160
+      Height = 44
+      Caption = 'Cancel'
+      TabOrder = 4
+      OnClick = BtnCancelClick
+    end
+  end
+  object FCard2: TPanel
+    Left = 600
+    Top = 100
+    Width = 560
+    Height = 360
+    BevelOuter = bvNone
+    Color = 16777215
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 2
+    object FCard2Title: TLabel
+      Left = 20
+      Top = 14
+      Width = 220
+      Height = 28
+      Caption = '结果'
+      Font.Color = 2105376
+      Font.Height = -21
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object FResultMemo: TMemo
+      Left = 20
+      Top = 52
+      Width = 520
+      Height = 292
+      Font.Color = 2105376
+      Font.Height = -16
+      Font.Name = 'Consolas'
+      Font.Style = []
+      Lines.Strings = (
+        'pass 0   fail 0')
+      ParentFont = False
+      ReadOnly = True
+      WordWrap = True
+      ScrollBars = ssVertical
+      TabOrder = 0
+    end
+  end
+  object FLogCard: TPanel
+    Left = 20
+    Top = 472
+    Width = 1140
+    Height = 268
+    BevelOuter = bvNone
+    Color = 16777215
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 3
+    object FLogTitle: TLabel
+      Left = 20
+      Top = 10
+      Width = 300
+      Height = 24
+      Caption = '逐条断言（同时写入 _run.log）'
+      Font.Color = 5921370
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object FLogMemo: TMemo
+      Left = 20
+      Top = 42
+      Width = 1100
+      Height = 214
+      Font.Color = 2105376
+      Font.Height = -16
+      Font.Name = 'Consolas'
+      Font.Style = []
+      ParentFont = False
+      ReadOnly = True
+      WordWrap = True
+      ScrollBars = ssVertical
+      TabOrder = 0
+    end
+  end
+  object FTick: TTimer
+    Interval = 200
+    OnTimer = TickTimer
+    Left = 1112
+    Top = 104
+  end
+end

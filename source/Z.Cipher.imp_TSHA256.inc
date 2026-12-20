@@ -1,4 +1,4 @@
-ï»¿(*
+(*
 MIT License
 
 Copyright (c) 2026 by.LaoZhang qq600585
@@ -29,13 +29,13 @@ SOFTWARE.
  *
  * Bug fixes applied (FPC -O2 optimization safety):
  *
- *   1. CRITICAL â€” Compute used "i: ShortInt" as the loop counter for the
+ *   1. CRITICAL ¡ª Compute used "i: ShortInt" as the loop counter for the
  *      16- and 48-element schedule loops. Although 0..63 fits in ShortInt,
  *      FPC -O2 may allocate the counter in a 16-bit register and insert
  *      signed-overflow checks or mis-optimise the loop bound under -Cr /
  *      -Co. FIXED by using Integer.
  *
- *   2. CRITICAL â€” the previous implementation accessed the digest state
+ *   2. CRITICAL ¡ª the previous implementation accessed the digest state
  *      through "PDWORD(@Digest[0])^", which assumes 4-byte alignment of
  *      the caller's TSHA256Digest. That assumption holds for stack
  *      variables but not for a PByte slice of a larger buffer. On
@@ -45,12 +45,12 @@ SOFTWARE.
  *      8-word state through a local "State: array [0 .. 7] of DWORD"
  *      buffer via CopyPtr.
  *
- *   3. SEVERE â€” SHA256 padding workspace "ChunkBuf" was not zeroed before
+ *   3. SEVERE ¡ª SHA256 padding workspace "ChunkBuf" was not zeroed before
  *      use; under FPC -O2 the compiler may reuse the same stack slot for
  *      both ChunkBuf and other temporaries, leaking bytes into the length
  *      field of the final block. FIXED by an explicit FillPtr at entry.
  *
- *   4. SEVERE â€” the 64-DWORD message schedule "w" in Compute is now
+ *   4. SEVERE ¡ª the 64-DWORD message schedule "w" in Compute is now
  *      explicitly zeroed before use, for the same reason as (3).
  *
  *   5. FillPtrByte is replaced with FillPtr to match the project

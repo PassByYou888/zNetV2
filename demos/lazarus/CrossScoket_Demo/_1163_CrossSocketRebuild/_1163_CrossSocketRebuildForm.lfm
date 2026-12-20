@@ -1,0 +1,479 @@
+object FormRebuild: TFormRebuild
+  Left = 60
+  Top = 60
+  Caption = 'CrossSocket 1163 - Rebuild cost'
+  ClientHeight = 820
+  ClientWidth = 1280
+  Color = 16316149
+  Constraints.MinHeight = 700
+  Constraints.MinWidth = 1280
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = 2105376
+  Font.Height = -16
+  Font.Name = 'Segoe UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnResize = FormResize
+  OnShow = FormShow
+  object pnlLog: TPanel
+    Left = 0
+    Top = 640
+    Width = 1280
+    Height = 180
+    Align = alBottom
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 3
+    object lblLogCap: TLabel
+      Left = 0
+      Top = 0
+      Width = 1280
+      Height = 28
+      Align = alTop
+      Caption = '   Run log'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Layout = tlCenter
+    end
+    object mmoLog: TMemo
+      Left = 0
+      Top = 28
+      Width = 1280
+      Height = 152
+      Align = alClient
+      BorderStyle = bsNone
+      Color = 16579836
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -16
+      Font.Name = 'Consolas'
+      Font.Style = []
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssVertical
+      TabOrder = 0
+      WordWrap = True
+    end
+  end
+  object pnlHead: TPanel
+    Left = 0
+    Top = 0
+    Width = 1280
+    Height = 92
+    Align = alTop
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 0
+    object lblTitle: TLabel
+      Left = 20
+      Top = 6
+      Width = 1240
+      Height = 34
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = 'CrossSocket 1163 - Rebuild cost'
+      Font.Height = -27
+      Font.Style = [fsBold]
+      ParentFont = False
+      Layout = tlCenter
+    end
+    object lblSubtitle: TLabel
+      Left = 20
+      Top = 44
+      Width = 1240
+      Height = 20
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = 'Drop the whole batch and dial it back at once: the time from "all down" to "all up" is one rebuild. Server is sink only.'
+      Font.Color = 6316128
+      ParentFont = False
+    end
+    object lblHint: TLabel
+      Left = 20
+      Top = 66
+      Width = 1240
+      Height = 20
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = 'Path: set connections / hold seconds / cycles / port -> Start -> watch rebuild ms and P50/P99 per round -> Stop to abort.'
+      Font.Color = 8421504
+      ParentFont = False
+    end
+  end
+  object pnlParams: TPanel
+    Left = 0
+    Top = 92
+    Width = 1280
+    Height = 58
+    Align = alTop
+    BevelOuter = bvNone
+    Color = 15921133
+    ParentBackground = False
+    TabOrder = 1
+    object lblConns: TLabel
+      Left = 20
+      Top = 19
+      Width = 62
+      Height = 20
+      Caption = 'Conns'
+    end
+    object lblHold: TLabel
+      Left = 200
+      Top = 19
+      Width = 60
+      Height = 20
+      Caption = 'Hold sec'
+    end
+    object lblCycles: TLabel
+      Left = 324
+      Top = 19
+      Width = 48
+      Height = 20
+      Caption = 'Cycles'
+    end
+    object lblPort: TLabel
+      Left = 448
+      Top = 19
+      Width = 34
+      Height = 20
+      Caption = 'Port'
+    end
+    object lblState: TLabel
+      Left = 926
+      Top = 19
+      Width = 330
+      Height = 20
+      Anchors = [akTop, akRight]
+      AutoSize = False
+      Caption = 'Idle'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object edConns: TEdit
+      Left = 88
+      Top = 13
+      Width = 84
+      Height = 28
+      MaxLength = 5
+      NumbersOnly = True
+      TabOrder = 0
+      Text = '1000'
+    end
+    object edHold: TEdit
+      Left = 264
+      Top = 13
+      Width = 52
+      Height = 28
+      MaxLength = 3
+      NumbersOnly = True
+      TabOrder = 1
+      Text = '2'
+    end
+    object edCycles: TEdit
+      Left = 376
+      Top = 13
+      Width = 56
+      Height = 28
+      MaxLength = 2
+      NumbersOnly = True
+      TabOrder = 2
+      Text = '10'
+    end
+    object edPort: TEdit
+      Left = 488
+      Top = 13
+      Width = 76
+      Height = 28
+      MaxLength = 5
+      NumbersOnly = True
+      TabOrder = 3
+      Text = '9600'
+    end
+    object btnStart: TButton
+      Left = 586
+      Top = 10
+      Width = 96
+      Height = 36
+      Caption = 'Start'
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 4
+      OnClick = btnStartClick
+    end
+    object btnStop: TButton
+      Left = 690
+      Top = 10
+      Width = 92
+      Height = 36
+      Caption = 'Stop'
+      Enabled = False
+      TabOrder = 5
+      OnClick = btnStopClick
+    end
+    object btnClear: TButton
+      Left = 790
+      Top = 10
+      Width = 104
+      Height = 36
+      Caption = 'Clear log'
+      TabOrder = 6
+      OnClick = btnClearClick
+    end
+  end
+  object pnlStats: TPanel
+    Left = 0
+    Top = 150
+    Width = 1280
+    Height = 96
+    Align = alTop
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 2
+    object pnlCell1: TPanel
+      Left = 0
+      Top = 0
+      Width = 213
+      Height = 96
+      Align = alLeft
+      BevelOuter = bvNone
+      Color = clWhite
+      ParentBackground = False
+      TabOrder = 0
+      object lblCap1: TLabel
+        Left = 16
+        Top = 12
+        Width = 181
+        Height = 20
+        Anchors = [akLeft, akTop, akRight]
+        AutoSize = False
+        Caption = 'Online now'
+        Font.Color = 6842728
+        ParentFont = False
+      end
+      object lblVal1: TLabel
+        Left = 16
+        Top = 38
+        Width = 181
+        Height = 34
+        Anchors = [akLeft, akTop, akRight]
+        AutoSize = False
+        Caption = '0'
+        Font.Height = -27
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+    end
+    object pnlCell2: TPanel
+      Left = 213
+      Top = 0
+      Width = 213
+      Height = 96
+      Align = alLeft
+      BevelOuter = bvNone
+      Color = clWhite
+      ParentBackground = False
+      TabOrder = 1
+      object lblCap2: TLabel
+        Left = 16
+        Top = 12
+        Width = 181
+        Height = 20
+        Anchors = [akLeft, akTop, akRight]
+        AutoSize = False
+        Caption = 'Last rebuild ms'
+        Font.Color = 6842728
+        ParentFont = False
+      end
+      object lblVal2: TLabel
+        Left = 16
+        Top = 38
+        Width = 181
+        Height = 34
+        Anchors = [akLeft, akTop, akRight]
+        AutoSize = False
+        Caption = '0'
+        Font.Height = -27
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+    end
+    object pnlCell3: TPanel
+      Left = 426
+      Top = 0
+      Width = 213
+      Height = 96
+      Align = alLeft
+      BevelOuter = bvNone
+      Color = clWhite
+      ParentBackground = False
+      TabOrder = 2
+      object lblCap3: TLabel
+        Left = 16
+        Top = 12
+        Width = 181
+        Height = 20
+        Anchors = [akLeft, akTop, akRight]
+        AutoSize = False
+        Caption = 'P50 ms'
+        Font.Color = 6842728
+        ParentFont = False
+      end
+      object lblVal3: TLabel
+        Left = 16
+        Top = 38
+        Width = 181
+        Height = 34
+        Anchors = [akLeft, akTop, akRight]
+        AutoSize = False
+        Caption = '0'
+        Font.Height = -27
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+    end
+    object pnlCell4: TPanel
+      Left = 639
+      Top = 0
+      Width = 213
+      Height = 96
+      Align = alLeft
+      BevelOuter = bvNone
+      Color = clWhite
+      ParentBackground = False
+      TabOrder = 3
+      object lblCap4: TLabel
+        Left = 16
+        Top = 12
+        Width = 181
+        Height = 20
+        Anchors = [akLeft, akTop, akRight]
+        AutoSize = False
+        Caption = 'P99 ms'
+        Font.Color = 6842728
+        ParentFont = False
+      end
+      object lblVal4: TLabel
+        Left = 16
+        Top = 38
+        Width = 181
+        Height = 34
+        Anchors = [akLeft, akTop, akRight]
+        AutoSize = False
+        Caption = '0'
+        Font.Height = -27
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+    end
+    object pnlCell5: TPanel
+      Left = 852
+      Top = 0
+      Width = 213
+      Height = 96
+      Align = alLeft
+      BevelOuter = bvNone
+      Color = clWhite
+      ParentBackground = False
+      TabOrder = 4
+      object lblCap5: TLabel
+        Left = 16
+        Top = 12
+        Width = 181
+        Height = 20
+        Anchors = [akLeft, akTop, akRight]
+        AutoSize = False
+        Caption = 'Rounds'
+        Font.Color = 6842728
+        ParentFont = False
+      end
+      object lblVal5: TLabel
+        Left = 16
+        Top = 38
+        Width = 181
+        Height = 34
+        Anchors = [akLeft, akTop, akRight]
+        AutoSize = False
+        Caption = '0 / 0'
+        Font.Height = -27
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+    end
+    object pnlCell6: TPanel
+      Left = 1065
+      Top = 0
+      Width = 215
+      Height = 96
+      Align = alLeft
+      BevelOuter = bvNone
+      Color = clWhite
+      ParentBackground = False
+      TabOrder = 5
+      object lblCap6: TLabel
+        Left = 16
+        Top = 12
+        Width = 183
+        Height = 20
+        Anchors = [akLeft, akTop, akRight]
+        AutoSize = False
+        Caption = 'Handles'
+        Font.Color = 6842728
+        ParentFont = False
+      end
+      object lblVal6: TLabel
+        Left = 16
+        Top = 38
+        Width = 183
+        Height = 34
+        Anchors = [akLeft, akTop, akRight]
+        AutoSize = False
+        Caption = '0'
+        Font.Height = -27
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+    end
+  end
+  object pnlChart: TPanel
+    Left = 0
+    Top = 246
+    Width = 1280
+    Height = 394
+    Align = alClient
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 4
+    object lblChartCap: TLabel
+      Left = 14
+      Top = 8
+      Width = 1252
+      Height = 20
+      Align = alTop
+      Caption = '   Online connections (25 ms sample); each drop and climb is one rebuild'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Layout = tlCenter
+    end
+    object pbChart: TPaintBox
+      Left = 0
+      Top = 32
+      Width = 1280
+      Height = 362
+      Align = alClient
+      OnPaint = pbChartPaint
+    end
+  end
+  object tmrRefresh: TTimer
+    Interval = 25
+    OnTimer = tmrRefreshTimer
+    Left = 8
+    Top = 8
+  end
+end

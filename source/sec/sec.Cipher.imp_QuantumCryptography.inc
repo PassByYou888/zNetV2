@@ -1,4 +1,4 @@
-ï»¿(*
+(*
 MIT License
 
 Copyright (c) 2026 by.LaoZhang qq600585
@@ -30,7 +30,7 @@ SOFTWARE.
  * Bug fixes applied (FPC -O2 optimization safety):
  *   1. GenerateQuantumCryptographyPassword:
  *      empty "passwd" made "buff" a zero-length TBytes, and @buff[0] was
- *      dereferenced regardless â€” out-of-bounds access. Now we pass a dummy
+ *      dereferenced regardless ¡ª out-of-bounds access. Now we pass a dummy
  *      one-byte buffer with BufSize = 0 when the input is empty.
  *   2. CompareQuantumCryptographyPassword:
  *      same empty-input hazard as (1). Fixed with the same dummy-pointer
@@ -161,7 +161,7 @@ var
   pData: PByte;
   nSize: NativeInt;
 begin
-  { FIX: guard nil streams â€” previously this would raise an AV. }
+  { FIX: guard nil streams ¡ª previously this would raise an AV. }
   if (input = nil) or (output = nil) then
       Exit;
 

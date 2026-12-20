@@ -1,4 +1,4 @@
-ï»¿(*
+(*
 MIT License
 
 Copyright (c) 2026 by.LaoZhang qq600585
@@ -23,14 +23,14 @@ SOFTWARE.
 *)
 {
  * ============================================================================
- * Z.Cipher.imp_TRC6.inc  â€”  RC6 block cipher implementation
+ * Z.Cipher.imp_TRC6.inc  ¡ª  RC6 block cipher implementation
  *
  * RC6 (Rivest Cipher 6), AES competition finalist.
  * 128-bit block, variable key size, 20 rounds by default.
  *
  * Bug fixes applied (FPC -O2 optimization safety):
  *
- *   1. CRITICAL â€” the key-schedule loop "for k := 1 to k do" reused the
+ *   1. CRITICAL ¡ª the key-schedule loop "for k := 1 to k do" reused the
  *      loop counter "k" as its own upper bound. Under FPC -O2 the
  *      compiler hoists the bound read into a register before the loop
  *      body executes; because the register initially holds the loop
@@ -38,7 +38,7 @@ SOFTWARE.
  *      the key schedule is almost entirely wrong. FIXED by introducing a
  *      separate counter "kk" and a distinct bound variable "kCount".
  *
- *   2. CRITICAL â€” InitKey performed "Size := Size div 8" at the top of
+ *   2. CRITICAL ¡ª InitKey performed "Size := Size div 8" at the top of
  *      the routine, yet every caller passes Size as a *byte* count (32
  *      bytes of LMD-derived key material). The subsequent "xKeyLen :=
  *      Size div 4" therefore ended up with 1 instead of 8 for a 256-bit
@@ -46,7 +46,7 @@ SOFTWARE.
  *      FIXED by removing the erroneous divide-by-8; Size now retains its
  *      byte semantics and xKeyLen becomes the correct DWORD count.
  *
- *   3. CRITICAL â€” Encrypt / Decrypt accessed the caller's
+ *   3. CRITICAL ¡ª Encrypt / Decrypt accessed the caller's
  *      "TRC6Block = array [0 .. 15] of Byte" through
  *      "PDWORD(@Data[0])" and friends, which assumes 4-byte alignment.
  *      A Pascal byte array only carries a 1-byte alignment guarantee, so

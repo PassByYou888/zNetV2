@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG>
+  <ProjectOptions>
+    <Version Value="12"/>
+    <General>
+      <Flags>
+        <MainUnitHasCreateFormStatements Value="False"/>
+        <MainUnitHasTitleStatement Value="False"/>
+        <MainUnitHasScaledStatement Value="False"/>
+      </Flags>
+      <SessionStorage Value="InProjectDir"/>
+      <MainUnit Value="0"/>
+      <Title Value="_1490_PatchCoreTest"/>
+      <UseAppBundle Value="False"/>
+      <ResourceType Value="res"/>
+    </General>
+    <BuildModes Count="1">
+      <Item1 Name="Default" Default="True"/>
+    </BuildModes>
+    <PublishOptions>
+      <Version Value="2"/>
+      <UseFileFilters Value="True"/>
+    </PublishOptions>
+    <RunParams>
+      <FormatVersion Value="2"/>
+    </RunParams>
+    <Units Count="3">
+      <Unit0>
+        <Filename Value="_1490_PatchCoreTest.lpr"/>
+        <IsPartOfProject Value="True"/>
+      </Unit0>
+      <Unit1>
+        <Filename Value="_1490_PatchCore.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="_1490_PatchCore"/>
+      </Unit1>
+      <Unit2>
+        <Filename Value="..\_1400_Common\_1488_DigestCore.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="_1488_DigestCore"/>
+      </Unit2>
+    </Units>
+  </ProjectOptions>
+  <CompilerOptions>
+    <Version Value="11"/>
+    <Target>
+      <Filename Value="bin/_1490_PatchCoreTest"/>
+    </Target>
+    <SearchPaths>
+      <!-- Intentionally empty. The Z units live at the root of a different
+           mapped drive, and FPC 3.2.2 cannot take a bare drive root as a unit
+           path, so there is no relative path from here to them. Put the
+           library root into your global compiler settings, or use
+           build_test.ps1, which starts the compiler inside the library root. -->
+      <OtherUnitFiles Value=""/>
+      <UnitOutputDirectory Value="build/lpilib"/>
+    </SearchPaths>
+    <Parsing>
+      <SyntaxOptions>
+        <UseAnsiStrings Value="False"/>
+      </SyntaxOptions>
+    </Parsing>
+    <CodeGeneration>
+      <SmartLinkUnit Value="True"/>
+      <Optimizations>
+        <OptimizationLevel Value="2"/>
+      </Optimizations>
+    </CodeGeneration>
+    <Linking>
+      <Debugging>
+        <DebugInfoType Value="dsAuto"/>
+      </Debugging>
+      <Options>
+        <Win32>
+          <GraphicApplication Value="False"/>
+        </Win32>
+      </Options>
+    </Linking>
+  </CompilerOptions>
+</CONFIG>

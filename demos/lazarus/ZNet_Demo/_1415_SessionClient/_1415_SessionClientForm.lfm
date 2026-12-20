@@ -1,0 +1,579 @@
+object FormSessionClient: TFormSessionClient
+  ClientHeight = 780
+  ClientWidth = 1120
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnResize = FormResize
+  LCLVersion = '4.8.0.0'
+  object FHeader: TPanel
+    Left = 0
+    Top = 0
+    Width = 1120
+    Height = 76
+    BevelInner = bvNone
+    BevelOuter = bvNone
+    BorderStyle = bsNone
+    Caption = ''
+    Color = 16777215
+    ParentBackground = False
+    ParentColor = False
+    object FTitle: TLabel
+      Left = 24
+      Top = 14
+      Width = 500
+      Height = 34
+      AutoSize = False
+      Caption = 'ZNet 多会话定向台'
+      Font.Color = 2105376
+      Font.Height = -29
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object FSubTitle: TLabel
+      Left = 26
+      Top = 48
+      Width = 760
+      Height = 20
+      AutoSize = False
+      Caption = '一个进程里三条独立连接，看服务端能不能只点名其中一个'
+      Font.Color = 5921370
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      Transparent = True
+    end
+    object FBadge: TLabel
+      Left = 1036
+      Top = 26
+      Width = 60
+      Height = 22
+      AutoSize = False
+      Caption = '1415'
+      Font.Color = 12607488
+      Font.Height = -17
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+  end
+  object FCardConnBox: TPanel
+    Left = 16
+    Top = 88
+    Width = 1088
+    Height = 152
+    BevelInner = bvNone
+    BevelOuter = bvNone
+    BorderStyle = bsNone
+    Caption = ''
+    Color = 16777215
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object FCardConnAccent: TShape
+      Left = 0
+      Top = 0
+      Width = 4
+      Height = 42
+      Brush.Color = 12607488
+      Pen.Color = 12607488
+      Shape = stRectangle
+    end
+    object FCardConnTitle: TLabel
+      Left = 20
+      Top = 12
+      Width = 40
+      Height = 20
+      Caption = '连接三条会话'
+      Font.Color = 2105376
+      Font.Height = -17
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object FCardConnBody: TPanel
+      Left = 20
+      Top = 42
+      Width = 1052
+      Height = 110
+      BevelInner = bvNone
+      BevelOuter = bvNone
+      BorderStyle = bsNone
+      Caption = ''
+      Color = 16777215
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 1
+      object FCapHost: TLabel
+        Left = 0
+        Top = 10
+        Width = 40
+        Height = 20
+        AutoSize = False
+        Caption = '主机'
+        Font.Color = 9211020
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        Font.Style = []
+        ParentFont = False
+        Transparent = True
+      end
+      object FEdHost: TEdit
+        Left = 44
+        Top = 6
+        Width = 190
+        Height = 32
+        Font.Color = 2105376
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        Font.Style = []
+        ParentFont = False
+        TabOrder = 0
+        Text = '127.0.0.1'
+      end
+      object FCapPort: TLabel
+        Left = 254
+        Top = 10
+        Width = 40
+        Height = 20
+        AutoSize = False
+        Caption = '端口'
+        Font.Color = 9211020
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        Font.Style = []
+        ParentFont = False
+        Transparent = True
+      end
+      object FEdPort: TEdit
+        Left = 298
+        Top = 6
+        Width = 100
+        Height = 32
+        Font.Color = 2105376
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        Font.Style = []
+        ParentFont = False
+        Text = '10020'
+      end
+      object FBtnAll: TButton
+        Left = 416
+        Top = 4
+        Width = 160
+        Height = 36
+        Caption = '连接全部三条'
+        Font.Color = 2105376
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        Font.Style = [fsBold]
+        ParentFont = False
+        OnClick = BtnAllClick
+      end
+      object FBtnCloseAll: TButton
+        Left = 586
+        Top = 4
+        Width = 130
+        Height = 36
+        Caption = '全部断开'
+        Font.Color = 2105376
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        Font.Style = []
+        ParentFont = False
+        OnClick = BtnCloseAllClick
+        Enabled = False
+      end
+      object FDot: TShape
+        Left = 2
+        Top = 60
+        Width = 12
+        Height = 12
+        Brush.Color = 11843774
+        Pen.Color = 11843774
+        Shape = stCircle
+      end
+      object FState: TLabel
+        Left = 22
+        Top = 56
+        Width = 460
+        Height = 22
+        AutoSize = False
+        Caption = '三条都未连接'
+        Font.Color = 5921370
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = True
+      end
+      object FHint: TLabel
+        Left = 22
+        Top = 82
+        Width = 1030
+        Height = 20
+        AutoSize = False
+        Caption = '每条连接各带一个 slot 编号报到；服务端只向被点名的 slot 发消息。'
+        Font.Color = 9211020
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        Font.Style = []
+        ParentFont = False
+        Transparent = True
+      end
+    end
+  end
+  object FCardRowsBox: TPanel
+    Left = 16
+    Top = 252
+    Width = 1088
+    Height = 232
+    BevelInner = bvNone
+    BevelOuter = bvNone
+    BorderStyle = bsNone
+    Caption = ''
+    Color = 16777215
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object FCardRowsAccent: TShape
+      Left = 0
+      Top = 0
+      Width = 4
+      Height = 42
+      Brush.Color = 4168260
+      Pen.Color = 4168260
+      Shape = stRectangle
+    end
+    object FCardRowsTitle: TLabel
+      Left = 20
+      Top = 12
+      Width = 40
+      Height = 20
+      Caption = '三条会话'
+      Font.Color = 2105376
+      Font.Height = -17
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object FCardRowsBody: TPanel
+      Left = 20
+      Top = 42
+      Width = 1052
+      Height = 190
+      BevelInner = bvNone
+      BevelOuter = bvNone
+      BorderStyle = bsNone
+      Caption = ''
+      Color = 16777215
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 1
+      object FCapName0: TLabel
+        Left = 0
+        Top = 8
+        Width = 110
+        Height = 22
+        AutoSize = False
+        Caption = '会话 A'
+        Font.Color = 9211020
+        Font.Height = -18
+        Font.Name = 'Microsoft YaHei UI'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = True
+      end
+      object FCapState0: TLabel
+        Left = 120
+        Top = 10
+        Width = 130
+        Height = 20
+        AutoSize = False
+        Caption = '未连接'
+        Font.Color = 9211020
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        Font.Style = []
+        ParentFont = False
+        Transparent = True
+      end
+      object FCapMsg0: TLabel
+        Left = 260
+        Top = 10
+        Width = 470
+        Height = 20
+        AutoSize = False
+        Caption = '还没有收到定向消息'
+        Font.Color = 5921370
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        Font.Style = []
+        ParentFont = False
+        Transparent = True
+      end
+      object FBtnOne0: TButton
+        Left = 742
+        Top = 3
+        Width = 120
+        Height = 34
+        Caption = '连这一条'
+        OnClick = BtnOneClick
+        TabOrder = 0
+        Tag = 0
+      end
+      object FBtnDrop0: TButton
+        Left = 872
+        Top = 3
+        Width = 120
+        Height = 34
+        Enabled = False
+        Caption = '断开这条'
+        OnClick = BtnDropClick
+        TabOrder = 3
+        Tag = 0
+      end
+      object FCapName1: TLabel
+        Left = 0
+        Top = 56
+        Width = 110
+        Height = 22
+        AutoSize = False
+        Caption = '会话 B'
+        Font.Color = 9211020
+        Font.Height = -18
+        Font.Name = 'Microsoft YaHei UI'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = True
+      end
+      object FCapState1: TLabel
+        Left = 120
+        Top = 58
+        Width = 130
+        Height = 20
+        AutoSize = False
+        Caption = '未连接'
+        Font.Color = 9211020
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        Font.Style = []
+        ParentFont = False
+        Transparent = True
+      end
+      object FCapMsg1: TLabel
+        Left = 260
+        Top = 58
+        Width = 470
+        Height = 20
+        AutoSize = False
+        Caption = '还没有收到定向消息'
+        Font.Color = 5921370
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        Font.Style = []
+        ParentFont = False
+        Transparent = True
+      end
+      object FBtnOne1: TButton
+        Left = 742
+        Top = 51
+        Width = 120
+        Height = 34
+        Caption = '连这一条'
+        OnClick = BtnOneClick
+        TabOrder = 1
+        Tag = 1
+      end
+      object FBtnDrop1: TButton
+        Left = 872
+        Top = 51
+        Width = 120
+        Height = 34
+        Enabled = False
+        Caption = '断开这条'
+        OnClick = BtnDropClick
+        TabOrder = 4
+        Tag = 1
+      end
+      object FCapName2: TLabel
+        Left = 0
+        Top = 104
+        Width = 110
+        Height = 22
+        AutoSize = False
+        Caption = '会话 C'
+        Font.Color = 9211020
+        Font.Height = -18
+        Font.Name = 'Microsoft YaHei UI'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Transparent = True
+      end
+      object FCapState2: TLabel
+        Left = 120
+        Top = 106
+        Width = 130
+        Height = 20
+        AutoSize = False
+        Caption = '未连接'
+        Font.Color = 9211020
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        Font.Style = []
+        ParentFont = False
+        Transparent = True
+      end
+      object FCapMsg2: TLabel
+        Left = 260
+        Top = 106
+        Width = 470
+        Height = 20
+        AutoSize = False
+        Caption = '还没有收到定向消息'
+        Font.Color = 5921370
+        Font.Height = -16
+        Font.Name = 'Microsoft YaHei UI'
+        Font.Style = []
+        ParentFont = False
+        Transparent = True
+      end
+      object FBtnOne2: TButton
+        Left = 742
+        Top = 99
+        Width = 120
+        Height = 34
+        Caption = '连这一条'
+        OnClick = BtnOneClick
+        TabOrder = 2
+        Tag = 2
+      end
+      object FBtnDrop2: TButton
+        Left = 872
+        Top = 99
+        Width = 120
+        Height = 34
+        Enabled = False
+        Caption = '断开这条'
+        OnClick = BtnDropClick
+        TabOrder = 5
+        Tag = 2
+      end
+    end
+  end
+  object FCardLogBox: TPanel
+    Left = 16
+    Top = 496
+    Width = 1088
+    Height = 236
+    BevelInner = bvNone
+    BevelOuter = bvNone
+    BorderStyle = bsNone
+    Caption = ''
+    Color = 16777215
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object FCardLogAccent: TShape
+      Left = 0
+      Top = 0
+      Width = 4
+      Height = 42
+      Brush.Color = 32976
+      Pen.Color = 32976
+      Shape = stRectangle
+    end
+    object FCardLogTitle: TLabel
+      Left = 20
+      Top = 12
+      Width = 40
+      Height = 20
+      Caption = '会话日志'
+      Font.Color = 2105376
+      Font.Height = -17
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object FCardLogBody: TPanel
+      Left = 20
+      Top = 42
+      Width = 1052
+      Height = 194
+      BevelInner = bvNone
+      BevelOuter = bvNone
+      BorderStyle = bsNone
+      Caption = ''
+      Color = 16777215
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 1
+      object FMemo: TMemo
+        Left = 0
+        Top = 0
+        Width = 1052
+        Height = 194
+        BorderStyle = bsNone
+        Color = 16579836
+        Font.Color = 2105376
+        Font.Height = -16
+        Font.Name = 'Consolas'
+        Font.Style = []
+        ParentFont = False
+        ReadOnly = True
+        WordWrap = True
+        ScrollBars = ssVertical
+        TabOrder = 0
+        WordWrap = True
+      end
+    end
+  end
+  object FStatus: TPanel
+    Left = 0
+    Top = 748
+    Width = 1120
+    Height = 32
+    BevelInner = bvNone
+    BevelOuter = bvNone
+    BorderStyle = bsNone
+    Caption = ''
+    Color = 16777215
+    ParentBackground = False
+    ParentColor = False
+    object FStatusLeft: TLabel
+      Left = 16
+      Top = 8
+      Width = 520
+      Height = 18
+      AutoSize = False
+      Caption = '1415 · 客户端 · 一个进程三条连接'
+      Font.Color = 9211020
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      Transparent = True
+    end
+    object FStatusRight: TLabel
+      Left = 904
+      Top = 8
+      Width = 200
+      Height = 18
+      AutoSize = False
+      Caption = ''
+      Font.Color = 9211020
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      Transparent = True
+    end
+  end
+end
+

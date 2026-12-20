@@ -1,0 +1,163 @@
+object FormLinkTest: TFormLinkTest
+  Left = 0
+  Top = 0
+  Caption = 'ZNet 链接自检 · 最小可启动工程（1494）'
+  ClientHeight = 660
+  ClientWidth = 1040
+  Color = 15922165
+  Font.Color = 2105376
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  Constraints.MinWidth = 940
+  Constraints.MinHeight = 620
+  LCLVersion = '4.8.0.0'
+  object FHeader: TPanel
+    Left = 0
+    Top = 0
+    Width = 1040
+    Height = 88
+    Align = alTop
+    BevelOuter = bvNone
+    BorderStyle = bsNone
+    Color = 16777215
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object FTitle: TLabel
+      Left = 24
+      Top = 14
+      Width = 220
+      Height = 34
+      Caption = '链接自检'
+      Font.Color = 2105376
+      Font.Height = -29
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object FSubTitle: TLabel
+      Left = 26
+      Top = 52
+      Width = 960
+      Height = 22
+      Caption = '最小可启动工程：证明 FPC 3.2.2 + Lazarus 4.8 能产出可运行的 win64 窗口，并把构建事实记录下来'
+      Font.Color = 5921370
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      Transparent = True
+    end
+  end
+  object FCard: TPanel
+    Anchors = [akLeft, akTop, akRight, akBottom]
+    Left = 20
+    Top = 100
+    Width = 480
+    Height = 340
+    BevelOuter = bvNone
+    Color = 16777215
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 1
+    object FCardTitle: TLabel
+      Left = 20
+      Top = 14
+      Width = 220
+      Height = 28
+      Caption = '构建事实'
+      Font.Color = 2105376
+      Font.Height = -21
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object FBuildInfo: TMemo
+    Anchors = [akLeft, akTop, akRight, akBottom]
+      Left = 20
+      Top = 52
+      Width = 440
+      Height = 190
+      Font.Color = 2105376
+      Font.Height = -16
+      Font.Name = 'Consolas'
+      Font.Style = []
+      ParentFont = False
+      ReadOnly = True
+      WordWrap = True
+      ScrollBars = ssVertical
+      TabOrder = 0
+    end
+    object FBtnHello: TButton
+      Left = 20
+      Top = 258
+      Width = 160
+      Height = 44
+      Caption = 'Say hello'
+      TabOrder = 1
+      OnClick = BtnHelloClick
+    end
+    object FBtnClear: TButton
+      Left = 196
+      Top = 258
+      Width = 140
+      Height = 44
+      Caption = 'Clear'
+      TabOrder = 2
+      OnClick = BtnClearClick
+    end
+  end
+  object FLogCard: TPanel
+    Anchors = [akLeft, akTop, akRight, akBottom]
+    Left = 520
+    Top = 100
+    Width = 500
+    Height = 520
+    BevelOuter = bvNone
+    Color = 16777215
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 2
+    object FLogTitle: TLabel
+      Left = 20
+      Top = 14
+      Width = 300
+      Height = 28
+      Caption = '运行日志（同时写入 _run.log）'
+      Font.Color = 2105376
+      Font.Height = -18
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object FLogMemo: TMemo
+    Anchors = [akLeft, akTop, akRight, akBottom]
+      Left = 20
+      Top = 52
+      Width = 460
+      Height = 450
+      Font.Color = 2105376
+      Font.Height = -16
+      Font.Name = 'Consolas'
+      Font.Style = []
+      ParentFont = False
+      ReadOnly = True
+      WordWrap = True
+      ScrollBars = ssVertical
+      TabOrder = 0
+    end
+  end
+  object FTick: TTimer
+    Interval = 900
+    OnTimer = TickTimer
+    Left = 992
+    Top = 24
+  end
+end

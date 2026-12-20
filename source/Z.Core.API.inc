@@ -1,4 +1,4 @@
-ï»¿(*
+(*
 MIT License
 
 Copyright (c) 2026 by.LaoZhang qq600585
@@ -774,7 +774,7 @@ begin
       if bytes_needed = 0 then
         begin
           if b <= $7F then
-            // å•å­—èŠ‚
+            // µ¥×Ö½Ú
           else if b >= $C2 then
             begin
               if b <= $DF then

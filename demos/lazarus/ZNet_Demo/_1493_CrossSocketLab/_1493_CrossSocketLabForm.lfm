@@ -1,0 +1,374 @@
+object FormCrossSocketLab: TFormCrossSocketLab
+  Left = 0
+  Top = 0
+  Caption = 'ZNet 传输实验台 · 连接负载服务端 + 回环探针（1493）'
+  ClientHeight = 760
+  ClientWidth = 1180
+  Color = 15922165
+  Font.Color = 2105376
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  Constraints.MinWidth = 1080
+  Constraints.MinHeight = 720
+  LCLVersion = '4.8.0.0'
+  object FHeader: TPanel
+    Left = 0
+    Top = 0
+    Width = 1180
+    Height = 88
+    Align = alTop
+    BevelOuter = bvNone
+    BorderStyle = bsNone
+    Color = 16777215
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object FTitle: TLabel
+      Left = 24
+      Top = 14
+      Width = 200
+      Height = 34
+      Caption = '传输实验台'
+      Font.Color = 2105376
+      Font.Height = -29
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object FSubTitle: TLabel
+      Left = 26
+      Top = 52
+      Width = 980
+      Height = 22
+      Caption = '左：按真实 accept 计数的负载服务端（Synapse 后端）  右：走真实 console 协议的回环探针，测 N 次命令的往返  下：两端日志'
+      Font.Color = 5921370
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      Transparent = True
+    end
+    object FBadge: TLabel
+      Left = 1042
+      Top = 28
+      Width = 110
+      Height = 26
+      Alignment = taRightJustify
+      Caption = '已停止'
+      Font.Color = 11842740
+      Font.Height = -17
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+  end
+  object FSrvCard: TPanel
+    Left = 20
+    Top = 100
+    Width = 560
+    Height = 360
+    BevelOuter = bvNone
+    Color = 16777215
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 1
+    object FSrvTitle: TLabel
+      Left = 20
+      Top = 14
+      Width = 260
+      Height = 28
+      Caption = '负载服务端'
+      Font.Color = 2105376
+      Font.Height = -21
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object FSrvHint: TLabel
+      Left = 20
+      Top = 46
+      Width = 500
+      Height = 20
+      Caption = '按 accept 路径真实计数：已接受 / 在服务 / 峰值 / 已关闭 / 速率'
+      Font.Color = 5921370
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      Transparent = True
+    end
+    object FPortCap: TLabel
+      Left = 20
+      Top = 82
+      Width = 70
+      Height = 22
+      Caption = '端口'
+      Font.Color = 5921370
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object FPortEdit: TEdit
+      Left = 110
+      Top = 78
+      Width = 100
+      Height = 30
+      TabOrder = 0
+      Text = '21980'
+    end
+    object FMaxCap: TLabel
+      Left = 240
+      Top = 82
+      Width = 120
+      Height = 22
+      Caption = '最大连接'
+      Font.Color = 5921370
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object FMaxEdit: TEdit
+      Left = 380
+      Top = 78
+      Width = 120
+      Height = 30
+      TabOrder = 1
+      Text = '20000'
+    end
+    object FSecCap: TLabel
+      Left = 20
+      Top = 122
+      Width = 80
+      Height = 22
+      Caption = '运行秒'
+      Font.Color = 5921370
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object FSecEdit: TEdit
+      Left = 110
+      Top = 118
+      Width = 100
+      Height = 30
+      TabOrder = 2
+      Text = '0'
+    end
+    object FBtnSrvStart: TButton
+      Left = 20
+      Top = 164
+      Width = 180
+      Height = 44
+      Caption = '启动服务'
+      TabOrder = 3
+      OnClick = BtnSrvStartClick
+    end
+    object FBtnSrvStop: TButton
+      Left = 216
+      Top = 164
+      Width = 180
+      Height = 44
+      Caption = '停止服务'
+      TabOrder = 4
+      OnClick = BtnSrvStopClick
+    end
+    object FMetrics: TMemo
+      Left = 20
+      Top = 222
+      Width = 520
+      Height = 120
+      Font.Color = 2105376
+      Font.Height = -16
+      Font.Name = 'Consolas'
+      Font.Style = []
+      Lines.Strings = (
+        'accepted   0'
+        'active     0'
+        'peak       0'
+        'closed     0'
+        'rate       0/s'
+        'probe      idle')
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssNone
+      TabOrder = 5
+    end
+  end
+  object FProbeCard: TPanel
+    Left = 600
+    Top = 100
+    Width = 560
+    Height = 360
+    BevelOuter = bvNone
+    Color = 16777215
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 2
+    object FProbeTitle: TLabel
+      Left = 20
+      Top = 14
+      Width = 260
+      Height = 28
+      Caption = '回环探针'
+      Font.Color = 2105376
+      Font.Height = -21
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object FProbeHint: TLabel
+      Left = 20
+      Top = 46
+      Width = 520
+      Height = 20
+      Caption = '发 N 条 lab/echo 命令，回包证明命令链路仍然畅通'
+      Font.Color = 5921370
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      Transparent = True
+    end
+    object FHostCap: TLabel
+      Left = 20
+      Top = 82
+      Width = 70
+      Height = 22
+      Caption = '地址'
+      Font.Color = 5921370
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object FHostEdit: TEdit
+      Left = 110
+      Top = 78
+      Width = 160
+      Height = 30
+      TabOrder = 0
+      Text = '127.0.0.1'
+    end
+    object FProbePortCap: TLabel
+      Left = 290
+      Top = 82
+      Width = 70
+      Height = 22
+      Caption = '端口'
+      Font.Color = 5921370
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object FProbePortEdit: TEdit
+      Left = 380
+      Top = 78
+      Width = 100
+      Height = 30
+      TabOrder = 1
+      Text = '21980'
+    end
+    object FCountCap: TLabel
+      Left = 20
+      Top = 122
+      Width = 90
+      Height = 22
+      Caption = '命令条数'
+      Font.Color = 5921370
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      Transparent = True
+    end
+    object FCountEdit: TEdit
+      Left = 110
+      Top = 118
+      Width = 100
+      Height = 30
+      TabOrder = 2
+      Text = '300'
+    end
+    object FBtnProbe: TButton
+      Left = 20
+      Top = 164
+      Width = 180
+      Height = 44
+      Caption = '跑一轮探测'
+      TabOrder = 3
+      OnClick = BtnProbeClick
+    end
+    object FProbeOut: TMemo
+      Left = 20
+      Top = 222
+      Width = 520
+      Height = 120
+      Font.Color = 2105376
+      Font.Height = -16
+      Font.Name = 'Consolas'
+      Font.Style = []
+      Lines.Strings = (
+        'probe      idle')
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssNone
+      TabOrder = 4
+    end
+  end
+  object FLogCard: TPanel
+    Left = 20
+    Top = 472
+    Width = 1140
+    Height = 268
+    BevelOuter = bvNone
+    Color = 16777215
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 3
+    object FLogTitle: TLabel
+      Left = 20
+      Top = 10
+      Width = 300
+      Height = 24
+      Caption = '运行日志（同时写入 _run.log）'
+      Font.Color = 5921370
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      Transparent = True
+    end
+    object FLogMemo: TMemo
+      Left = 20
+      Top = 42
+      Width = 1100
+      Height = 214
+      Font.Color = 2105376
+      Font.Height = -16
+      Font.Name = 'Consolas'
+      Font.Style = []
+      ParentFont = False
+      ReadOnly = True
+      WordWrap = True
+      ScrollBars = ssVertical
+      TabOrder = 0
+    end
+  end
+  object FTick: TTimer
+    Interval = 200
+    OnTimer = TickTimer
+    Left = 1112
+    Top = 104
+  end
+end

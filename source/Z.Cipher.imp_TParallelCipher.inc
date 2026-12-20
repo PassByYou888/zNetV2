@@ -1,4 +1,4 @@
-ï»¿(*
+(*
 MIT License
 
 Copyright (c) 2026 by.LaoZhang qq600585
@@ -30,7 +30,7 @@ SOFTWARE.
  *
  * Bug fixes applied (FPC -O2 optimization safety):
  *
- *   1. CRITICAL â€” integer divide-by-zero in every TParallelCipher.XXX method:
+ *   1. CRITICAL ¡ª integer divide-by-zero in every TParallelCipher.XXX method:
  *      the tail-size computation was "tailSiz := Size mod JobData.L", but
  *      JobData.L was only assigned inside the "if Size >= BlockSize" branch.
  *      When 0 < Size < BlockSize, JobData.L held an uninitialized stack
@@ -38,11 +38,11 @@ SOFTWARE.
  *      silent garbage). FIXED by introducing a local "BlockSize" constant
  *      and using "Size mod BlockSize" for the tail computation.
  *
- *   2. SEVERE â€” race condition on JobData^.CompletedBlock: multiple worker
+ *   2. SEVERE ¡ª race condition on JobData^.CompletedBlock: multiple worker
  *      threads performed "inc(JobData^.CompletedBlock, n)" concurrently,
  *      losing updates. FIXED with AtomInc from Z.Core.
  *
- *   3. SEVERE â€” ParallelCipher_C could be invoked with ToIndex <= FromIndex
+ *   3. SEVERE ¡ª ParallelCipher_C could be invoked with ToIndex <= FromIndex
  *      (empty range), producing newBuffSiz <= 0 and passing a zero-length
  *      buffer to the cipher function. Some ciphers divide by block size.
  *      FIXED with an explicit early exit.
@@ -1271,7 +1271,7 @@ begin
 end;
 
 {
- * SequEncryptWithDirect â€” apply one cipher in-place, generating the key
+ * SequEncryptWithDirect ¡ª apply one cipher in-place, generating the key
  * from the supplied raw key buffer first.
  *}
 function SequEncryptWithDirect(const cs: TCipherSecurity; sour: Pointer;
@@ -1288,7 +1288,7 @@ begin
 end;
 
 {
- * SequEncryptWithDirect â€” chained variant.
+ * SequEncryptWithDirect ¡ª chained variant.
  *   Encrypt: apply ca[0], ca[1], ..., ca[N-1] in order.
  *   Decrypt: apply ca[N-1], ..., ca[0] in reverse order.
  *}
@@ -1314,7 +1314,7 @@ end;
 {$IFDEF Parallel}
 
 {
- * SequEncryptWithParallel â€” single-cipher parallel path.
+ * SequEncryptWithParallel ¡ª single-cipher parallel path.
  * Allocates a fresh TParallelCipher per call, no shared mutable state.
  *}
 function SequEncryptWithParallel(const cs: TCipherSecurity; sour: Pointer;
@@ -1360,7 +1360,7 @@ end;
 {$ENDIF}
 
 {
- * SequEncrypt â€” public entry points.
+ * SequEncrypt ¡ª public entry points.
  * If the payload is large enough (>= ParallelTriggerCondition) and the
  * Parallel define is active, dispatch to the parallel implementation;
  * otherwise fall back to the serial path.
@@ -1388,7 +1388,7 @@ begin
 end;
 
 {
- * CBC variants â€” identical structure, but invoke TCipher.EncryptBufferCBC
+ * CBC variants ¡ª identical structure, but invoke TCipher.EncryptBufferCBC
  * which XORs with the SystemCBC salt before/after the block cipher.
  *}
 function SequEncryptCBCWithDirect(const cs: TCipherSecurity; sour: Pointer;
@@ -1646,7 +1646,7 @@ begin
 end;
 
 {
- * GenerateMemoryHash â€” produce a Base64-encoded blob of the hash list,
+ * GenerateMemoryHash ¡ª produce a Base64-encoded blob of the hash list,
  * wrapped in parentheses. Used as a portable fingerprint.
  *}
 function GenerateMemoryHash(hssArry: THashSecuritys; sour: Pointer; Size: NativeInt): TCipherString;

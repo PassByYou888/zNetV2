@@ -1,0 +1,60 @@
+program _1158_CrossPlatformLeakBoard;
+
+{ Demo 1158 - reads the leaklab logs sitting next to the .exe and turns them
+  into one chart plus a verdict. Inputs and exports carry this .exe's name.
+
+  Lazarus / FPC port of the Delphi VCL demo. }
+
+{$mode objfpc}{$H+}
+
+{ On Unix the RTL needs a thread manager linked before anything else,
+  otherwise the Z.Core compute pool aborts at unit init (error 232). }
+uses
+  {$IFDEF UNIX}cthreads,{$ENDIF}
+  Interfaces, Forms, SysUtils, LCLProc,
+  _CS_Kit,
+  _1158_CrossPlatformLeakBoardForm in '_1158_CrossPlatformLeakBoardForm.pas' {FormLeakBoard};
+
+type
+  { FPC only accepts a method here, not a plain procedure. The handler also
+    keeps an unattended run (-auto) from stopping on a modal box nobody can
+    close: the failure lands in a log file with a backtrace instead. }
+  TExcLogger = class
+  public
+    procedure Handle(Sender: TObject; E: Exception);
+  end;
+
+procedure TExcLogger.Handle(Sender: TObject; E: Exception);
+var
+  F: TextFile;
+  LPath: string;
+begin
+  LPath := ExtractFilePath(ParamStr(0)) + '_1158_CrossPlatformLeakBoard_exception.log';
+  AssignFile(F, LPath);
+  try
+    if FileExists(LPath) then
+      Append(F)
+    else
+      Rewrite(F);
+    WriteLn(F, FormatDateTime('hh:nn:ss.zzz', Now), '  ', E.ClassName, ': ', E.Message);
+    DumpExceptionBackTrace(F);
+    CloseFile(F);
+  except
+    { never let the logger itself hide the original failure }
+  end;
+end;
+
+var
+  LLogger: TExcLogger;
+begin
+  { Absorb the one guaranteed locale-comparison failure of FPC 3.2.2 + win32
+    before anything else touches a string list. See _CS_Kit.CS_Init_Strings. }
+  CS_Init_Strings;
+  Application.Initialize;
+  Application.Title := 'CrossSocket 1158 - Cross platform leak board';
+  LLogger := TExcLogger.Create;
+  Application.OnException := @LLogger.Handle;
+  Application.CreateForm(TFormLeakBoard, FormLeakBoard);
+  Application.Run;
+  LLogger.Free;
+end.

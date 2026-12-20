@@ -1,4 +1,4 @@
-ï»¿(*
+(*
 MIT License
 
 Copyright (c) 2026 by.LaoZhang qq600585
@@ -32,9 +32,9 @@ SOFTWARE.
   *  - Decode Euler angles (pitch, turn, roll) from left/up/direction vectors
   *    or from a 4x4 transformation matrix (DecodeOrderAngle).
   *  - Compute individual angles: ComputePitch, ComputeTurn, ComputeRoll.
-  *  - Incremental (step) updates: StepPitch, StepTurn, StepRoll â€“ rotate
+  *  - Incremental (step) updates: StepPitch, StepTurn, StepRoll ¨C rotate
   *    orientation by a given angle around local axes (right, up, direction).
-  *  - Absolute (set) updates: SetPitch, SetTurn, SetRoll â€“ force a specific
+  *  - Absolute (set) updates: SetPitch, SetTurn, SetRoll ¨C force a specific
   *    Euler angle while preserving the other axes.
   *  - Matrix normalization (NormalizeMat) and scaling application (MulRMat)
   *    for orientation matrices.

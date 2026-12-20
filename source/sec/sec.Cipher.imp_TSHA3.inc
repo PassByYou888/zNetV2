@@ -1,4 +1,4 @@
-ï»¿(*
+(*
 MIT License
 
 Copyright (c) 2026 by.LaoZhang qq600585
@@ -30,7 +30,7 @@ SOFTWARE.
   *
   * Bug fixes applied (FPC -O2 optimization safety):
   *
-  *   1. CRITICAL â€” the padding fill length formula in FinalizeSHA3 and
+  *   1. CRITICAL ¡ª the padding fill length formula in FinalizeSHA3 and
   *      FinalizeSHAKE was "(BlockLen - 2) - (BufSize + 1)", which is one
   *      byte short of the region that must be zeroed. As a result, the
   *      byte at index (BlockLen - 2) retained whatever value it had from
@@ -39,13 +39,13 @@ SOFTWARE.
   *      digest non-deterministic. FIXED: the correct length is
   *      "BlockLen - BufSize - 2".
   *
-  *   2. CRITICAL â€” FinalizeSHA3 wrote whole 8-byte lanes without checking
+  *   2. CRITICAL ¡ª FinalizeSHA3 wrote whole 8-byte lanes without checking
   *      the remaining HashLength. For SHA3-224 (HashLength = 28) the last
   *      lane write touched bytes [24..31] of a 28-byte destination,
   *      overflowing by 4 bytes. FIXED: each iteration writes
   *      "Min(8, HashLength - i)" bytes.
   *
-  *   3. CRITICAL â€” FinalizeSHAKE computed the per-chunk output length as
+  *   3. CRITICAL ¡ª FinalizeSHAKE computed the per-chunk output length as
   *      "Min(Size, Limit - k)" where "Limit" is decremented each round
   *      (remaining bytes) and "k" is incremented (bytes written so far).
   *      Their difference is meaningless; from the second round onward it
@@ -53,7 +53,7 @@ SOFTWARE.
   *      value, causing an enormous out-of-bounds write. FIXED: use the
   *      current round's "Size" (already clamped by Min(Remaining,BlockLen)).
   *
-  *   4. SEVERE â€” both "PUInt64(@Context.Buffer[i])^" and
+  *   4. SEVERE ¡ª both "PUInt64(@Context.Buffer[i])^" and
   *      "PUInt64(@output^[i])^" assumed 8-byte alignment. Buffer is a
   *      dynamic byte array (alignment not guaranteed by the language) and
   *      output^ points into a caller-supplied byte buffer. On strict-
@@ -62,7 +62,7 @@ SOFTWARE.
   *      alignment. FIXED by staging every 8-byte transfer through a local
   *      UInt64 with CopyPtr.
   *
-  *   5. SEVERE â€” Context.Buffer was SetLength'd but never zeroed. Since
+  *   5. SEVERE ¡ª Context.Buffer was SetLength'd but never zeroed. Since
   *      SHA3_BlockSHA3 consumes the full BlockLen bytes, any byte not written
   *      by the absorber would be XORed into the state as garbage. FIXED
   *      with an explicit FillPtr immediately after SetLength.

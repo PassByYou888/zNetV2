@@ -1,0 +1,35 @@
+program _1451_LogClient;
+
+{ Ops log panel, client side: posts single lines and bursts, then queries them back with a filter.
+
+  Ported from Delphi VCL to Lazarus/FPC. The transport classes are the Synapse
+  variants: the FPC CrossSocket backend of this library build cannot complete a
+  handshake (see _PORT_STATUS.md). }
+
+{$mode delphi}{$H+}
+
+uses
+  {$IFDEF UNIX}cthreads,{$ENDIF}
+  SysUtils, Classes, Interfaces, Forms, _1451_LogClientForm;
+
+begin
+  Application.Initialize;
+  Application.Title := '_1451_LogClient';
+  { Stream failures happen before any log file exists, so the reason goes to a
+    side file next to the exe instead of a modal dialog nobody can read. }
+  try
+    Application.CreateForm(TFormLogClient, FormLogClient);
+  except
+    on E: Exception do
+      begin
+        with TStringList.Create do
+          try
+            Add(E.ClassName + ': ' + E.Message);
+            SaveToFile('_1451_LogClient_boot_error.txt');
+          finally
+            Free;
+          end;
+      end;
+  end;
+  Application.Run;
+end.

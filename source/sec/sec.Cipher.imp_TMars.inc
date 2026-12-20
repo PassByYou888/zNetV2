@@ -1,4 +1,4 @@
-ï»¿(*
+(*
 MIT License
 
 Copyright (c) 2026 by.LaoZhang qq600585
@@ -30,17 +30,17 @@ SOFTWARE.
  *
  * Bug fixes applied (FPC -O2 optimization safety):
  *
- *   1. CRITICAL â€” the local prekey array "t" is declared as
+ *   1. CRITICAL ¡ª the local prekey array "t" is declared as
  *      "array [-7 .. 39] of DWORD" (47 elements = 188 bytes). The
  *      previous revision cleared it with "FillPtr(@t[0], SizeOf(t), 0)",
- *      which writes 188 bytes starting at element 0 â€” i.e. it covers
+ *      which writes 188 bytes starting at element 0 ¡ª i.e. it covers
  *      t[0 .. 46] and overruns 7 DWORDs past t[39], clobbering adjacent
  *      stack locals (KeyB, or worse, the saved frame pointer). FIXED by
  *      addressing the array start as "@t[Low(t)]" (== "@t[-7]"), which
  *      is exactly what the original "FillPtrByte(@t, SizeOf(t), 0)"
  *      idiom compiled to.
  *
- *   2. CRITICAL â€” Encrypt and Decrypt accessed the caller's
+ *   2. CRITICAL ¡ª Encrypt and Decrypt accessed the caller's
  *      "TMarsBlock = array [0 .. 15] of Byte" through "PDWORD(@Data[0])^",
  *      assuming 4-byte alignment that Pascal does not guarantee for byte
  *      arrays. Under FPC -O2 the compiler may vectorise the accesses and
@@ -48,15 +48,15 @@ SOFTWARE.
  *      32-bit read traps. FIXED by staging Data through a local
  *      "array [0 .. 3] of DWORD" workspace and CopyPtr-ing in and out.
  *
- *   3. CRITICAL â€” InitKey's "siz4 := Size div 4" yielded 0 for keys
+ *   3. CRITICAL ¡ª InitKey's "siz4 := Size div 4" yielded 0 for keys
  *      shorter than 4 bytes, and the subsequent "KeyB[i mod siz4]"
  *      triggered a divide-by-zero. FIXED by promoting siz4 to 1 when it
  *      is 0; KeyB[0] is either the first key byte or zero (the workspace
  *      is cleared with FillPtr at entry).
  *
- *   4. CRITICAL â€” the final key-schedule pass indexed "KeyContext[i + 3]"
+ *   4. CRITICAL ¡ª the final key-schedule pass indexed "KeyContext[i + 3]"
  *      with i stepping 5, 7, ..., 37, so at i = 37 the access touched
- *      KeyContext[40] â€” one past the end of the 40-DWORD TMarskey record.
+ *      KeyContext[40] ¡ª one past the end of the 40-DWORD TMarskey record.
  *      FIXED by wrapping with "(i + 3) mod 40", preserving the intended
  *      circular access pattern.
  *

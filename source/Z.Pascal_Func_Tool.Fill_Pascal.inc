@@ -1,4 +1,4 @@
-ï»¿(*
+(*
 MIT License
 
 Copyright (c) 2026 by.LaoZhang qq600585
@@ -731,7 +731,7 @@ begin
                 end;
               UnitName := Parser.TokenCombine(CurrentToken^.Index + 1, NextToken^.Index - 1).TrimChar(#32);
               DebugLog('Unit name identified: "%s"', [UnitName.Text]);
-              // UnitToken is no longer stored â€“ we keep only FuncList
+              // UnitToken is no longer stored ¨C we keep only FuncList
             end;
 
           if (csBeginUnit in Sections) then
@@ -822,7 +822,7 @@ begin
                             end;
                           // Extend Body to include the entire declaration text
                           DeclItem^.Body := Parser.GetStr(DeclItem^.BPos, DeclItem^.EPos);
-                          // Add to FuncList â€“ this is our primary storage
+                          // Add to FuncList ¨C this is our primary storage
                           DeclItem^.Index := FuncList.Num;
                           FuncList.Add(DeclItem);
                           Inc(FuncCount);
@@ -859,7 +859,7 @@ begin
                                 end;
                             end;
                         end;
-                      // Free the temporary DeclItem â€“ not a function/procedure
+                      // Free the temporary DeclItem ¨C not a function/procedure
                       DeclItem^.Free;
                       Dispose(DeclItem);
                     end
@@ -900,28 +900,28 @@ begin
 
                   else
                     begin
-                      // Other top-level tokens (type, var, const, etc.) â€“ not stored
+                      // Other top-level tokens (type, var, const, etc.) ¨C not stored
                       DeclItem^.Free;
                       Dispose(DeclItem);
                     end;
                 end
               else
                 begin
-                  // Other tokens inside implementation, etc. â€“ not stored
+                  // Other tokens inside implementation, etc. ¨C not stored
                   DeclItem^.Free;
                   Dispose(DeclItem);
                 end;
             end
           else
             begin
-              // Token before unit declaration â€“ ignore
+              // Token before unit declaration ¨C ignore
               DeclItem^.Free;
               Dispose(DeclItem);
             end;
         end
       else
         begin
-          // Other tokens â€“ not function/procedure declarations
+          // Other tokens ¨C not function/procedure declarations
           DeclItem^.Free;
           Dispose(DeclItem);
         end;

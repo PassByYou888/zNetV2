@@ -1,4 +1,4 @@
-ï»¿(*
+(*
 MIT License
 
 Copyright (c) 2026 by.LaoZhang qq600585
@@ -30,7 +30,7 @@ SOFTWARE.
  *
  * Bug fixes applied (FPC -O2 optimization safety):
  *
- *   1. CRITICAL â€” the original code performed every 4-byte read/write on
+ *   1. CRITICAL ¡ª the original code performed every 4-byte read/write on
  *      the key and block through "PDWordArray(@key[0])" and
  *      "PDWordArray(@Block[0])" casts. TKey128 and TXXTEABlock are both
  *      declared as "array [0 .. N] of Byte", which in Pascal only carries
