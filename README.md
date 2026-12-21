@@ -71,11 +71,13 @@ uses Z.Core, Z.Status, Z.Net, Z.Net.PhysicsIO;   // 唯一物理网络门面：T
 
 旧 `ZNet` 仓库 `Doc\` 下的 27 篇中文 PDF、`Doc_EN\ZNet_Manual_EN.pdf` 以及两份 README 已全部消化、按 V2 现状重构并并入 `docs\`；对应关系见 [`docs/README.md`](docs/README.md)。旧接口相关写法一律按“已废弃，由 CrossSocket-FPC 取代”处理。
 
-## 许可
+## 版权与授权协议
 
-[MIT](LICENSE) © 2026 老张
+本仓库的网络运行时源码、文档、演示与整理工作由老张（PassByYou888）编写，按根目录 [`LICENSE`](LICENSE) 的 **MIT License** 发布（Copyright (c) 2026 老张）。其中 CrossSocket-FPC 是老张借鉴旧版 Delphi CrossSocket 的设计思路后从头独立重写的实现，已获原作者同意，按老张 MIT 发布，不继承参考仓库的 LGPL-3.0；再分发时保留版权声明与许可声明。
 
----
+`source/` 中包含以下第三方组件或历史来源（部分文件头在整理时被统一为 LaoZhang MIT，不改变原归属）：`Z.Delphi.JsonDataObjects.pas`（JsonDataObjects，MIT，Copyright (c) 2015-2016 Andreas Hausladen）；`Z.MD5.pas` 与汇编（Peter Sawatzki / Maxim Masiutin，MPL-2.0 或 LGPL-3.0-or-later 双许可）；Blowfish（mbed TLS 移植，Apache-2.0，ARM Limited）；Serpent（官方参考实现移植，上游未附明确许可文本，列为残余风险）；`Z.AES.pas`（历史来源注释：EldoS / Alexander Ionov）与 `Z.Int128.pas`（历史来源注释：eStreamSoftware/delphi-int128）。这些组件适用其原许可，应保留归属与许可声明。
+
+`binary/` 随附的第三方原生 DLL 包括 jemalloc（BSD-2-Clause）、mimalloc（MIT，Microsoft）、Snappy（BSD-3-Clause）以及 tcmalloc（来源待核实：Google tcmalloc 为 Apache-2.0，gperftools 为 BSD-3-Clause）；它们不是本仓库原创，再分发前须按实际 DLL 来源补齐并保留对应许可文本。本仓库按“现状”提供，不附带专利或权利无瑕疵担保。
 
 ## 全部 Demo 界面截图
 

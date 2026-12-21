@@ -4,18 +4,17 @@
 
 ## 1. 总体流水线
 
-```
-母体源码（X:\ 根、ObjectData、server、CrossSocket_FPC、ShareMemory-Queue、ScriptEngine …）
-        │   SourceCodeBuilderTool.exe  ++  ZNetV2.code_cfg（规则表 32+2 条）
-        │   · 拷贝/过滤 · 打文件头注释 · 强制包含 Z.Define.inc · 行尾统一 CRLF
-        ▼
-发行树 source\（主库 Z.*.pas + Z.Define.inc + 替换版 PhysicsIO）
-        │   X:\zAI\Binary\PRP.exe  -M:ZNetV2_Secondary_Model.OX2  -D:source\sec
-        ▼
-副库 source\sec\（sec.*.pas，内部 uses 全部指向 sec.*）
-        │   复制 LICENSE / convoy / fp_compiler_test / demos(S、Q) / docs
-        ▼
-可提交的 ZNetV2 仓库工作树 → 编译验证（FPC / Delphi / lazbuild）→ 用户拍板 → git commit/push
+```mermaid
+flowchart TD
+    A["母体源码（X: 根、ObjectData、server、CrossSocket_FPC、ShareMemory-Queue、ScriptEngine …）"]
+    B["发行树 source/（主库 Z.*.pas + Z.Define.inc + 替换版 PhysicsIO）"]
+    C["副库 source/sec/（sec.*.pas，内部 uses 全部指向 sec.*）"]
+    D["可提交的 ZNetV2 仓库工作树"]
+    E["发布"]
+    A -->|"SourceCodeBuilderTool.exe + ZNetV2.code_cfg（32+2 条规则）<br/>拷贝/过滤 · 文件头注释 · 强制包含 Z.Define.inc · 行尾统一 CRLF"| B
+    B -->|"PRP.exe -M:ZNetV2_Secondary_Model.OX2 -D:source/sec"| C
+    C -->|"复制 LICENSE / convoy / fp_compiler_test / demos(S、Q) / docs"| D
+    D -->|"编译验证（FPC / Delphi / lazbuild）→ 用户拍板 → git commit/push"| E
 ```
 
 所有产物都必须可**从配置 + 模型重新生成**：不要手工改 `source\` 里的生成结果（除了下节说的“领回 licenced 头”这类

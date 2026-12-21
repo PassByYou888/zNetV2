@@ -71,11 +71,13 @@ The eleven documents in `docs\` are, in order: [01 Overview](docs/01-Overview.md
 
 All 27 Chinese PDFs, the English manual and both READMEs from the old `ZNet` repository have been rewritten for V2 and merged into `docs\`; the mapping is listed in [`docs/README.md`](docs/README.md). Legacy interface usage is treated as deprecated and replaced by CrossSocket-FPC.
 
-## License
+## Copyright and license
 
-[MIT](LICENSE) © 2026 老张
+The network runtime source, documentation, demos and packaging in this repository were written by Lao Zhang (PassByYou888) and are released under the **MIT License** in [`LICENSE`](LICENSE) (Copyright (c) 2026 Lao Zhang). CrossSocket-FPC is an independent rewrite by Lao Zhang from scratch after borrowing the design ideas of the older Delphi CrossSocket, with the original author's consent; it is released under Lao Zhang's MIT license and does not inherit the reference repository's LGPL-3.0. Keep the copyright and license notices when redistributing.
 
----
+`source/` contains the following third-party or historically attributed components (some file headers were normalised to LaoZhang MIT during packaging, which does not change their original ownership): `Z.Delphi.JsonDataObjects.pas` (JsonDataObjects, MIT, Copyright (c) 2015-2016 Andreas Hausladen); `Z.MD5.pas` and its assembly (Peter Sawatzki / Maxim Masiutin, MPL-2.0 or LGPL-3.0-or-later dual license); Blowfish (mbed TLS port, Apache-2.0, ARM Limited); Serpent (official reference port; no explicit upstream license text attached, residual risk); `Z.AES.pas` (historical attribution: EldoS / Alexander Ionov) and `Z.Int128.pas` (historical attribution: eStreamSoftware/delphi-int128). These components remain under their original licenses; keep their attributions and license notices.
+
+The third-party native DLLs bundled in `binary/` include jemalloc (BSD-2-Clause), mimalloc (MIT, Microsoft), Snappy (BSD-3-Clause) and tcmalloc (source to be verified: Google tcmalloc is Apache-2.0, gperftools is BSD-3-Clause). They are not original to this repository; before redistribution, verify the actual DLL provenance and include/retain the corresponding license texts. This project is provided "as is", without patent or title warranties.
 
 ## All demo screenshots
 

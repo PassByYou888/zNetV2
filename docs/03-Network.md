@@ -2,19 +2,13 @@
 
 ## 1. 分层：唯一物理接口 CrossSocket-FPC
 
-```
-┌──────────────────────────────────────────────────────────────┐
-│ 业务层：TZNet_Server / TZNet_Client 派生的 Service、C4 应用   │
-├──────────────────────────────────────────────────────────────┤
-│ Z.Net 协议层：命令队列、双通道、认证/加密、序列包、p2pVM     │
-├──────────────────────────────────────────────────────────────┤
-│ Z.Net.PhysicsIO（统一门面，唯一对外物理 IO 入口）             │
-│   TPhysicsServer = TZNet_Server_FP_CrossSocket               │
-│   TPhysicsClient = TZNet_Client_FP_CrossSocket               │
-├──────────────────────────────────────────────────────────────┤
-│ Z.FP.Net.Server.CrossSocket / Z.FP.Net.Client.CrossSocket     │
-│   Windows: IOCP   Linux: epoll   BSD/macOS: kqueue           │
-└──────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    A["业务层：TZNet_Server / TZNet_Client 派生的 Service、C4 应用"]
+    B["Z.Net 协议层：命令队列、双通道、认证/加密、序列包、p2pVM"]
+    C["Z.Net.PhysicsIO（统一门面，唯一对外物理 IO 入口）<br/>TPhysicsServer = TZNet_Server_FP_CrossSocket<br/>TPhysicsClient = TZNet_Client_FP_CrossSocket"]
+    D["Z.FP.Net.Server.CrossSocket / Z.FP.Net.Client.CrossSocket<br/>Windows: IOCP · Linux: epoll · BSD/macOS: kqueue"]
+    A --> B --> C --> D
 ```
 
 **ZNetV2 只有这一个网络接口。** 旧 ZNet 并存的 ICS / ICS9 / DIOCP / Indy / Synapse / 旧版 CrossSocket
