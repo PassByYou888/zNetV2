@@ -6,7 +6,7 @@
 
 ```mermaid
 flowchart TD
-    A["母体源码（X: 根、ObjectData、server、CrossSocket_FPC、ShareMemory-Queue、ScriptEngine …）"]
+    A["母体源码（<core-lib> 根、ObjectData、server、CrossSocket_FPC、ShareMemory-Queue、ScriptEngine …）"]
     B["发行树 source/（主库 Z.*.pas + Z.Define.inc + 替换版 PhysicsIO）"]
     C["副库 source/sec/（sec.*.pas，内部 uses 全部指向 sec.*）"]
     D["可提交的 ZNetV2 仓库工作树"]
@@ -22,11 +22,11 @@ flowchart TD
 
 ## 2. CodeBuilder 配置 `ZNetV2.code_cfg`
 
-生产配置：`X:\zAI_Key\SourceCodeBuilderTool\ZNetV2.code_cfg`（6,734 字节）。关键字段：
+生产配置：`<core-lib>\zAI_Key\SourceCodeBuilderTool\ZNetV2.code_cfg`（6,734 字节）。关键字段：
 
 | 字段 | 原值 | 说明 |
 | --- | --- | --- |
-| `Output_Path` | `D:\git\zNetV2\source` | 发行树输出目录（宿主机 `D:\git` 结构；在别的机器上构建时改成自己的输出目录） |
+| `Output_Path` | `<repos>\zNetV2\source` | 发行树输出目录（宿主机 `<repos>` 结构；在别的机器上构建时改成自己的输出目录） |
 | `Header_Mode` | `auto` | 自动识别源码类型插入文件头（含版权/描述） |
 | `Line_Ending` | `crlf` | 行尾统一为 CRLF |
 | `Strip_Include_Notes` | `True` | 去掉 `Z.Define.inc` 中的行尾注释 |
@@ -38,17 +38,17 @@ flowchart TD
 
 | Rule | Source | Filter | Dest | 说明 |
 | --- | --- | --- | --- | --- |
-| 1 | `X:\` | `*.pas`，排除 `Z.Define.inc;clear_.bat;*.md` | `/` | 主库根：拷贝 `.pas`，**排除母体 define**（防止旧的开发版 define 进树） |
-| 2 | `X:\ObjectData` | `*.pas`，排除 `*.md;Z.ZDB2.Server.*.*;Z.ZDB2.Tier.pas;Z.ZDB2.Tool.CLI.pas` | `/` | 主库 ObjectData 单元 |
-| 3–4 | 其他 X:\ 子目录（通用/密码/存储等） | `*.pas` | `/` | 主库补充单元 |
-| 5 | `X:\server` | `*.pas`，排除 `Z.Net.PhysicsIO.pas;Z.Net.DoubleTunnelIO.ServMan.pas;Z.Net.DoubleTunnelIO.ServerManagerTypeDefine.inc;*.md` | `/` | 主库网络/服务器单元；**排除母体 PhysicsIO** |
-| 6 | `X:\server\CrossSocket` | `*.pas`（旧驱动） | `/` | 旧接口源码（在 V2 中不参与实际编译路径，仅随母体规则机械收集） |
-| 7 | `X:\server\CrossSocket_FPC` | `*.pas`，排除 `*.ox2;*.md` | `/` | **CrossSocket-FPC 实现（V2 唯一网络接口）** |
-| 8–12 | 其余 `X:\server\*`、`X:\ShareMemory-Queue`、`X:\ScriptEngine` 等 | 各自 `*.pas`/`*.rc` 等 | `/` | 共享内存队列、脚本引擎等 |
-| 13 | `X:\zAI_Key\SourceCodeBuilderTool\ZNetV2_ReplaceCode` | `*.*` | `/` | **替换覆盖**：投放改好的 `Z.Define.inc` 与统一门面 `Z.Net.PhysicsIO.pas`（覆盖母体被排除的那两份） |
-| 14–23 | `X:\dll\` 等二进制/说明 | `*.dll;*.md` | `/../binary/` | 动态库与说明文档进 `binary\` |
+| 1 | `<core-lib>` | `*.pas`，排除 `Z.Define.inc;clear_.bat;*.md` | `/` | 主库根：拷贝 `.pas`，**排除母体 define**（防止旧的开发版 define 进树） |
+| 2 | `<core-lib>\ObjectData` | `*.pas`，排除 `*.md;Z.ZDB2.Server.*.*;Z.ZDB2.Tier.pas;Z.ZDB2.Tool.CLI.pas` | `/` | 主库 ObjectData 单元 |
+| 3–4 | 其他 `<core-lib>`\ 子目录（通用/密码/存储等） | `*.pas` | `/` | 主库补充单元 |
+| 5 | `<core-lib>\server` | `*.pas`，排除 `Z.Net.PhysicsIO.pas;Z.Net.DoubleTunnelIO.ServMan.pas;Z.Net.DoubleTunnelIO.ServerManagerTypeDefine.inc;*.md` | `/` | 主库网络/服务器单元；**排除母体 PhysicsIO** |
+| 6 | `<core-lib>\server\CrossSocket` | `*.pas`（旧驱动） | `/` | 旧接口源码（在 V2 中不参与实际编译路径，仅随母体规则机械收集） |
+| 7 | `<core-lib>\server\CrossSocket_FPC` | `*.pas`，排除 `*.ox2;*.md` | `/` | **CrossSocket-FPC 实现（V2 唯一网络接口）** |
+| 8–12 | 其余 `<core-lib>\server\*`、`<core-lib>\ShareMemory-Queue`、`<core-lib>\ScriptEngine` 等 | 各自 `*.pas`/`*.rc` 等 | `/` | 共享内存队列、脚本引擎等 |
+| 13 | `<core-lib>\zAI_Key\SourceCodeBuilderTool\ZNetV2_ReplaceCode` | `*.*` | `/` | **替换覆盖**：投放改好的 `Z.Define.inc` 与统一门面 `Z.Net.PhysicsIO.pas`（覆盖母体被排除的那两份） |
+| 14–23 | `<core-lib>\dll\` 等二进制/说明 | `*.dll;*.md` | `/../binary/` | 动态库与说明文档进 `binary\` |
 | 24–31 | 根、ObjectData、Snappy、server、ShareMemory-Queue、CrossSocket_FPC、ReplaceCode（仅 `Z.Net.PhysicsIO.pas`）、ScriptEngine | 各原始 `*.pas`（未改写原料） | `/sec/` | **副库原料**：同一批源文件原样投放到 `source\sec`，等 PRP 改名成 `sec.*` |
-| 32 | `X:\zAI\PascalUnitRewriteTool` | `*.lpr;ZNet_To_ZNetV2_Model.pas` | `/../convoy/` | 迁移工具源码与模型进 `convoy\` |
+| 32 | `<core-lib>\zAI\PascalUnitRewriteTool` | `*.lpr;ZNet_To_ZNetV2_Model.pas` | `/../convoy/` | 迁移工具源码与模型进 `convoy\` |
 
 本次增量新增两条文档规则（紧接 32 条之后，不改动原 32 条）：
 
@@ -58,7 +58,7 @@ flowchart TD
 | 34 | 根 README 母稿（`README*.md`） | `README*.md` | `/../` | 仓库根 `README.md` / `README_EN.md` |
 
 > CodeBuilder 的 `Dest` 接受 `/../` 与 `/../docs/` 这类相对输出根的路径（相对 `Output_Path` 的上一级）。
-> 在 `D:\Temp` 做候选时，只需把配置里 `D:\CoreLibrary` 前缀改成 `X:`、`Output_Path` 改成临时目录即可复现全流程。
+> 在 `<temp>` 做候选时，只需把配置里 `<core-lib>` 前缀改成 `<core-lib>`、`Output_Path` 改成临时目录即可复现全流程。
 
 ### 2.2 运行方式
 
@@ -95,12 +95,12 @@ define file index: 1 copy/copies of Z.Define.inc
      或者干脆清空 `sec\` 从头来。
 2. **重跑 CodeBuilder 会把主库两份 Indy 衍生文件的许可头覆盖掉**：`Z.FP.Net.Winsock2.pas`、`Z.FP.Net.Wship6.pas`
    的 head 注释会被重新生成。重建后从仓库 `git show HEAD:source/Z.FP.Net.Winsock2.pas` 拷回这两份（或手工恢复原头）。
-3. **`D:\git\zNetV2\source` 是生产输出目录**：候选样本阶段不要把 `Output_Path` 指到它，放 `D:\Temp\...`，用户拍板后才落生产。
+3. **`<repos>\zNetV2\source` 是生产输出目录**：候选样本阶段不要把 `Output_Path` 指到它，放 `<temp>\...`，用户拍板后才落生产。
 
 ## 3. 替换版 Z.Define.inc（单接口的关键）
 
-- 位置：`X:\zAI_Key\SourceCodeBuilderTool\ZNetV2_ReplaceCode\Z.Define.inc`（14,290 字节，2026-10-11）；
-- 由 Rule_13 以 `*.*` 整目录覆盖到输出根；Rule_1 的排除项保证母体 `X:\Z.Define.inc` 不会进树；
+- 位置：`<core-lib>\zAI_Key\SourceCodeBuilderTool\ZNetV2_ReplaceCode\Z.Define.inc`（14,290 字节，2026-10-11）；
+- 由 Rule_13 以 `*.*` 整目录覆盖到输出根；Rule_1 的排除项保证母体 `<core-lib>\Z.Define.inc` 不会进树；
 - 替换版删掉了旧多接口开关，统一到 `PhysicsIO_On_FPC_CrossSocket`——这与“ZNetV2 只有 CrossSocket-FPC
   一个网络接口，其余接口全部废弃”的口径一一对应；
 - 替换版在 CodeBuilder 中会被 `Strip_Include_Notes=True` 去掉行尾注释，指令集合不变；
@@ -110,7 +110,7 @@ define file index: 1 copy/copies of Z.Define.inc
 自检命令：
 
 ```powershell
-Select-String -Path R:\zNetV2\source\Z.Define.inc -Pattern 'PhysicsIO_On_\w+' | Select -Expand Matches | Select -Expand Value | Sort -Unique
+Select-String -Path <repos>\zNetV2\source\Z.Define.inc -Pattern 'PhysicsIO_On_\w+' | Select -Expand Matches | Select -Expand Value | Sort -Unique
 # 期望：出现 PhysicsIO_On_FPC_CrossSocket；不出现 ICS/ICS9/DIOCP/Synapse/旧 CrossSocket 开关（残留的
 # PhysicsIO_On_Indy 是非目标平台条件分支文本，不参与编译）
 ```
@@ -124,16 +124,16 @@ Select-String -Path R:\zNetV2\source\Z.Define.inc -Pattern 'PhysicsIO_On_\w+' | 
 
 工具：
 
-- `X:\zAI\Binary\PRP.exe`（2026-12-17 构建）——批量改写引擎；
-  `X:\zAI\Binary\PascalRewriteModelCli.exe`——查看/校验 OX2 模型（`inspect-ox2`）；
-- 模型：`X:\zAI\PascalUnitRewriteTool\ZNetV2_Secondary_Model.OX2`（6,371 字节，2026-12-18）——
+- `<core-lib>\zAI\Binary\PRP.exe`（2026-12-17 构建）——批量改写引擎；
+  `<core-lib>\zAI\Binary\PascalRewriteModelCli.exe`——查看/校验 OX2 模型（`inspect-ox2`）；
+- 模型：`<core-lib>\zAI\PascalUnitRewriteTool\ZNetV2_Secondary_Model.OX2`（6,371 字节，2026-12-18）——
   280 条 Unit 改名（`Z.*` → `sec.*`）+ 47 条 Pattern（`uses`/标识符/指令中的名称替换），源模型 `ZNetV2_Secondary.OX2`；
 - 旧内嵌工具 `update_znetv2_to_sec.exe`（2026-08-18）内嵌旧模型，只能改 173/265，**不要再用**。
 
 命令（在候选样本上）：
 
 ```bat
-X:\zAI\Binary\PRP.exe -M:X:\zAI\PascalUnitRewriteTool\ZNetV2_Secondary_Model.OX2 -D:D:\Temp\zNetV2_build\source\sec
+<core-lib>\zAI\Binary\PRP.exe -M:<core-lib>\zAI\PascalUnitRewriteTool\ZNetV2_Secondary_Model.OX2 -D:<temp>\zNetV2_build\source\sec
 ```
 
 - PRP 结束时退出码可能为 1，但文件已实际改写成功——以结果文件为准（`sec.*` 数量、`uses` 指向）判定；
@@ -166,9 +166,9 @@ X:\zAI\Binary\PRP.exe -M:X:\zAI\PascalUnitRewriteTool\ZNetV2_Secondary_Model.OX2
 - 同一 `uses` 子句内若重复出现 `Z.Net.PhysicsIO` 要去重（FPC 报 `Duplicate identifier Z.NET.PHYSICSIO`）；
 - 旧驱动已**全部废弃**，没有“切回某接口”的开关。
 
-## 7. 标准发布流程（八阶段，来自 X:\Z-KB）
+## 7. 标准发布流程（八阶段，来自 `<docs-kb>`）
 
-1. 读知识库（`X:\Z-KB\00_核心流程_开源发布三步.md`、`70_L5_AI\PascalUnitRewriteTool.md`、`80_DEMOS\CodeBuilder.md` 等）；
+1. 读知识库（`<docs-kb>\00_核心流程_开源发布三步.md`、`70_L5_AI\PascalUnitRewriteTool.md`、`80_DEMOS\CodeBuilder.md` 等）；
 2. 还原并观察仓库现状（`git status` 干净、记录 HEAD）；
 3. 在临时目录搭候选配置并构建（`--check-config` → `--dry-run` → 正式）；
 4. 生成副库（PRP）+ 带入仓库固有文件（LICENSE、convoy、fp_compiler_test、两处许可头修正）；

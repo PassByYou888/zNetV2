@@ -5,15 +5,15 @@
 
 | 目录 | 来源 | 文件数 | 工程形态 |
 | --- | --- | --- | --- |
-| `demos\delphi\ZNet_Demo\` | `S:\ZNet_Demo` | 502 | `.dpr/.dproj/.dfm`，编号 `_1400`–`_1498` 共 96 个工程 + `Common\` |
-| `demos\delphi\CrossScoket_Demo\` | `S:\CrossScoket_Demo` | 72 | 16 个工程，编号 `_1150`–`_1164` |
-| `demos\lazarus\ZNet_Demo\` | `Q:\ZNet_Demo` | 396 | `.lpr/.lpi/.lfm`，与 Delphi 版一一对应 96 个工程 + `Common\` |
-| `demos\lazarus\CrossScoket_Demo\` | `Q:\CrossScoket_Demo` | 69 | 16 个工程，与 Delphi 版一一对应 |
+| `demos\delphi\ZNet_Demo\` | `<demos>\ZNet_Demo` | 502 | `.dpr/.dproj/.dfm`，编号 `_1400`–`_1498` 共 96 个工程 + `Common\` |
+| `demos\delphi\CrossScoket_Demo\` | `<demos>\CrossScoket_Demo` | 72 | 16 个工程，编号 `_1150`–`_1164` |
+| `demos\lazarus\ZNet_Demo\` | `<demos>\ZNet_Demo` | 396 | `.lpr/.lpi/.lfm`，与 Delphi 版一一对应 96 个工程 + `Common\` |
+| `demos\lazarus\CrossScoket_Demo\` | `<demos>\CrossScoket_Demo` | 69 | 16 个工程，与 Delphi 版一一对应 |
 
 白名单过滤规则：只保留 `.pas .dpr .dproj .dfm .lpi .lpr .lfm .res .inc .md .ps1 .sh .py .cmd .manifest .rc .diff`；
 排除 `Binary/Temp/scratch/build/evidence/verify/_pcp/__history/__recovery/bin/lib/obj/dcu` 等目录及
 `exe/dcu/ppu/o/log/png/csv/bin/bak/lps/identcache/local/stat/org/tmp/~*` 等文件。
-Q 盘的 `_1494_delphi_linux`（Delphi Linux 交叉验证目录）未纳入；入库为 1039 个文件、约 30.6 MB，0 个 exe/log/png/dcu。
+图形 Demo 目录的 `_1494_delphi_linux`（Delphi Linux 交叉验证目录）未纳入；入库为 1039 个文件、约 30.6 MB，0 个 exe/log/png/dcu。
 
 ## 1. 命名与端口约定
 
@@ -47,7 +47,7 @@ Q 盘的 `_1494_delphi_linux`（Delphi Linux 交叉验证目录）未纳入；�
 
 ## 4. V2 对 Demo 的迁移动作（以 Lazarus 版 ZNet_Demo 为例）
 
-Q 盘原版 Lazarus `ZNet_Demo` 有 **91 个文件**引用上一代旧驱动单元
+图形 Demo 目录原版 Lazarus `ZNet_Demo` 有 **91 个文件**引用上一代旧驱动单元
 `Z.Net.Server.Synapse` / `Z.Net.Client.Synapse` 与类型 `TZNet_Server_Synapse` / `TZNet_Client_Synapse`。
 在“ZNetV2 只有 CrossSocket-FPC、旧接口全部废弃”的口径下，这些写法不属于可选项，必须迁移：
 
@@ -70,7 +70,7 @@ Lazarus 全量（本仓库验证方式）：
 
 ```powershell
 # 对 96 个 ZNet_Demo 工程逐个：
-C:\lazarus\lazbuild.exe --opt=-Fu<repo>\source --opt=-Fu<repo>\source\sec --opt=-Fi<repo>\source <工程>.lpi
+<Lazarus>\lazbuild.exe --opt=-Fu<repo>\source --opt=-Fu<repo>\source\sec --opt=-Fi<repo>\source <工程>.lpi
 # 对 16 个 CrossScoket_Demo 工程同理
 ```
 
@@ -88,7 +88,7 @@ Delphi：
 
 | 现象 | 原因与处理 |
 | --- | --- |
-| 编译报找不到 `Z.Net.Server.Synapse` 等 | 用了旧 Demo 或旧工程路径；确认引用的是 `Z.Net.PhysicsIO`，并检查搜索路径里没有混入旧 `X:\server` 目录 |
+| 编译报找不到 `Z.Net.Server.Synapse` 等 | 用了旧 Demo 或旧工程路径；确认引用的是 `Z.Net.PhysicsIO`，并检查搜索路径里没有混入旧 `<core-lib>\server` 目录 |
 | `Duplicate identifier Z.NET.PHYSICSIO` | 同一 `uses` 子句重复列出该单元；去重（见第 4 节） |
 | 客户端连不上 | 服务端未起或端口被占；对照编号确认端口（9820 +10 递增），检查防火墙 |
 | 编译提示缺少 DLL | 把 `binary\dll\*` 复制到 exe 同目录或加入 PATH |

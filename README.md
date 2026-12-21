@@ -25,7 +25,7 @@ flowchart TD
 
 仓库根目录下的 `source\` 是主库，包含 `Z.*.pas`、替换版 `Z.Define.inc` 与 `include_path.txt`；`source\sec\` 是副库 `sec.*.pas`，由 `ZNetV2_Secondary_Model.OX2` 经 PRP 批量生成，可独立编译或内置进主程序，它与 Pascal 命名重写开发体系的挂钩见下文“副库与 Pascal 命名重写开发体系”。
 
-其余目录的用途是：`binary\` 存放动态库（`dll\`）与说明，`convoy\` 存放旧 ZNet → ZNetV2 源码迁移工具，`fp_compiler_test\` 存放 FPC 编译器自检工程，`demos\` 按 `delphi\`（来自 S 盘）与 `lazarus\`（来自 Q 盘）分组、各含 `ZNet_Demo` 96 个工程和 `CrossScoket_Demo` 16 个工程，`docs\` 收录 11 篇系统性文档（入口为 [`docs/README.md`](docs/README.md)）。根目录另有 `LICENSE`（MIT License）、`llms.txt` 以及中英文首页。
+其余目录的用途是：`binary\` 存放动态库（`dll\`）与说明，`convoy\` 存放旧 ZNet → ZNetV2 源码迁移工具，`fp_compiler_test\` 存放 FPC 编译器自检工程，`demos\` 按 `delphi\`（来自 Delphi Demo 目录）与 `lazarus\`（来自 图形 Demo 目录）分组、各含 `ZNet_Demo` 96 个工程和 `CrossScoket_Demo` 16 个工程，`docs\` 收录 11 篇系统性文档（入口为 [`docs/README.md`](docs/README.md)）。根目录另有 `LICENSE`（MIT License）、`llms.txt` 以及中英文首页。
 
 ## 副库与 Pascal 命名重写开发体系
 

@@ -2,7 +2,7 @@
 
 这个目录不测新功能，它只回答一个问题：**改掉 IOCP 关监听漏句柄那 4 行之后，Windows 以外的后端有没有被影响、有没有同类缺陷。**
 
-Windows 侧的结论在 `V:\_1400_Common\README.md` 第十二节；这里放的是 Linux / FreeBSD 的实测，以及为什么 Android / iOS / macOS 这一轮拿不到新结果。
+Windows 侧的结论在 `<demos>\_1400_Common\README.md` 第十二节；这里放的是 Linux / FreeBSD 的实测，以及为什么 Android / iOS / macOS 这一轮拿不到新结果。
 
 ## 目录里有什么
 
@@ -14,15 +14,15 @@ Windows 侧的结论在 `V:\_1400_Common\README.md` 第十二节；这里放的�
 | `start_hold.sh` | 在目标机上以 root 启动上面那个客户端（需要 200k 的 fd 上限）。 |
 | `evidence/` | 本轮原始输出：Linux/FreeBSD 的 fdcycle、Linux 十万连接、FreeBSD 两万连接、Windows 服务端接收远程十万连接的服务端与客户端日志。 |
 
-`soak_linux.sh` 依赖 `X:\server\CrossSocket_FPC\ai_test` 里已有的 `cslab`（echo 服务端 + 压测客户端），不另造一套。
+`soak_linux.sh` 依赖 `<core-lib>\server\CrossSocket_FPC\ai_test` 里已有的 `cslab`（echo 服务端 + 压测客户端），不另造一套。
 
 ## 怎么跑（两台机器都验过同一套流程）
 
 ```sh
 # 1. 把源码树推到目标机（保持 ai_test/../../../ 的相对布局，FPC 靠当前目录找 Z 单元）
-#    本地：X:\server\CrossSocket_FPC\ai_test\scripts\push_src.ps1
+#    本地：<core-lib>\server\CrossSocket_FPC\ai_test\scripts\push_src.ps1
 #    注意：这个脚本会先删 ai_test\_stage，而本机 X: 上删不掉（rd 报 handle is invalid），
-#    改用 V:\_audit1400\stage_cslab.ps1 生成 V:\_cslab_push 再 rssh.py putdir。
+#    改用 <demos>\_audit1400\stage_cslab.ps1 生成 <demos>\_cslab_push 再 rssh.py putdir。
 
 # 2. 编（原生 fpc，自动选后端）
 cd ~/cslab/server/CrossSocket_FPC/ai_test/scripts && sh build_linux.sh
@@ -54,12 +54,12 @@ FreeBSD 那 17 次失败是 4000/s 的连接风暴打满 listen backlog 造成�
 
 ## 跨机十万：真的 Windows 服务端 + 远程客户端
 
-本机回环那十万连接测的是"服务端自己扛得住"，但生产里客户端在别的机器上。这一轮补上了跨机版，而且服务端就是**打过补丁的那个 Delphi/IOCP 程序**（`V:\Binary\_1493_LoadServer.exe`，Win64），客户端是 Debian 上的 Python 保持器。
+本机回环那十万连接测的是"服务端自己扛得住"，但生产里客户端在别的机器上。这一轮补上了跨机版，而且服务端就是**打过补丁的那个 Delphi/IOCP 程序**（`<demos>\Binary\_1493_LoadServer.exe`，Win64），客户端是 Debian 上的 Python 保持器。
 
 | 项 | 数值 |
 | --- | --- |
-| 客户端 | Debian 13.5，8 个源地址（`192.168.2.211~218`，按 `ip addr add` 临时加上去的），150/s → 100/s 限速 |
-| 服务端 | 本机 192.168.2.134:21992，Delphi/IOCP，`max_conn=200000` |
+| 客户端 | Debian 13.5，8 个源地址（`192.0.2.211~218`，按 `ip addr add` 临时加上去的），150/s → 100/s 限速 |
+| 服务端 | 本机 192.0.2.134:21992，Delphi/IOCP，`max_conn=200000` |
 | 建连 | **`accepted=100017`，`peak=100017`，`active=100017`，`closed=0`** |
 | 客户端侧 | `live=100017`，`failed_attempts=2533`（全部是限速期间的瞬时 RST，重试后成功，不是丢失） |
 | 服务端资源 | 句柄 100,196，工作集约 414MB（停稳后） |
@@ -86,20 +86,20 @@ FreeBSD 那 17 次失败是 4000/s 的连接风暴打满 listen backlog 造成�
 2. **`cthreads` 必须是 uses 的第一个单元**，否则 FPC 在初始化线程层时就 `Runtime error 211`。
 3. **`cslab` 的停止靠服务端工作目录里的 `cslab.stop` 文件**，脚本如果在别的目录 touch，服务端永远看不到，表现为"停不下来"。
 4. **FPC 的 `-FU` 目录必须已存在**，否则报的是 `Compilation raised exception internally / File not open`，看起来像编译器崩了。
-5. Delphi 的 Linux64 目标原先卡在 `X:\Z.Notify.pas:582` 的 `tpLower`（POSIX 的 `TThread.Priority` 不收它）。**已修**（`{$IFDEF MSWINDOWS}` 包住，留 `.bak_20261203b`），Delphi-Linux64 编译已通过；只到编译，链接要 Linux 侧 sysroot + PAServer，本机没配。
+5. Delphi 的 Linux64 目标原先卡在 `<core-lib>\Z.Notify.pas:582` 的 `tpLower`（POSIX 的 `TThread.Priority` 不收它）。**已修**（`{$IFDEF MSWINDOWS}` 包住，留 `.bak_20261203b`），Delphi-Linux64 编译已通过；只到编译，链接要 Linux 侧 sysroot + PAServer，本机没配。
 
 ## 平台矩阵里仍然空的格子
 
 | 平台 | 状态 | 原因 |
 | --- | --- | --- |
-| macOS 10.13 (kqueue) | 未复测 | Mac mini（`zfys-Mac-mini` = 192.168.2.146）在线，但 root / zfys / passbyyou888 三个账号 SSH 都认证失败，拿不到 shell。上一轮（2026-12-01）在它上面跑过 300×6 的 fd 恒定与 100 条连接，证据在 `V:\_1150_CrossSocketDemo\`。 |
+| macOS 10.13 (kqueue) | 未复测 | Mac mini（`mac-test-host` = 192.0.2.146）在线，但 root / user1 / user2 三个账号 SSH 都认证失败，拿不到 shell。上一轮（2026-12-01）在它上面跑过 300×6 的 fd 恒定与 100 条连接，证据在 `<demos>\_1150_CrossSocketDemo\`。 |
 | iOS 模拟器 | 未复测 | 同上，需要 Mac mini。上一轮 iPhone 6s / iOS 9.0 模拟器跑过 9 进程 × 240 连接 = 2133 并发。 |
 | Android | 未运行 | 交叉编译通过（x86_64 PIE），但 FPC 的 Android RTL 是 non-libc 模式，任何 `cthreads` 程序启动即 `Runtime error 216`（cthreads × bionic TLS），与本补丁无关；Delphi 侧只有 arm64 编译器而手头模拟器是 x86_64。 |
-| Windows x64 (Delphi) | 已验证 | 见 `V:\_1400_Common\README.md` 第十二节：两万连接 + 往返 + 停止回收句柄 157。 |
+| Windows x64 (Delphi) | 已验证 | 见 `<demos>\_1400_Common\README.md` 第十二节：两万连接 + 往返 + 停止回收句柄 157。 |
 
 ## 2026-12-03 补记：换到在役接口，并修掉一个监听器所有权缺陷
 
-前提更正：`X:\server\CrossSocket\Net\Z.Net.CrossSocket.*` 是**已淘汰**的接口；`X:\server\CrossSocket_FPC\Z.FP.Net.*` 才是 FPC 与 Delphi 双兼容、ZNet 默认使用的那一套（`X:\Z.Define.inc` 第 278 行已指向 `PhysicsIO_On_FPC_CrossSocket`）。本目录的探针两边都能编，但结论要按被编的那棵树归属，别混记。
+前提更正：`<core-lib>\server\CrossSocket\Net\Z.Net.CrossSocket.*` 是**已淘汰**的接口；`<core-lib>\server\CrossSocket_FPC\Z.FP.Net.*` 才是 FPC 与 Delphi 双兼容、ZNet 默认使用的那一套（`<core-lib>\Z.Define.inc` 第 278 行已指向 `PhysicsIO_On_FPC_CrossSocket`）。本目录的探针两边都能编，但结论要按被编的那棵树归属，别混记。
 
 `fdcycle_win.lpr`（FPC-Win64，`build_fdcycle_win.ps1`）是这轮的主力尺子：每轮在建引擎后、`Listen` 返回后、引擎销毁后各采一次句柄，同时统计回调 `ok/fail` 与 `ListensCount`。它抓到的缺陷：
 
@@ -109,11 +109,11 @@ FreeBSD 那 17 次失败是 4000/s 的连接风暴打满 listen backlog 造成�
 | 两族都占 | 0 / 1 | 0 | 0 |
 | IPv4 占、IPv6 空 | 1 / 1 | **0** | **+1** |
 
-`Listen` 逐个地址族尝试，IPv6 成功建了监听器，IPv4 bind 失败进 `_Failed`，那里的 `if (LListen <> nil) then LListen.Close` 把已成功的那个关掉——于是它没进登记表，`CloseAll` 扫不到，端口在进程活着时一直占着。修法见 `V:\_1400_Common\README.md` 13.3：`_Failed` 只关本次尝试的裸 socket、`CreateListen` 成功后清 `LListenSocket`、IOCP 关联失败显式关监听器、每轮 `LListen := nil`。三个平台文件（Iocp / Epoll / Kqueue）同一模式，原件留 `*.bak_20261203c`。
+`Listen` 逐个地址族尝试，IPv6 成功建了监听器，IPv4 bind 失败进 `_Failed`，那里的 `if (LListen <> nil) then LListen.Close` 把已成功的那个关掉——于是它没进登记表，`CloseAll` 扫不到，端口在进程活着时一直占着。修法见 `<demos>\_1400_Common\README.md` 13.3：`_Failed` 只关本次尝试的裸 socket、`CreateListen` 成功后清 `LListenSocket`、IOCP 关联失败显式关监听器、每轮 `LListen := nil`。三个平台文件（Iocp / Epoll / Kqueue）同一模式，原件留 `*.bak_20261203c`。
 
 修完的读数：Windows `ok=1 fail=1 / listens=1 / 20 轮 growth=0`；Debian `.90` `fdcycle 50` → `listens_ok=100 listens_failed=0`、fd 3→3；FreeBSD `.105` 50 轮 PASS；混合族（IPv4 被占）两侧 fd 均平坦。
 
 复跑命令：
 
-- Windows：`& V:\_1494_CrossPlatformLab\build_fdcycle_win.ps1`，然后 `build_win\fdcycle_win.exe 20 22300`；要看混合族就先让别人占住 IPv4（PowerShell `TcpListener` 绑 `IPAddress::Any`）。
+- Windows：`& <demos>\_1494_CrossPlatformLab\build_fdcycle_win.ps1`，然后 `build_win\fdcycle_win.exe 20 22300`；要看混合族就先让别人占住 IPv4（PowerShell `TcpListener` 绑 `IPAddress::Any`）。
 - POSIX：`sh server/CrossSocket_FPC/ai_test/scripts/build_linux.sh rebuild`，然后 `/tmp/fdout/fdcycle 50 <port> 4`；占端口 `.90` 用 `hold_port4.py`、`.105` 用 `nc -l`。

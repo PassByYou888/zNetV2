@@ -1,6 +1,6 @@
 ﻿# _1493_CrossSocketLab —— CrossSocket 承载能力实验台
 
-这个目录不是「又一个 demo」，而是给共享库（`X:\server\CrossSocket`）做压力与回归的地方。
+这个目录不是「又一个 demo」，而是给共享库（`<core-lib>\server\CrossSocket`）做压力与回归的地方。
 和 `_1492_DualMain` 那种给人看的页面不同，这里的程序全是控制台：它们要在没有窗口、没有
 UI 线程的前提下，把「十万连接」这种东西跑到能出数。
 
@@ -20,13 +20,13 @@ UI 线程的前提下，把「十万连接」这种东西跑到能出数。
 
 ```powershell
 # 服务端：端口 21980，跑 1800 秒，允许 20 万连接
-V:\Binary\_1493_LoadServer.exe 21980 1800 200000
+<demos>\Binary\_1493_LoadServer.exe 21980 1800 200000
 
 # 客户端：10 万条，源地址 127.0.0.1..32，连上后保持 90 秒
-V:\Binary\_1493_LoadClient.exe 127.0.0.1 21980 100000 32 90 0
+<demos>\Binary\_1493_LoadClient.exe 127.0.0.1 21980 100000 32 90 0
 
 # 负载中验活：20 次控制台往返
-V:\Binary\_1493_EchoProbe.exe 127.0.0.1 21980 20
+<demos>\Binary\_1493_EchoProbe.exe 127.0.0.1 21980 20
 ```
 
 ## 三个把测试卡住的坑（都是本机实测出来的）

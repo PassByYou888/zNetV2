@@ -73,8 +73,8 @@ lazbuild --build-mode=Release --cpu=x86_64 --os=win32 -B "update_znet_to_znetv2.
 ### 3.2 示例
 ```bash
 # Windows
-update_znet_to_znetv2.exe "C:\MyProjects\OldZNetApp"
-update_znetv2_to_sec.exe "D:\Work\ZNetV2_Project"
+update_znet_to_znetv2.exe "<workspace>\OldZNetApp"
+update_znetv2_to_sec.exe "<workspace>\ZNetV2_Project"
 
 # Linux / macOS
 ./update_znet_to_znetv2 "/home/user/projects/myapp"

@@ -23,18 +23,18 @@
 
 ### 2.1 为什么要换 define
 
-母体根目录的 `X:\Z.Define.inc`（19,198 字节，682 行）是**开发期遗留**：里面还带着旧一代多种网络接口的开关
+母体根目录的 `<core-lib>\Z.Define.inc`（19,198 字节，682 行）是**开发期遗留**：里面还带着旧一代多种网络接口的开关
 （`PhysicsIO_On_ICS`、`PhysicsIO_On_ICS9`、`PhysicsIO_On_DIOCP`、`PhysicsIO_On_Synapse`、旧的
 `PhysicsIO_On_CrossSocket` 等）。在 ZNetV2 里这些接口**全部废弃**，唯一网络接口是 CrossSocket-FPC，
 所以构建 V2 时必须使用 CodeBuilder 工具目录里的替代版：
 
 ```
-X:\zAI_Key\SourceCodeBuilderTool\ZNetV2_ReplaceCode\Z.Define.inc   （14,290 字节，454 条指令）
+<core-lib>\zAI_Key\SourceCodeBuilderTool\ZNetV2_ReplaceCode\Z.Define.inc   （14,290 字节，454 条指令）
 ```
 
 替代版相对母体做的事：
 
-| 开关 / 内容 | 母体 X:\Z.Define.inc | ReplaceCode 替换版 |
+| 开关 / 内容 | 母体 `<core-lib>`\Z.Define.inc | ReplaceCode 替换版 |
 | --- | --- | --- |
 | `PhysicsIO_On_FPC_CrossSocket` | 有 | **有（唯一网络接口）** |
 | `PhysicsIO_On_ICS` | 有（旧接口） | **已删除** |
@@ -48,7 +48,7 @@ X:\zAI_Key\SourceCodeBuilderTool\ZNetV2_ReplaceCode\Z.Define.inc   （14,290 字
 > 的编译路径上）。V2 不支持 Indy，实际生效的网络接口只有 `PhysicsIO_On_FPC_CrossSocket`；自检标准是
 > “ICS / ICS9 / DIOCP / Synapse / 旧 CrossSocket 开关为 0，且 `PhysicsIO_On_FPC_CrossSocket` 存在”。
 
-配套的 `X:\zAI_Key\SourceCodeBuilderTool\ZNetV2_ReplaceCode\Z.Net.PhysicsIO.pas` 是统一门面：
+配套的 `<core-lib>\zAI_Key\SourceCodeBuilderTool\ZNetV2_ReplaceCode\Z.Net.PhysicsIO.pas` 是统一门面：
 
 ```pascal
 uses Z.FP.Net.Server.CrossSocket, Z.FP.Net.Client.CrossSocket;
@@ -138,7 +138,7 @@ type
 ## 8. 使用提醒
 
 1. 单元顺序：程序首行 `{$DEFINE FPC_DELPHI_MODE}`（FPC），第一个业务单元 `uses Z.Core` 即可，不要手动反复初始化；
-2. `Z.Define.inc` 只能使用仓库 `source\Z.Define.inc`（来自 ReplaceCode 替换版），**不要覆盖成母体 `X:\Z.Define.inc`**；
+2. `Z.Define.inc` 只能使用仓库 `source\Z.Define.inc`（来自 ReplaceCode 替换版），**不要覆盖成母体 `<core-lib>\Z.Define.inc`**；
 3. 不要在 `TCompute` 工作线程里直接摸 UI 控件，用 `Soft Synchronize`；
 4. 周期回调（Cadencer）里只做“判断 + 投递”，不做“等待 + 阻塞”；
 5. 线程数不是越多越好：IO 线程由 CrossSocket 管理，业务线程池按 CPU 核数 × 1～2 配置即可。

@@ -31,7 +31,7 @@
 | 05 | [ZDB2 与 FS3](05-ZDB2-FS3.md) | ZDB2 线程引擎、ZDB2 DataSet / SQL、FS / FS2 / FS3、网盘、海量数据与 Rolling |
 | 06 | [内核运行时](06-Core-Runtime.md) | `Z.Core` 启动流程、`Z.Define.inc` 开关、线程模型、锁、MT19937、Cadencer、数据结构、OpCode |
 | 07 | [工具链与迁移](07-Tools-Migration.md) | CodeBuilder 发布流水线、替换 define、sec 副库、PascalUnitRewriteTool、PascalMake、convoy、fp_compiler_test |
-| 08 | [Demo 向导](08-Demos.md) | S 盘（Delphi）与 Q 盘（Lazarus）两套 Demo 的编号、端口、编译与运行 |
+| 08 | [Demo 向导](08-Demos.md) | Delphi Demo 目录（Delphi）与 图形 Demo 目录（Lazarus）两套 Demo 的编号、端口、编译与运行 |
 | 09 | [常见坑与排查](09-FAQ.md) | 走偏清单：define 替换、废弃接口、副库、编码、Indy 许可块、LCL 模式、部署与调优 |
 | 10 | [副库与 Pascal 命名重写开发体系](10-Secondary-Library.md) | 副库 `sec.*` 是什么、与 PascalUnitRewriteTool / PRP 重写体系的挂钩、项目改依赖与主副库合并静态内置、为何仅限 Pascal 体系（LingoFuse 例） |
 

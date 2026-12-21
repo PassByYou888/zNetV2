@@ -10,15 +10,15 @@ Pascal 单元，目标是用纯 Pascal 支撑高并发服务器、点对点隧�
   Synapse、旧版 CrossSocket……），由 `Z.Define.inc` 里的 `PhysicsIO_On_*` 开关多选一，使用体验和编译组合都很重。
 - **ZNetV2 只剩一个网络接口：CrossSocket-FPC。** 其他网络接口全部废弃。CrossSocket-FPC 是 ZNetV2 专门优化的定制化网络接口，已经可以替代所有旧的网络通讯
   组件——Windows 走 IOCP，Linux 走 epoll，BSD/macOS 走 kqueue，一套源码、一套行为。它的网络构件体系按 10 万连接并发设计，在 IOCP / epoll 接口层面跑到 10 万连接是可以的；但 10 万只是理论上的负载数字，不是实际单机承诺，真实上限受 CPU 处理与负载能力、内存、硬盘与存储等硬件条件限制，普通机器能稳定承载几千并发就已到合理区间。
-- 因此 **`Z.Define.inc` 必须换**：母体根目录 `X:\Z.Define.inc` 仍然带着旧的多接口开关（ICS / ICS9 / DIOCP / Synapse /
+- 因此 **`Z.Define.inc` 必须换**：母体根目录 `<core-lib>\Z.Define.inc` 仍然带着旧的多接口开关（ICS / ICS9 / DIOCP / Synapse /
   旧 CrossSocket 等），不能拿来构建 V2；要使用 CodeBuilder 工具目录里的替代版
-  `X:\zAI_Key\SourceCodeBuilderTool\ZNetV2_ReplaceCode\Z.Define.inc`（14,290 字节）。这份 define 已经把旧接口开关删掉，
+  `<core-lib>\zAI_Key\SourceCodeBuilderTool\ZNetV2_ReplaceCode\Z.Define.inc`（14,290 字节）。这份 define 已经把旧接口开关删掉，
   统一到 `PhysicsIO_On_FPC_CrossSocket`。配套的还有同目录的 `Z.Net.PhysicsIO.pas` 门面，它把
   `TPhysicsServer / TPhysicsClient` 固定别名到 `TZNet_Server_FP_CrossSocket / TZNet_Client_FP_CrossSocket`。
 - 上层业务（`Z.Net` 命令模型、C4、ZDB2、FS3）在 V2 中不感知物理驱动；旧代码里出现 `Z.Net.Server.Synapse` 之类单元或
   类型，属于上一代写法，要迁移到 `Z.Net.PhysicsIO` 门面，而不是去“切换驱动”。
 
-> 这一条是所有坑里最容易走偏的：如果拿到的是母体 `X:\Z.Define.inc` 构建出来的树，它看起来也能编译，但里面还挂着
+> 这一条是所有坑里最容易走偏的：如果拿到的是母体 `<core-lib>\Z.Define.inc` 构建出来的树，它看起来也能编译，但里面还挂着
 > 已废弃接口的开关与单元，和 ZNetV2 单接口的定位不一致。**认准 ReplaceCode 子目录里的那份 define。**
 
 ## 2. 仓库里有什么
@@ -30,7 +30,7 @@ Pascal 单元，目标是用纯 Pascal 支撑高并发服务器、点对点隧�
 | `binary\` | 动态库 | `dll\` 下 zDB2/ZDB/密码学相关二进制与调用说明，供 `external` 声明直接引用 |
 | `convoy\` | 迁移工具 | 旧 ZNet → ZNetV2 源码改写工具的 `.lpi/.lpr`、`ZNet_To_ZNetV2_Model.pas` 与使用文档 |
 | `fp_compiler_test\` | 编译器自检 | FPC 下 `test_.lpi`、`test_shell_runner.lpi` 两个测试工程，搜索路径写 `..\source`、`..\source\sec` |
-| `demos\` | 示例工程 | `demos\delphi\`（源自 S 盘）与 `demos\lazarus\`（源自 Q 盘）各含 `ZNet_Demo`（编号 1400–1498）与 `CrossScoket_Demo`（1150–1164） |
+| `demos\` | 示例工程 | `demos\delphi\`（源自 Delphi Demo 目录）与 `demos\lazarus\`（源自 图形 Demo 目录）各含 `ZNet_Demo`（编号 1400–1498）与 `CrossScoket_Demo`（1150–1164） |
 | `docs\` | 本文档 | 11 篇系统性文档（含本目录 `README.md`） |
 | `README.md` / `README_EN.md` | 仓库首页 | 中英文入口 |
 | `LICENSE` | MIT | Copyright (c) 2026 老张 |
@@ -59,7 +59,7 @@ Pascal 单元，目标是用纯 Pascal 支撑高并发服务器、点对点隧�
 ## 5. 发行产物的生成方式（一句话）
 
 整个 `source\`（主库 + `sec\` 副库）不是手改出来的，而是由 `SourceCodeBuilderTool.exe` 按 `ZNetV2.code_cfg` 的规则
-从母体 `X:\` 组织、打头注释、投放替换 define、并生成材料；再现性由两份配置文件 + 一份 OX2 模型保证。细节见 07 文档。
+从母体 `<core-lib>` 组织、打头注释、投放替换 define、并生成材料；再现性由两份配置文件 + 一份 OX2 模型保证。细节见 07 文档。
 
 ## 6. 本仓库的增量内容（相对旧 `zNetV2` 仓库）
 

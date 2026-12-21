@@ -1,6 +1,6 @@
-# S:\ZNet_Demo —— ZNet 演示族的移植与验收
+# `<demos>`\ZNet_Demo —— ZNet 演示族的移植与验收
 
-本目录是 `V:\Common` 一族（V:\_14xx 那批 1400~1498 演示）在 S 盘的完整落位版本。
+本目录是 `<demos>\Common` 一族（`<demos>`\_14xx 那批 1400~1498 演示）在 Delphi Demo 目录的完整落位版本。
 一个服务端 + 一个客户端成对发布，端口从 9820 起，每对 +10（详见 `Common\README.md`
 里的端口表，那是这套演示的原始设计文档，仍然有效）。
 
@@ -56,9 +56,9 @@
 ```
 
 编译器：Delphi 37.0（Studio 37.0）的 `dcc32.exe`，搜索路径固定为
-`..\Common;X:\;X:\server;X:\server\CrossSocket_FPC;X:\server\CrossSocket;X:\server\CrossSocket\Net;X:\server\ShareMemory-Queue;X:\ObjectData;<BDS>\lib\win32\release`，
+`..\Common;<core-lib>\;<core-lib>\server;<core-lib>\server\CrossSocket_FPC;<core-lib>\server\CrossSocket;<core-lib>\server\CrossSocket\Net;<core-lib>\server\ShareMemory-Queue;<core-lib>\ObjectData;<BDS>\lib\win32\release`，
 单元作用域名按 VCL 工程默认那套（`System;System.Win;Data.Win;...;Vcl;Winapi`）。
-这样构建不依赖 IDE 里配过的库路径，换台机器只要有源码和 X 盘就能编。
+这样构建不依赖 IDE 里配过的库路径，换台机器只要有源码和 核心库就能编。
 Lazarus/FPC 的 `_1494_delphi_linux` 是另一条线（交叉编译验证），见它自己的 README。
 
 ## 四、怎么验证
@@ -146,7 +146,7 @@ Lazarus/FPC 的 `_1494_delphi_linux` 是另一条线（交叉编译验证），�
   改名、旧 exe 删掉，并让它把输出同时写 `<exe>_run.log`。
 - `_1494_LinkTest`：原来藏在 `_1494_delphi_linux\linktest\linktest.dpr`，没有 `.dproj`。提升为独立工程目录
   `_1494_LinkTest\`，补 `.dproj`，exe 进 `Binary`；`build_linux_delphi.ps1` 的默认 staging 目录从
-  写死的 `V:\_1494_delphi_linux` 改成脚本自身目录，随目录拷走仍可用。
+  写死的 `<demos>\_1494_delphi_linux` 改成脚本自身目录，随目录拷走仍可用。
 
 ## 六、验收结果
 
@@ -166,7 +166,7 @@ Lazarus/FPC 的 `_1494_delphi_linux` 是另一条线（交叉编译验证），�
   **19/19 通过**——窗口起、`.dfm` 控件到位、导航五项、六层列表、点层换说明、启动监听、
   连回环、往返一次（实测 60~130 ms）、改次数/字节数跑批量 50 次（平均 84 ms/次）、
   命令台 `suite/echo` 与 `suite/add` 都有回话、`WM_CLOSE` 后三件证据齐全、审计 0 命中。
-- **可移植性实测**：把 `_1400_HelloServer.exe` 单独拷到别的目录、工作目录设成 `C:\` 启动，
+- **可移植性实测**：把 `_1400_HelloServer.exe` 单独拷到别的目录、工作目录设成 `<system-root>` 启动，
   仍然在 exe 旁边写出 `_run.log`/`_screen.png`；`_1402_FileServer.exe` 同样在异地把
   `_1402_FileServer_share\_1402_FileServer_payload.bin` 建出来。
 - **真连（2026-12-06 第二轮）**：`TPhysicsClient` 那一批 16 个 demo 逐个配服务端点按钮实连，
@@ -211,7 +211,7 @@ Lazarus/FPC 的 `_1494_delphi_linux` 是另一条线（交叉编译验证），�
    把 89 个手写 DFM 逐个改成 anchor 布局，收益是"能拖大"，代价是逐个窗口都要重新目视核对，
    回归面比收益大。`_1400_ZNetSuite` 作为唯一的"正常窗体"示例保留 `bsSizeable` + 真 anchor
    （1160×760 设计，980×640 到 1600×1000 都实测过），需要可缩放时照它抄即可。
-3. **SMB 共享删不掉目录**：`S:\` 是 `\\hpc888\Demos` 的映射，客户端删除空目录会报
+3. **SMB 共享删不掉目录**：`<demos>` 是 `\\fileserver\Demos` 的映射，客户端删除空目录会报
    "目录不是空的 / The handle is invalid"（新建后立刻删也一样）。所以：
    - 8 个重排后残留的空目录 + 1495 原来的 `Win32\` 输出目录 + 1494 的 `Temp/units*` 空目录，
      都挪进了 `_unused_empty_dirs\`，**只能改名/搬移，删不掉**，需要在服务器侧手工清理。
@@ -229,7 +229,7 @@ Lazarus/FPC 的 `_1494_delphi_linux` 是另一条线（交叉编译验证），�
    是控制台程序，冒烟里 `win=yes / win=no`、`closed / killed / exited-early` 会在两次运行之间跳，
    原因是脚本抓控制台窗口的时序，不是程序行为变了——它们的判定看退出码和 `_run.log`，不看窗口。
 6. `Common\` 根下还留着上一轮的若干一次性脚本（`dfmify*.py`、`_dbg*.py` 等）和一份 237KB 的
-   `README.md`（V 盘的原始设计文档，未改）。这些不是 demo，没动。
+   `README.md`（Demo 目录的原始设计文档，未改）。这些不是 demo，没动。
 7. `_1493_LoadClient` 原有两条 warning 已修：速率算式里的 `Ok * 1000 div (Elapsed + 1)` 是
    Integer 除 Cardinal（W1024），显式按 `Int64` 算；回显比对用的 `StrLComp` 已废弃（W1000），
    换成"`N >= 10` 才 `CompareMem`"，顺带修掉一处隐患——原来 `StrLComp` 会读到 Buf 尾部
@@ -283,7 +283,7 @@ Lazarus/FPC 的 `_1494_delphi_linux` 是另一条线（交叉编译验证），�
       1428/1429 打出"隧道已建立，映射生效"，服务端 10100/10101、10110/10111 双口都在听。
     - `_1492_DualMain`（双主线程）已经**修通**，根因不在线程模型上，见 11d。
 
-11b. **共享库（`X:\server`）这一轮改了两处，都不改任何默认行为**
+11b. **共享库（`<core-lib>\server`）这一轮改了两处，都不改任何默认行为**
     - `Z.Net.XNAT.Physics.pas` 新增
       `XNAT_PhysicsClientClass: TZNet_ClientClass = TXPhysicsClient;`（默认仍是原来的别名），
       `Z.Net.XNAT.Client.pas` / `Z.Net.XNAT.Service.pas` 里两处 `TXPhysicsClient.Create`
@@ -313,7 +313,7 @@ Lazarus/FPC 的 `_1494_delphi_linux` 是另一条线（交叉编译验证），�
     起来后 `Main_Thread_ID`/`MainThreadProgress`/软同步队列都改指向线程 2，
     `Check_Soft_Thread_Synchronize` 在谁身上调就泵谁的队列，IO 线程的事件回调由
     CrossSocket 自己的完成端口线程直接投递——**不需要** RTL 的 `CheckSynchronize`。
-    `X:\lingofuse` 里那套 C4 客户端就是这么跑在模拟主线程里的，同一个模型。
+    `<lingofuse-root>` 里那套 C4 客户端就是这么跑在模拟主线程里的，同一个模型。
     真正卡住的是客户端建链后的"轮询判定"这一行：
 
     ```pascal
@@ -377,7 +377,7 @@ Lazarus/FPC 的 `_1494_delphi_linux` 是另一条线（交叉编译验证），�
       比事后翻截图快。
 
 13. **`_1416_StreamServer` 之前编不过，是被共享库挡住；括号已补，重编后实测真的在收数据**
-    `X:\ObjectData\Z.ZDB2.pas` 在 2026-12-06 11:39:58 被本任务之外的东西改过，
+    `<core-lib>\ObjectData\Z.ZDB2.pas` 在 2026-12-06 11:39:58 被本任务之外的东西改过，
     第 2939 行写成 `else if Header_Is_Blank then`，而这个函数声明是
     `function Header_Is_Blank(): Boolean;`（第 437 行），Delphi 要求调用时带括号，
     于是报 `E2003 Undeclared identifier: 'Header_Is_Blank'`，凡是用到 ZDB2 的工程都编不过。
@@ -401,34 +401,34 @@ Lazarus/FPC 的 `_1494_delphi_linux` 是另一条线（交叉编译验证），�
 收尾时 `Temp\` 下的文件全部删除；空目录壳 SMB 删不掉，整个 `Temp` 壳搬到了
 `_unused_empty_dirs\Temp_2026-12-05\`。之后为了证明"删掉 Temp 之后工具链还能自己恢复"，
 又做了两次"清空后重建"验证，对应的空壳分别在 `Temp_2026-12-05_buildcheck\` 和
-`Temp_2026-12-05_buildcheck2\`。**现在 `S:\ZNet_Demo\Temp` 这个目录本身不存在了**，
+`Temp_2026-12-05_buildcheck2\`。**现在 `<demos>\ZNet_Demo\Temp` 这个目录本身不存在了**，
 下次 `build.ps1` 会自己把它建出来（实测过三次：删掉 Temp 后单编 `_1400_HelloServer`、
 重写 1400 那一轮、以及本轮收官后再次重建，dcu / build log / 冒烟产物都正常）。
 最近一次（2026-12-06 重写 1400 + 全量冒烟之后）的空壳搬到了
 `_unused_empty_dirs\Temp_2026-12-06\`，里面是 `_diag`、`audit`、`dcu` 这些空目录。
 再往后这一轮（真连改造：`pair_check` 截图、`pair_sweep` 的 CSV、各工程的 dcu 和 build log）
 又把 `Temp` 填满了一次，收官时 507 个文件全删，空壳搬到
-`_unused_empty_dirs\Temp_2026-12-06_r2\Temp\`；`S:\ZNet_Demo\Temp` 现在不存在，
+`_unused_empty_dirs\Temp_2026-12-06_r2\Temp\`；`<demos>\ZNet_Demo\Temp` 现在不存在，
 下次 `build.ps1` 会自己建。
 
 本轮（XNAT 注入点 + 两个 NAT demo 的访客探测线程重做）又填了一次，收官时 276 个文件全删，
 空壳搬到 `_unused_empty_dirs\Temp_2026-12-06_r5\`（11 个空目录：`dcu`、`audit`、`pairs`、
-`single`、`_launch` 等）。`S:\ZNet_Demo\Temp` 当前不存在。
+`single`、`_launch` 等）。`<demos>\ZNet_Demo\Temp` 当前不存在。
 
 最后一轮（1492 双主线程 + 1416 重编 + 全树重编 + 全量冒烟）再填了一次：**506 个文件全删**，
 101 个空目录壳整体搬到 `_unused_empty_dirs\Temp_2026-12-06_r6\`；这一轮之后
-`S:\ZNet_Demo\Temp` 同样不存在，下次构建会自己重建。
+`<demos>\ZNet_Demo\Temp` 同样不存在，下次构建会自己重建。
 
 收官这一轮（1403/1485/1455 三处修完、39 对普查、96 个二进制最后一次冒烟）填了 390 个文件，
 全删；11 个空目录壳搬到 `_unused_empty_dirs\Temp_2026-12-06_r7\`，同时删掉 `_view_tmp\`
-（5 张调试图 + 一个 `.cmd` wrap）和根下的 `_1475_check_view.jpg`。**`S:\ZNet_Demo` 根下现在
+（5 张调试图 + 一个 `.cmd` wrap）和根下的 `_1475_check_view.jpg`。**`<demos>\ZNet_Demo` 根下现在
 没有任何 `Temp`/`_view_tmp` 类残留**，只剩 96 个工程目录、`Binary`、`Common`、
 `_unused_empty_dirs` 和这份 `README.md`。
 
 从零重建：
 
 ```powershell
-cd S:\ZNet_Demo
+cd <demos>\ZNet_Demo
 .\Common\tools\build_all.ps1                  # 96 个工程，8 路并行，约 4 分钟
 .\Common\tools\run_all_smoke.ps1              # 冒烟，约 12 分钟
 ```
@@ -458,14 +458,14 @@ cd S:\ZNet_Demo
 
 **工具侧（旧的被清理掉了，按同样职责重写，都在 `Common\tools\`）**
 
-`build.ps1`（dcc32 + 固定搜索路径 + `-I X:\` 找 `Z.Define.inc`）、`build_all.ps1`（8 路并行）、
+`build.ps1`（dcc32 + 固定搜索路径 + `-I <core-lib>\` 找 `Z.Define.inc`）、`build_all.ps1`（8 路并行）、
 `run_smoke.ps1`（WMI 启动、等窗口、`PrintWindow` 截图、`WM_CLOSE`）、`run_all_smoke.ps1`、
 `pair_check.ps1`（点服务端"起服务/开始监听"、点客户端"连接"、读客户端 TMemo 判完成字样）、
 `pair_sweep.ps1`、`ui.ps1`（公共 Win32 封装）。
 
 修编译时踩到的两个新坑，都是搜索路径缺目录，不是代码问题：
-`Z.Net.Client.IPC` 在 `X:\server\ShareMemory-Queue`（C4 全族要它）；
-`X:\ObjectData\Z.MH_ZDB.pas` 要 `Z.Define.inc`，而 include 只认真实目录，所以 dcc32 必须带 `-IX:\`。
+`Z.Net.Client.IPC` 在 `<core-lib>\server\ShareMemory-Queue`（C4 全族要它）；
+`<core-lib>\ObjectData\Z.MH_ZDB.pas` 要 `Z.Define.inc`，而 include 只认真实目录，所以 dcc32 必须带 `-IX:\`。
 
 **结果（原始记录在 `Common\verify\`）**
 
@@ -495,12 +495,12 @@ cd S:\ZNet_Demo
 **1. 构建：96/96 是假通过，已改成真编**
 
 `build.ps1` 把带空格的 RTL 长路径塞进 `-U"..."`，dcc32 实际报
-`Fatal: F1026 File not found: '..\Common;X:\;...\release.dpr'`；
+`Fatal: F1026 File not found: '..\Common;<core-lib>\;...\release.dpr'`；
 而 `build_all.ps1` 只判"日志里没有 `Error:` 且 exe 存在"，旧 exe 一直在，于是 96 个全绿。
 
 现在的做法与判据：
 
-- RTL 用短路径 `C:\PROGRA~2\EMBARC~1\Studio\37.0\lib\win32\release`（无空格）；
+- RTL 用短路径 `<workspace>\EMBARC~1\Studio\37.0\lib\win32\release`（无空格）；
 - `-U` / `-I` / `-NS` 一律不加引号，整串当一个参数传给 dcc32；
 - 判定改成 **`Code=0` 且无 `Error:`、无 `Fatal:`、且日志里有 `N lines, X sec`** 三条同时成立。
 
@@ -593,7 +593,7 @@ Delphi 按 ANSI 解析，中文全变乱码；改回 BOM 时又把解码文本�
 1500 ms（3/6 过）；在 `FreeCoreThreadPool` 前泵（仍挂）；关窗时先显式
 `FreeCoreThreadPool`（4/4 挂）。因此 demo 侧按“可靠关窗”优先处理：
 C4 的 5 个服务端（1432/1434/1436/1438/1440）在 `FormDestroy` 只 `StopService` 不 dispose，
-注释写明了原因和实测数据；**真正的修复应落在 `X:\server\Z.Net.C4.pas`
+注释写明了原因和实测数据；**真正的修复应落在 `<core-lib>\server\Z.Net.C4.pas`
 （`TC40_PhysicsService.Destroy` / 依赖服务池的停止顺序）**，属于库的问题，不属于 demo。
 裸 `TPhysicsServer` 的 1418/1420/1430 没有这一层，`DisposeObject` 实测 9/9 干净，保留释放。
 
@@ -603,7 +603,7 @@ C4 的 5 个服务端（1432/1434/1436/1438/1440）在 `FormDestroy` 只 `StopSe
 异常框 0，布局自审仅 1465 报 1 条 `CLIP`（卡片底部超出 `TScrollBox` 视口 21 px，
 滚动框内正常现象，非缺陷）。4 个控制台 demo（1493/1496 族）没有窗口，脚本判 `stuck` 属预期。
 
-引擎缺陷的复现脚本和探针是临时物（`D:\Temp`），已按约定清空，结论留在本节。
+引擎缺陷的复现脚本和探针是临时物（`<temp>`），已按约定清空，结论留在本节。
 
 ---
 

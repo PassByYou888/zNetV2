@@ -12,13 +12,13 @@
   `Z.Net.PhysicsIO` + `TPhysicsServer / TPhysicsClient`；
 - 文档里不要把“多接口”写成可选方案——它们已废弃，不是 V2 的能力面。
 
-### A2. 用了母体 `X:\Z.Define.inc`
+### A2. 用了母体 `<core-lib>\Z.Define.inc`
 
 **事实**：母体根目录的 define 还带旧接口开关（ICS/ICS9/DIOCP/Synapse/旧 CrossSocket），是开发期遗留；
 V2 必须用 CodeBuilder 工具目录里的替代版：
 
 ```
-X:\zAI_Key\SourceCodeBuilderTool\ZNetV2_ReplaceCode\Z.Define.inc
+<core-lib>\zAI_Key\SourceCodeBuilderTool\ZNetV2_ReplaceCode\Z.Define.inc
 ```
 
 替换版删除了上述旧接口开关，统一到 `PhysicsIO_On_FPC_CrossSocket`。配套的
@@ -28,7 +28,7 @@ X:\zAI_Key\SourceCodeBuilderTool\ZNetV2_ReplaceCode\Z.Define.inc
 自检：
 
 ```powershell
-Select-String -Path R:\zNetV2\source\Z.Define.inc -Pattern 'PhysicsIO_On_\w+' | Select -Expand Matches | Select -Expand Value | Sort -Unique
+Select-String -Path <repos>\zNetV2\source\Z.Define.inc -Pattern 'PhysicsIO_On_\w+' | Select -Expand Matches | Select -Expand Value | Sort -Unique
 ```
 
 自检标准：必须出现 `PhysicsIO_On_FPC_CrossSocket`；不得出现 `ICS` / `ICS9` / `DIOCP` / `Synapse` / 旧 `CrossSocket`
@@ -57,15 +57,15 @@ PRP 输出为 GBK 无 BOM，仓库原版 `sec\` 为 UTF-8 BOM：265 个文件里
 CodeBuilder 会重写 `Z.FP.Net.Winsock2.pas`、`Z.FP.Net.Wship6.pas` 的文件头（含 Indy 衍生代码版权说明）。
 重建后应从仓库 `git checkout -- source/Z.FP.Net.Winsock2.pas source/Z.FP.Net.Wship6.pas`（或从构建前备份拷回）。
 
-### B5. 配置里的 `D:\CoreLibrary` 前缀
+### B5. 配置里的 `<core-lib>` 前缀
 
-生产配置以宿主机 `D:\CoreLibrary` 为母体根。换机器构建时把该前缀替换成 `X:`（映射到 `\\hpc888\CoreLibrary`），
-注意**不要带尾部反斜杠**，否则拼接出 `X:\\ObjectData` 这种双反斜杠路径。
+生产配置以宿主机 `<core-lib>` 为母体根。换机器构建时把该前缀替换成 `<core-lib>`（映射到 `\\fileserver\CoreLibrary`），
+注意**不要带尾部反斜杠**，否则拼接出 `<core-lib>\ObjectData` 这种双反斜杠路径。
 
 ### B6. `Output_Path` 与候选目录
 
-生产 `Output_Path=D:\git\zNetV2\source`。候选样本阶段把 `Output_Path` 指向临时目录（如 `D:\Temp\zNetV2_build\source`），
-确认无误并经拍板后才落生产；这样随时可删临时目录回退，不碰 `R:\zNetV2` 与原配置。
+生产 `Output_Path=<repos>\zNetV2\source`。候选样本阶段把 `Output_Path` 指向临时目录（如 `<temp>\zNetV2_build\source`），
+确认无误并经拍板后才落生产；这样随时可删临时目录回退，不碰 `<repos>\zNetV2` 与原配置。
 
 ## C. 编译类
 
@@ -113,9 +113,9 @@ CodeBuilder 会重写 `Z.FP.Net.Winsock2.pas`、`Z.FP.Net.Wship6.pas` 的文件�
 
 ## E. 仓库文件约定
 
-- `source\include_path.txt`：母体 Delphi 搜索路径清单（含 `D:\git\zNetV2\source`），属于原仓库保留文件，
+- `source\include_path.txt`：母体 Delphi 搜索路径清单（含 `<repos>\zNetV2\source`），属于原仓库保留文件，
   仅作历史/参考，现代工程以项目自身搜索路径为准；
 - `LICENSE`：MIT（Copyright (c) 2026 老张）；
 - 仓库根 `.gitignore`：忽略 `*.exe *.dll *.dcu *.ppu *.o *.a *.log *.stackdump lib obj bin .DS_Store` 等编译产物；
 - `docs\`：即本目录 10 篇文档；`README.md` / `README_EN.md` 为入口；
-- 提交前必须汇报给用户拍板；`R:\zNetV2` 与生产配置 `X:\zAI_Key\SourceCodeBuilderTool\ZNetV2.code_cfg` 未被授权前不得改动。
+- 提交前必须汇报给用户拍板；`<repos>\zNetV2` 与生产配置 `<core-lib>\zAI_Key\SourceCodeBuilderTool\ZNetV2.code_cfg` 未被授权前不得改动。

@@ -15,7 +15,7 @@
 
 ## 与 Pascal 命名重写开发体系的挂钩
 
-这套重写体系就是 PascalUnitRewriteTool：`X:\zAI\PascalUnitRewriteTool\` 下的 GUI 建模器 `PascalRewriteModel.exe`、配置命令行前端 `PascalRewriteModelCli.exe`、批量执行器 `X:\zAI\Binary\PRP.exe`，以及核心引擎 `X:\ScriptEngine\Z.Pascal_Code_Tool.pas`。它做的事不是简单查找替换，而是按 `.OX2` 模型对整棵 Pascal 源码树做语义级改写，模型由三条规则流组成：
+这套重写体系就是 PascalUnitRewriteTool：`<core-lib>\zAI\PascalUnitRewriteTool\` 下的 GUI 建模器 `PascalRewriteModel.exe`、配置命令行前端 `PascalRewriteModelCli.exe`、批量执行器 `<core-lib>\zAI\Binary\PRP.exe`，以及核心引擎 `<core-lib>\ScriptEngine\Z.Pascal_Code_Tool.pas`。它做的事不是简单查找替换，而是按 `.OX2` 模型对整棵 Pascal 源码树做语义级改写，模型由三条规则流组成：
 
 1. Unit 规则：给出旧文件名到新文件名的映射，改写文件本身的名字，并同步修改代码里的 `unit`、`program`、`uses` 以及 `{$I ...}` / `{$INCLUDE ...}` include 指令。
 2. Pattern 规则：对 Pascal 词法 token 做符号改名，满足单词边界，跳过注释、字符串字面量和编译指令，用来改类名、类型名、常量名等标识符。
@@ -65,8 +65,8 @@ LingoFuse 是这条路线最典型的例子。LingoFuse 常规对外分发的是
 
 仓库内：副库目录 `source\sec\`，生成细节见 [07 工具链与迁移](07-Tools-Migration.md) 第 4 节，搜索路径见 [02 快速开始](02-QuickStart.md)，副库常见坑见 [09 常见坑与排查](09-FAQ.md)。
 
-工具侧：`X:\zAI\PascalUnitRewriteTool\`（`PascalRewriteModel.exe`、`PascalRewriteModelCli.exe`、`ZNetV2_Secondary_Model.OX2` 等 `.OX2` 模型）、`X:\zAI\Binary\PRP.exe`、`X:\ScriptEngine\Z.Pascal_Code_Tool.pas`。
+工具侧：`<core-lib>\zAI\PascalUnitRewriteTool\`（`PascalRewriteModel.exe`、`PascalRewriteModelCli.exe`、`ZNetV2_Secondary_Model.OX2` 等 `.OX2` 模型）、`<core-lib>\zAI\Binary\PRP.exe`、`<core-lib>\ScriptEngine\Z.Pascal_Code_Tool.pas`。
 
-知识库侧：`X:\Z-KB\70_L5_AI\PascalUnitRewriteTool.md` 记录模型结构、GUI/CLI 用法与已知问题，`X:\Z-KB\10_MAP\ZNetV2-Special-Release.md` 记录 ZNetV2 特殊发行形态与副库生成口径。
+知识库侧：`<docs-kb>\70_L5_AI\PascalUnitRewriteTool.md` 记录模型结构、GUI/CLI 用法与已知问题，`<docs-kb>\10_MAP\ZNetV2-Special-Release.md` 记录 ZNetV2 特殊发行形态与副库生成口径。
 
-LingoFuse 侧：`X:\LingoFuse\pascal\ZNetV2\source\sec\`（副库镜像）、`X:\LingoFuse\pascal\readme.md`（动态库与单元搜索路径说明）。
+LingoFuse 侧：`<lingofuse-root>\pascal\ZNetV2\source\sec\`（副库镜像）、`<lingofuse-root>\pascal\readme.md`（动态库与单元搜索路径说明）。

@@ -16,14 +16,14 @@ git clone https://github.com/PassByYou888/zNetV2.git ZNetV2
 | `ZNetV2\source\sec` | 副库 `sec.*.pas`（可选，需要“内置副库/去外部依赖”时引用） |
 | `ZNetV2\binary\dll` | 动态库 `zDB2` 等（用到 ZDB2 外部引擎/加密 DLL 时带上） |
 
-> **不要**把母体 `X:\` 或 `X:\server` 等开发期目录加进搜索路径。V2 的发行树 `source\` 已经自足。
+> **不要**把母体 `<core-lib>` 或 `<core-lib>\server` 等开发期目录加进搜索路径。V2 的发行树 `source\` 已经自足。
 > 同样，**不要**去找 ICS / ICS9 / DIOCP / Indy / Synapse 这些旧网络接口——它们已经全部废弃，
 > V2 唯一接口是 CrossSocket-FPC，入口就是 `Z.Net.PhysicsIO`。
 
 ## 2. FPC 3.2.2 命令行编译
 
 ```bat
-set FPC=C:\lazarus\fpc\3.2.2\bin\x86_64-win64\fpc.exe
+set FPC=<Lazarus>\fpc\3.2.2\bin\x86_64-win64\fpc.exe
 mkdir out
 %FPC% -Mdelphi ^
   -FuZNetV2\source -FuZNetV2\source\sec ^
@@ -40,13 +40,13 @@ mkdir out
 `lazbuild` 不吃裸 `-Fu` / `-Fi`，统一用 `--opt=` 传：
 
 ```bat
-C:\lazarus\lazbuild.exe --opt=-FuZNetV2\source --opt=-FuZNetV2\source\sec ^
+<Lazarus>\lazbuild.exe --opt=-FuZNetV2\source --opt=-FuZNetV2\source\sec ^
   --opt=-FiZNetV2\source ^
   ZNetV2\demos\lazarus\ZNet_Demo\_1400_HelloServer\_1400_HelloServer.lpi
 ```
 
 - `.lpi` 只有默认构建模式；加 `--bm=Release` 会被 `lazbuild` 拒绝（`invalid build mode "Release"`）。
-- Q 盘原始 Demo 的 `.lpi` 带 `X:\` 绝对搜索路径；本仓库的 Demo 已把旧网络单元引用改为 `Z.Net.PhysicsIO`，
+- 图形 Demo 目录原始 Demo 的 `.lpi` 带 `<core-lib>` 绝对搜索路径；本仓库的 Demo 已把旧网络单元引用改为 `Z.Net.PhysicsIO`，
   外部编译时用 `--opt=-Fu` 指向仓库的 `source`、`source\sec` 即可。
 
 ## 4. Delphi 37.0
@@ -58,7 +58,7 @@ C:\lazarus\lazbuild.exe --opt=-FuZNetV2\source --opt=-FuZNetV2\source\sec ^
 命令行示例：
 
 ```bat
-"C:\Program Files (x86)\Embarcadero\Studio\37.0\bin\dcc32.exe" ^
+"<ProgramFiles>\Embarcadero\Studio\37.0\bin\dcc32.exe" ^
   -Eout -NSSystem -NUout -UZNetV2\source;ZNetV2\source\sec ^
   -IZNetV2\source ^
   ZNetV2\demos\delphi\ZNet_Demo\_1400_HelloServer\_1400_HelloServer.dpr
