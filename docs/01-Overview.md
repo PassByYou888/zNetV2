@@ -8,8 +8,8 @@ Pascal 单元，目标是用纯 Pascal 支撑高并发服务器、点对点隧�
 
 - 旧 ZNet 是 2018–2020 年代的上一代实现：同一套上层 API 之下并列了七八种网络通讯组件（ICS、ICS9、DIOCP、Indy、
   Synapse、旧版 CrossSocket……），由 `Z.Define.inc` 里的 `PhysicsIO_On_*` 开关多选一，使用体验和编译组合都很重。
-- **ZNetV2 只剩一个网络接口：CrossSocket-FPC。** 其他网络接口全部废弃。CrossSocket-FPC 已经可以替代所有旧的网络通讯
-  组件——Windows 走 IOCP，Linux 走 epoll，BSD/macOS 走 kqueue，一套源码、一套行为。
+- **ZNetV2 只剩一个网络接口：CrossSocket-FPC。** 其他网络接口全部废弃。CrossSocket-FPC 是 ZNetV2 专门优化的定制化网络接口，已经可以替代所有旧的网络通讯
+  组件——Windows 走 IOCP，Linux 走 epoll，BSD/macOS 走 kqueue，一套源码、一套行为。它的网络构件体系按 10 万连接并发设计，在 IOCP / epoll 接口层面跑到 10 万连接是可以的；但 10 万只是理论上的负载数字，不是实际单机承诺，真实上限受 CPU 处理与负载能力、内存、硬盘与存储等硬件条件限制，普通机器能稳定承载几千并发就已到合理区间。
 - 因此 **`Z.Define.inc` 必须换**：母体根目录 `X:\Z.Define.inc` 仍然带着旧的多接口开关（ICS / ICS9 / DIOCP / Synapse /
   旧 CrossSocket 等），不能拿来构建 V2；要使用 CodeBuilder 工具目录里的替代版
   `X:\zAI_Key\SourceCodeBuilderTool\ZNetV2_ReplaceCode\Z.Define.inc`（14,290 字节）。这份 define 已经把旧接口开关删掉，
@@ -31,7 +31,7 @@ Pascal 单元，目标是用纯 Pascal 支撑高并发服务器、点对点隧�
 | `convoy\` | 迁移工具 | 旧 ZNet → ZNetV2 源码改写工具的 `.lpi/.lpr`、`ZNet_To_ZNetV2_Model.pas` 与使用文档 |
 | `fp_compiler_test\` | 编译器自检 | FPC 下 `test_.lpi`、`test_shell_runner.lpi` 两个测试工程，搜索路径写 `..\source`、`..\source\sec` |
 | `demos\` | 示例工程 | `demos\delphi\`（源自 S 盘）与 `demos\lazarus\`（源自 Q 盘）各含 `ZNet_Demo`（编号 1400–1498）与 `CrossScoket_Demo`（1150–1164） |
-| `docs\` | 本文档 | 10 篇系统性文档（含本目录 `README.md`） |
+| `docs\` | 本文档 | 11 篇系统性文档（含本目录 `README.md`） |
 | `README.md` / `README_EN.md` | 仓库首页 | 中英文入口 |
 | `LICENSE` | MIT | Copyright (c) 2026 老张 |
 

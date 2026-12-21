@@ -55,7 +55,7 @@
 
 | Rule | Source | Filter | Dest | 说明 |
 | --- | --- | --- | --- | --- |
-| 33 | 文档母稿目录 `*.md`（含子目录） | `*.md` | `/../docs/` | 系统性文档 10 篇进 `docs\` |
+| 33 | 文档母稿目录 `*.md`（含子目录） | `*.md` | `/../docs/` | 系统性文档进 `docs\`（当前仓库 11 篇） |
 | 34 | 根 README 母稿（`README*.md`） | `README*.md` | `/../` | 仓库根 `README.md` / `README_EN.md` |
 
 > CodeBuilder 的 `Dest` 接受 `/../` 与 `/../docs/` 这类相对输出根的路径（相对 `Output_Path` 的上一级）。
@@ -121,6 +121,7 @@ Select-String -Path R:\zNetV2\source\Z.Define.inc -Pattern 'PhysicsIO_On_\w+' | 
 **副库是什么**：把主库 `Z.*` 的一份副本按统一模型整体改名成 `sec.*`，单元内 `uses` 全部同步改成 `sec.*`，
 让这一份可以独立编译、独立打包，或作为“内置服务/内置依赖”嵌进主程序而不再外部引用（例如把 LingoFuse 这类
 外部库做成 Pascal 内置运行时）。主库的 `Z.*` 一个字母不动；`sec.*` 是独立副库，两者可同进程共存（符号前缀不同）。
+这一机制与 Pascal 命名重写开发体系的完整挂钩、项目改写步骤与 LingoFuse 例子见 [10 副库与 Pascal 命名重写开发体系](10-Secondary-Library.md)。
 
 工具：
 
