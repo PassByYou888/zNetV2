@@ -59,7 +59,7 @@ CodeBuilder 会重写 `Z.FP.Net.Winsock2.pas`、`Z.FP.Net.Wship6.pas` 的文件�
 
 ### B5. 配置里的 `<core-lib>` 前缀
 
-生产配置以宿主机 `<core-lib>` 为母体根。换机器构建时把该前缀替换成 `<core-lib>`（映射到 `\\fileserver\CoreLibrary`），
+生产配置以宿主机 `<core-lib>` 为母体根。换机器构建时把该前缀替换成 `<core-lib>`（映射到 `<core-lib>`），
 注意**不要带尾部反斜杠**，否则拼接出 `<core-lib>\ObjectData` 这种双反斜杠路径。
 
 ### B6. `Output_Path` 与候选目录
