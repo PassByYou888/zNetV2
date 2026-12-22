@@ -10,6 +10,8 @@ CrossSocket-FPC 是 ZNetV2 专门优化、量身定制的网络接口，新版�
 
 也正因为只有一个接口，构建 V2 必须使用替换版 `Z.Define.inc`（见下文），它删除了旧接口开关，统一到 `PhysicsIO_On_FPC_CrossSocket`。
 
+---
+
 ## 单一网络接口
 
 CrossSocket-FPC 按宿主平台自动选择事件驱动后端：Windows 走 IOCP，Linux 走 epoll，BSD 与 macOS 走 kqueue，一套源码、一套行为。这套接口是 ZNetV2 专门优化的定制化实现，整套网络构件体系具备 10 万连接并发的架构能力，但 10 万只是理论负载数字，实际单机容量仍取决于 CPU、内存与存储等硬件条件。上层应用不直接接触平台驱动，而是统一经过 `Z.Net.PhysicsIO` 门面访问网络。
@@ -23,11 +25,15 @@ flowchart TD
     CS --> BSD["BSD / macOS：kqueue"]
 ```
 
+---
+
 ## 仓库结构
 
 仓库根目录下的 `source\` 是主库，包含 `Z.*.pas`、替换版 `Z.Define.inc` 与 `include_path.txt`；`source\sec\` 是副库 `sec.*.pas`，由 `ZNetV2_Secondary_Model.OX2` 经 PRP 批量生成，可独立编译或内置进主程序，它与 Pascal 命名重写开发体系的挂钩见下文“副库与 Pascal 命名重写开发体系”。
 
 其余目录的用途是：`binary\` 存放动态库（`dll\`）与说明，`convoy\` 存放旧 ZNet → ZNetV2 源码迁移工具，`fp_compiler_test\` 存放 FPC 编译器自检工程，`demos\` 按 `delphi\`（来自 Delphi Demo 目录）与 `lazarus\`（来自 图形 Demo 目录）分组、各含 `ZNet_Demo` 96 个工程和 `CrossScoket_Demo` 16 个工程，`docs\` 收录 11 篇系统性文档（入口为 [`docs/README.md`](docs/README.md)）。根目录另有 `LICENSE`（MIT License）、`llms.txt` 以及中英文首页。
+
+---
 
 ## 副库与 Pascal 命名重写开发体系
 
@@ -46,6 +52,8 @@ flowchart TD
 
 完整说明、落地步骤与边界见 [`docs/10-Secondary-Library.md`](docs/10-Secondary-Library.md)。
 
+---
+
 ## 快速开始
 
 把 `source\` 与可选的 `source\sec\` 加入编译器搜索路径，网络访问统一走 `Z.Net.PhysicsIO`。FPC 3.2.2 命令行用法如下（`fpc` 需在 PATH 中，或替换为本机 fpc.exe 的完整路径）：
@@ -61,17 +69,25 @@ Lazarus 请用 `lazbuild --opt=-FuZNetV2\source --opt=-FuZNetV2\source\sec --opt
 uses Z.Core, Z.Status, Z.Net, Z.Net.PhysicsIO;   // 唯一物理网络门面：TPhysicsServer / TPhysicsClient
 ```
 
+---
+
 ## 关于 `Z.Define.inc`
 
 母体根目录的 `Z.Define.inc` 仍带着旧一代多接口开关（ICS / ICS9 / DIOCP / Synapse / 旧 CrossSocket 等），属于开发期遗留，不能用于 V2。V2 使用 CodeBuilder 工具目录 `ZNetV2_ReplaceCode\Z.Define.inc` 中的替换版：它删除了上述旧接口开关，统一到 `PhysicsIO_On_FPC_CrossSocket`；同目录的 `Z.Net.PhysicsIO.pas` 把 `TPhysicsServer / TPhysicsClient` 固定别名到 `TZNet_Server_FP_CrossSocket / TZNet_Client_FP_CrossSocket`。发布树中的 `source\Z.Define.inc` 就是这份替换版（经 CodeBuilder 的 Rule_13 投放）。详细说明与自检命令见 [`docs/01-Overview.md`](docs/01-Overview.md) 与 [`docs/07-Tools-Migration.md`](docs/07-Tools-Migration.md)。
+
+---
 
 ## 文档
 
 `docs\` 目录的十一篇文档按顺序是：[01 概览](docs/01-Overview.md)介绍 V2 与旧 ZNet 的关系及仓库内容，[02 快速开始](docs/02-QuickStart.md)给出编译与最小示例，[03 网络内核](docs/03-Network.md)讲解命令模型与通道机制，[04 C4 集群框架](docs/04-C4.md)说明服务注册与分布式计算，[05 ZDB2 与 FS3](docs/05-ZDB2-FS3.md)覆盖存储与分布式文件系统，[06 内核运行时](docs/06-Core-Runtime.md)梳理启动流程与线程设施，[07 工具链与迁移](docs/07-Tools-Migration.md)记录 CodeBuilder 与迁移工具用法，[08 Demo 向导](docs/08-Demos.md)说明示例工程的组织与运行，[09 常见坑与排查](docs/09-FAQ.md)汇总常见问题，[10 副库与 Pascal 命名重写开发体系](docs/10-Secondary-Library.md)讲清副库 `sec.*`、项目重写与静态内置的完整体系；各篇的总入口是 [`docs/README.md`](docs/README.md)。
 
+---
+
 ## 旧文档的归宿
 
 旧 `ZNet` 仓库 `Doc\` 下的 27 篇中文 PDF、`Doc_EN\ZNet_Manual_EN.pdf` 以及两份 README 已全部消化、按 V2 现状重构并并入 `docs\`；对应关系见 [`docs/README.md`](docs/README.md)。旧接口相关写法一律按“已废弃，由 CrossSocket-FPC 取代”处理。
+
+---
 
 ## 版权与授权协议
 
@@ -80,6 +96,49 @@ uses Z.Core, Z.Status, Z.Net, Z.Net.PhysicsIO;   // 唯一物理网络门面：T
 `source/` 中包含以下第三方组件或历史来源（部分文件头在整理时被统一为 LaoZhang MIT，不改变原归属）：`Z.Delphi.JsonDataObjects.pas`（JsonDataObjects，MIT，Copyright (c) 2015-2016 Andreas Hausladen）；`Z.MD5.pas` 与汇编（Peter Sawatzki / Maxim Masiutin，MPL-2.0 或 LGPL-3.0-or-later 双许可）；Blowfish（mbed TLS 移植，Apache-2.0，ARM Limited）；Serpent（官方参考实现移植，上游未附明确许可文本，列为残余风险）；`Z.AES.pas`（历史来源注释：EldoS / Alexander Ionov）与 `Z.Int128.pas`（历史来源注释：eStreamSoftware/delphi-int128）。这些组件适用其原许可，应保留归属与许可声明。
 
 `binary/` 随附的第三方原生 DLL 包括 jemalloc（BSD-2-Clause）、mimalloc（MIT，Microsoft）、Snappy（BSD-3-Clause）以及 tcmalloc（来源待核实：Google tcmalloc 为 Apache-2.0，gperftools 为 BSD-3-Clause）；它们不是本仓库原创，再分发前须按实际 DLL 来源补齐并保留对应许可文本。本仓库按“现状”提供，不附带专利或权利无瑕疵担保。
+
+---
+
+## 项目依赖关系
+
+- 本仓库为独立项目，未声明对其他同系列仓库的强制依赖；构建与运行所需的工具链、第三方组件与模型等条件见上文对应章节。
+
+---
+
+## 技术体系构成
+
+按项目源码文件归类：
+
+- 服务器体系：网络底层与 IO 引擎（S03）、传统 ZNet 直连网络（S04）、C4 服务器（S05）、服务器 VM（S06）
+- 基础库体系（S01）
+- 对象数据与存储体系（S02）
+- 脚本引擎与 Pascal VM 体系（S08）
+
+---
+
+## 代码量统计
+
+- 代码行（非空、非注释）：770,242 行
+- 物理行：962,109 行
+- 代码文件：1,030 个
+- 语言构成：Pascal 767,940 行（99.7%）；Shell/Bat/PS 1,310 行（0.2%）；ASM 830 行（0.1%）；Python 162 行（0.0%）
+- 统计口径：代码行为非空且非注释行，不统计二进制、窗体与工程描述文件。
+
+---
+
+## AI 重生成成本假设估算
+
+> 说明：本仓库代码不一定是全部由 AI 生成，很多可能由人工编写；以下仅为“如果本项目全部代码由 AI 从零重新生成”的假设性估算，不代表实际发生费用。价格按 2026 年 12 月 API 标价（1 美元 ≈ 7.1 元人民币）；假设白天工作（不使用 DeepSeek 夜间空闲折扣），按统计学估算，平均每个项目会失败 3 次以上；这里按 3 次失败保守计算（1 次成功 + 3 次失败重试，共 4 次尝试），每轮尝试按源码 token 的输入 5 倍、输出 2 倍计算，不含缓存与 Batch 折扣。
+>
+> 所有项目都不是凭空造出来的，而是在反反复复的失败、跌倒与重试中不断尝试做出来的，这也是 AI 智能体开发项目的常态。在智能体与 AI 时代普及之前，作者经常推翻自己的设计与架构；每一次推翻都是一次进步，每一次推翻也都是从头再来。大家可以从 ZServer4D，以及从 ZNet 到 ZNetV2 等项目的演进中看到这种蛛丝马迹。
+
+- 源码规模：约 9,490,075 tokens（按 3.34 字符/token 抽样换算）
+- 假设 token 消耗：输入约 189,801,500 tokens、输出约 75,920,600 tokens
+- DeepSeek（deepseek-v4-pro 白天价）：约 ¥3,758（$529）
+- Claude（Claude Sonnet 5.5/5.6）：约 ¥8,086（$1,139）
+- GPT（GPT-6.2 Sol）：约 ¥8,086（$1,139）
+
+---
 
 ## 全部 Demo 界面截图
 
@@ -971,33 +1030,6 @@ uses Z.Core, Z.Status, Z.Net, Z.Net.PhysicsIO;   // 唯一物理网络门面：T
 
 ---
 
-## 技术体系构成
+## 关于作者
 
-按项目源码文件归类：
-
-- 服务器体系：网络底层与 IO 引擎（S03）、传统 ZNet 直连网络（S04）、C4 服务器（S05）、服务器 VM（S06）
-- 基础库体系（S01）
-- 对象数据与存储体系（S02）
-- 脚本引擎与 Pascal VM 体系（S08）
-
-## 代码量统计
-
-- 代码行（非空、非注释）：770,242 行
-- 物理行：962,109 行
-- 代码文件：1,030 个
-- 语言构成：Pascal 767,940 行（99.7%）；Shell/Bat/PS 1,310 行（0.2%）；ASM 830 行（0.1%）；Python 162 行（0.0%）
-- 统计口径：代码行为非空且非注释行，不统计二进制、窗体与工程描述文件。
-
----
-
-## AI 重生成成本假设估算
-
-> 说明：本仓库代码不一定是全部由 AI 生成，很多可能由人工编写；以下仅为“如果本项目全部代码由 AI 从零重新生成”的假设性估算，不代表实际发生费用。价格按 2026 年 12 月 API 标价（1 美元 ≈ 7.1 元人民币）；假设白天工作（不使用 DeepSeek 夜间空闲折扣），按统计学估算，平均每个项目会失败 3 次以上；这里按 3 次失败保守计算（1 次成功 + 3 次失败重试，共 4 次尝试），每轮尝试按源码 token 的输入 5 倍、输出 2 倍计算，不含缓存与 Batch 折扣。
->
-> 所有项目都不是凭空造出来的，而是在反反复复的失败、跌倒与重试中不断尝试做出来的，这也是 AI 智能体开发项目的常态。在智能体与 AI 时代普及之前，作者经常推翻自己的设计与架构；每一次推翻都是一次进步，每一次推翻也都是从头再来。大家可以从 ZServer4D，以及从 ZNet 到 ZNetV2 等项目的演进中看到这种蛛丝马迹。
-
-- 源码规模：约 9,490,075 tokens（按 3.34 字符/token 抽样换算）
-- 假设 token 消耗：输入约 189,801,500 tokens、输出约 75,920,600 tokens
-- DeepSeek（deepseek-v4-pro 白天价）：约 ¥3,758（$529）
-- Claude（Claude Sonnet 5.5/5.6）：约 ¥8,086（$1,139）
-- GPT（GPT-6.2 Sol）：约 ¥8,086（$1,139）
+**老张（QQ: 600585）** — 独立开发者（PassByYou888），长期维护 Z 系开源项目。项目与反馈：<https://github.com/PassByYou888>。

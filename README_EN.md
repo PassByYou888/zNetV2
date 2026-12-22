@@ -10,6 +10,8 @@ CrossSocket-FPC is the network interface specifically optimized and customized f
 
 For that reason V2 must be built with the replacement `Z.Define.inc` (see below), which removes the old interface switches and keeps only `PhysicsIO_On_FPC_CrossSocket`.
 
+---
+
 ## Single network interface
 
 CrossSocket-FPC selects its event-driven backend by host platform: IOCP on Windows, epoll on Linux, kqueue on BSD and macOS, with one source base and one behavior. This interface is a customized implementation optimized for ZNetV2, and its network component architecture supports a theoretical load of 100,000 concurrent connections, while the real per-machine capacity still depends on CPU, memory, storage and other hardware conditions. Application code never touches the platform driver directly; it reaches the network through the `Z.Net.PhysicsIO` facade.
@@ -23,11 +25,15 @@ flowchart TD
     CS --> BSD["BSD / macOS: kqueue"]
 ```
 
+---
+
 ## Repository layout
 
 At the repository root, `source\` is the primary library (Z.*.pas, the replacement Z.Define.inc and include_path.txt), while `source\sec\` is the secondary library sec.*.pas, generated from ZNetV2_Secondary_Model.OX2 by PRP and usable either standalone or embedded in a main program; how it hooks into the Pascal naming-rewrite workflow is described in “Secondary library (`sec.*`) and the Pascal naming-rewrite workflow” below.
 
 The remaining directories are: `binary\` holds runtime libraries (`dll\`) and notes; `convoy\` holds the legacy ZNet → ZNetV2 source migration tools; `fp_compiler_test\` holds FPC compiler self-test projects; `demos\` is split into `delphi\` (from drive S) and `lazarus\` (from drive Q), each with 96 ZNet_Demo projects and 16 CrossScoket_Demo projects; `docs\` contains 11 systematic documents entered through [`docs/README.md`](docs/README.md). The root also carries `LICENSE` (MIT), `llms.txt` and the bilingual home pages.
+
+---
 
 ## Secondary library (`sec.*`) and the Pascal naming-rewrite workflow
 
@@ -46,6 +52,8 @@ flowchart TD
 
 See [`docs/10-Secondary-Library.md`](docs/10-Secondary-Library.md) for the full explanation, workflow steps and boundaries (Chinese).
 
+---
+
 ## Quick start
 
 Add `source\` (and optionally `source\sec\`) to the compiler search path and reach the network only through `Z.Net.PhysicsIO`. The FPC 3.2.2 command line below assumes `fpc` is on PATH (otherwise substitute the full path to your local fpc.exe):
@@ -61,17 +69,25 @@ For Lazarus use `lazbuild --opt=-FuZNetV2\source --opt=-FuZNetV2\source\sec --op
 uses Z.Core, Z.Status, Z.Net, Z.Net.PhysicsIO;   // the only physical network facade: TPhysicsServer / TPhysicsClient
 ```
 
+---
+
 ## About `Z.Define.inc`
 
 The mother-tree `Z.Define.inc` still carries the old multi-interface switches (ICS / ICS9 / DIOCP / Synapse / old CrossSocket …) and must not be used for V2. V2 uses the replacement edition in the CodeBuilder directory `ZNetV2_ReplaceCode\Z.Define.inc`: the legacy interface switches are removed and the network interface is unified on `PhysicsIO_On_FPC_CrossSocket`. The accompanying `Z.Net.PhysicsIO.pas` aliases `TPhysicsServer / TPhysicsClient` to `TZNet_Server_FP_CrossSocket / TZNet_Client_FP_CrossSocket`. `source\Z.Define.inc` in this repository is that replacement edition (placed by CodeBuilder Rule_13). See [`docs/01-Overview.md`](docs/01-Overview.md) and [`docs/07-Tools-Migration.md`](docs/07-Tools-Migration.md) for details and self-check commands.
+
+---
 
 ## Documentation (Chinese)
 
 The eleven documents in `docs\` are, in order: [01 Overview](docs/01-Overview.md) explains how V2 relates to legacy ZNet and what the repository contains; [02 Quick Start](docs/02-QuickStart.md) covers compilation and a minimal example; [03 Network Kernel](docs/03-Network.md) describes the command model and channel mechanisms; [04 C4 Cluster Framework](docs/04-C4.md) covers service registration and distributed computing; [05 ZDB2 & FS3](docs/05-ZDB2-FS3.md) documents storage and the distributed file system; [06 Core Runtime](docs/06-Core-Runtime.md) walks through startup flow and threading facilities; [07 Toolchain & Migration](docs/07-Tools-Migration.md) records CodeBuilder and migration tool usage; [08 Demo Guide](docs/08-Demos.md) explains how demo projects are organized and run; [09 FAQ](docs/09-FAQ.md) collects common issues and troubleshooting; [10 Secondary Library and the Pascal Naming-Rewrite Workflow](docs/10-Secondary-Library.md) explains the `sec.*` secondary library, project rewriting and static embedding as a whole system. The entry point for all of them is [`docs/README.md`](docs/README.md).
 
+---
+
 ## Legacy documentation
 
 All 27 Chinese PDFs, the English manual and both READMEs from the old `ZNet` repository have been rewritten for V2 and merged into `docs\`; the mapping is listed in [`docs/README.md`](docs/README.md). Legacy interface usage is treated as deprecated and replaced by CrossSocket-FPC.
+
+---
 
 ## Copyright and license
 
@@ -80,6 +96,49 @@ The network runtime source, documentation, demos and packaging in this repositor
 `source/` contains the following third-party or historically attributed components (some file headers were normalised to LaoZhang MIT during packaging, which does not change their original ownership): `Z.Delphi.JsonDataObjects.pas` (JsonDataObjects, MIT, Copyright (c) 2015-2016 Andreas Hausladen); `Z.MD5.pas` and its assembly (Peter Sawatzki / Maxim Masiutin, MPL-2.0 or LGPL-3.0-or-later dual license); Blowfish (mbed TLS port, Apache-2.0, ARM Limited); Serpent (official reference port; no explicit upstream license text attached, residual risk); `Z.AES.pas` (historical attribution: EldoS / Alexander Ionov) and `Z.Int128.pas` (historical attribution: eStreamSoftware/delphi-int128). These components remain under their original licenses; keep their attributions and license notices.
 
 The third-party native DLLs bundled in `binary/` include jemalloc (BSD-2-Clause), mimalloc (MIT, Microsoft), Snappy (BSD-3-Clause) and tcmalloc (source to be verified: Google tcmalloc is Apache-2.0, gperftools is BSD-3-Clause). They are not original to this repository; before redistribution, verify the actual DLL provenance and include/retain the corresponding license texts. This project is provided "as is", without patent or title warranties.
+
+---
+
+## Dependencies
+
+- This repository is a standalone project and declares no mandatory dependency on other repositories in the family; toolchains, third-party components, models and other build/runtime requirements are described in the corresponding sections above.
+
+---
+
+## Technology Systems
+
+Classified by source files:
+
+- Server stack: Network & I/O Engine (S03), Classic ZNet Networking (S04), C4 Server (S05), Server VM (S06)
+- Core Library (S01)
+- Object Data & Storage (S02)
+- Script Engine & Pascal VM (S08)
+
+---
+
+## Code Statistics
+
+- Code lines (non-empty, non-comment): 770,242
+- Physical lines: 962,109
+- Code files: 1,030
+- Language breakdown: Pascal 767,940 (99.7%); Shell/Bat/PS 1,310 (0.2%); ASM 830 (0.1%); Python 162 (0.0%)
+- Counting rules: code lines are non-empty, non-comment lines; binaries and form/project descriptor files are excluded.
+
+---
+
+## Hypothetical AI Regeneration Cost Estimate
+
+> Note: This repository was not necessarily written entirely by AI; much of the code may be human-written. The figures below are only a hypothetical budget for regenerating the entire codebase with AI from scratch, not actual expenses. Based on December 2026 API list prices (1 USD ≈ 7.1 CNY), assuming daytime work (no DeepSeek off-peak discount) and, based on statistical estimates, an average of 3 or more failed attempts per project; here we conservatively assume 3 failures (1 success + 3 failed retries = 4 attempts in total), with 5x source tokens for input and 2x for output per attempt, excluding caching and Batch discounts.
+>
+> No project is conjured out of thin air: every project is built through repeated failures, setbacks, and retries, which is the normal way an AI agent develops software. Before agents and the AI era became mainstream, the author also frequently overturned his own designs and architectures; each overturn was a step forward, and each overturn meant starting over from scratch. Traces of this evolution can be seen in projects such as ZServer4D and in the path from ZNet to ZNetV2.
+
+- Source size: about 9,490,075 tokens (estimated at 3.34 characters/token)
+- Estimated token consumption: about 189,801,500 input tokens, about 75,920,600 output tokens
+- DeepSeek (deepseek-v4-pro daytime): about ¥3,758 ($529)
+- Claude (Claude Sonnet 5.5/5.6): about ¥8,086 ($1,139)
+- GPT (GPT-6.2 Sol): about ¥8,086 ($1,139)
+
+---
 
 ## All demo screenshots
 
@@ -971,33 +1030,6 @@ Every visual demo under `demos\` is collected here: 107 Delphi screenshots (91 i
 
 ---
 
-## Technology Systems
+## About the author
 
-Classified by source files:
-
-- Server stack: Network & I/O Engine (S03), Classic ZNet Networking (S04), C4 Server (S05), Server VM (S06)
-- Core Library (S01)
-- Object Data & Storage (S02)
-- Script Engine & Pascal VM (S08)
-
-## Code Statistics
-
-- Code lines (non-empty, non-comment): 770,242
-- Physical lines: 962,109
-- Code files: 1,030
-- Language breakdown: Pascal 767,940 (99.7%); Shell/Bat/PS 1,310 (0.2%); ASM 830 (0.1%); Python 162 (0.0%)
-- Counting rules: code lines are non-empty, non-comment lines; binaries and form/project descriptor files are excluded.
-
----
-
-## Hypothetical AI Regeneration Cost Estimate
-
-> Note: This repository was not necessarily written entirely by AI; much of the code may be human-written. The figures below are only a hypothetical budget for regenerating the entire codebase with AI from scratch, not actual expenses. Based on December 2026 API list prices (1 USD ≈ 7.1 CNY), assuming daytime work (no DeepSeek off-peak discount) and, based on statistical estimates, an average of 3 or more failed attempts per project; here we conservatively assume 3 failures (1 success + 3 failed retries = 4 attempts in total), with 5x source tokens for input and 2x for output per attempt, excluding caching and Batch discounts.
->
-> No project is conjured out of thin air: every project is built through repeated failures, setbacks, and retries, which is the normal way an AI agent develops software. Before agents and the AI era became mainstream, the author also frequently overturned his own designs and architectures; each overturn was a step forward, and each overturn meant starting over from scratch. Traces of this evolution can be seen in projects such as ZServer4D and in the path from ZNet to ZNetV2.
-
-- Source size: about 9,490,075 tokens (estimated at 3.34 characters/token)
-- Estimated token consumption: about 189,801,500 input tokens, about 75,920,600 output tokens
-- DeepSeek (deepseek-v4-pro daytime): about ¥3,758 ($529)
-- Claude (Claude Sonnet 5.5/5.6): about ¥8,086 ($1,139)
-- GPT (GPT-6.2 Sol): about ¥8,086 ($1,139)
+**Lao Zhang (QQ: 600585)** — independent developer (PassByYou888), maintaining the Z-family open-source projects. Projects and feedback: <https://github.com/PassByYou888>.
