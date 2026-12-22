@@ -966,3 +966,22 @@ Every visual demo under `demos\` is collected here: 107 Delphi screenshots (91 i
 **`_1164_CrossSocketIntegrity` — Integrity check: sends a fixed pattern, echoes it back and compares every byte**
 
 ![lazarus _1164_CrossSocketIntegrity](demos/screenshots/lazarus/_1164_CrossSocketIntegrity_screen.jpg)
+
+---
+
+## Technology Systems
+
+Classified by source files:
+
+- Server stack: Network & I/O Engine (S03), Classic ZNet Networking (S04), C4 Server (S05), Server VM (S06)
+- Core Library (S01)
+- Object Data & Storage (S02)
+- Script Engine & Pascal VM (S08)
+
+## Code Statistics
+
+- Code lines (non-empty, non-comment): 770,242
+- Physical lines: 962,109
+- Code files: 1,030
+- Language breakdown: Pascal 767,940 (99.7%); Shell/Bat/PS 1,310 (0.2%); ASM 830 (0.1%); Python 162 (0.0%)
+- Counting rules: code lines are non-empty, non-comment lines; binaries and form/project descriptor files are excluded.

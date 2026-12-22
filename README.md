@@ -966,3 +966,22 @@ uses Z.Core, Z.Status, Z.Net, Z.Net.PhysicsIO;   // 唯一物理网络门面：T
 **`_1164_CrossSocketIntegrity` — 完整性校验：固定模式发出、回显并逐字节比对**
 
 ![lazarus _1164_CrossSocketIntegrity](demos/screenshots/lazarus/_1164_CrossSocketIntegrity_screen.jpg)
+
+---
+
+## 技术体系构成
+
+按项目源码文件归类：
+
+- 服务器体系：网络底层与 IO 引擎（S03）、传统 ZNet 直连网络（S04）、C4 服务器（S05）、服务器 VM（S06）
+- 基础库体系（S01）
+- 对象数据与存储体系（S02）
+- 脚本引擎与 Pascal VM 体系（S08）
+
+## 代码量统计
+
+- 代码行（非空、非注释）：770,242 行
+- 物理行：962,109 行
+- 代码文件：1,030 个
+- 语言构成：Pascal 767,940 行（99.7%）；Shell/Bat/PS 1,310 行（0.2%）；ASM 830 行（0.1%）；Python 162 行（0.0%）
+- 统计口径：代码行为非空且非注释行，不统计二进制、窗体与工程描述文件。
