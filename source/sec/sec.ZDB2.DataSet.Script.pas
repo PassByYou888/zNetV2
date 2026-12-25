@@ -56,7 +56,7 @@ unit sec.ZDB2.DataSet.Script;
   atomicity calls the API, whose contract is already asserted in 08_tx. }
 
 {$DEFINE FPC_DELPHI_MODE}
-{$I ..\Z.Define.inc}
+{$I Z.Define.inc}
 
 interface
 

@@ -62,7 +62,7 @@ unit sec.PascalScript.ShimGenBatch;
   path: a drive root cannot be spelled as -FiX:\ (the trailing separator is eaten
   and X: becomes drive-relative), and the other three units of this folder that
   include the same file use this form for the same reason. }
-{$I ..\Z.Define.inc}
+{$I Z.Define.inc}
 
 interface
 

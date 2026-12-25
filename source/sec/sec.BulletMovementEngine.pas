@@ -68,7 +68,7 @@ SOFTWARE.
 unit sec.BulletMovementEngine;
 
 {$DEFINE FPC_DELPHI_MODE}
-{$I ..\Z.Define.inc}
+{$I Z.Define.inc}
 
 interface
 

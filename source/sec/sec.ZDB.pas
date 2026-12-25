@@ -66,7 +66,7 @@ SOFTWARE.
 unit sec.ZDB;
 
 {$DEFINE FPC_DELPHI_MODE}      // Enable Delphi-compatible mode for Free Pascal
-{$I ..\Z.Define.inc}           // Include global project definitions
+{$I Z.Define.inc}           // Include global project definitions
 
 interface
 

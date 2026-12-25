@@ -28,7 +28,7 @@ SOFTWARE.
 unit sec.Snappy_Pas.Test;
 
 {$DEFINE FPC_DELPHI_MODE}
-{$I ..\Z.Define.inc}
+{$I Z.Define.inc}
 {$R-}
 
 interface

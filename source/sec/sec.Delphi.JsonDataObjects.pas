@@ -23,7 +23,7 @@ SOFTWARE.
 *)
 unit sec.Delphi.JsonDataObjects;
 {$IFDEF FPC}
-{$I ..\Z.Define.inc}
+{$I Z.Define.inc}
 interface
 implementation
 {$ELSE FPC}

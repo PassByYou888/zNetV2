@@ -64,7 +64,7 @@ unit sec.ZDB2.DataSet.Backup;
       manifest refers to. It never deletes a chunk that is still referenced. }
 
 {$DEFINE FPC_DELPHI_MODE}
-{$I ..\Z.Define.inc}
+{$I Z.Define.inc}
 
 interface
 

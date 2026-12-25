@@ -71,7 +71,7 @@ SOFTWARE.
 unit sec.IPC.Helper;
 
 {$DEFINE FPC_DELPHI_MODE}
-{$I ..\Z.Define.inc}
+{$I Z.Define.inc}
 
 interface
 

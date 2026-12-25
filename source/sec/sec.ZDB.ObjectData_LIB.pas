@@ -86,7 +86,7 @@ SOFTWARE.
 unit sec.ZDB.ObjectData_LIB;
 
 {$DEFINE FPC_DELPHI_MODE}
-{$I ..\Z.Define.inc}
+{$I Z.Define.inc}
 
 interface
 

@@ -43,7 +43,7 @@ unit sec.ZDB2.DataSet.Index_LIB;
   every report. }
 
 {$DEFINE FPC_DELPHI_MODE}
-{$I ..\Z.Define.inc}
+{$I Z.Define.inc}
 
 interface
 

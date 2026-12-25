@@ -70,7 +70,7 @@ SOFTWARE.
 unit sec.ZDB2.Thread.LiteData;
 
 {$DEFINE FPC_DELPHI_MODE}
-{$I ..\Z.Define.inc}
+{$I Z.Define.inc}
 
 interface
 

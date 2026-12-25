@@ -37,7 +37,7 @@ unit sec.PascalScript.Generics;
   handled yet. Expansion is textual but type-parameter substitution is word
   based. }
 
-{$I ..\Z.Define.inc}
+{$I Z.Define.inc}
 interface
 
 uses

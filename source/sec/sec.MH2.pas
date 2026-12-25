@@ -27,7 +27,7 @@ SOFTWARE.
 
 unit sec.MH2;
 
-{$I ..\Z.Define.inc}
+{$I Z.Define.inc}
 
 interface
 

@@ -25,7 +25,7 @@ unit sec.ShellRunner;
 
 // Z.ShellRunner - cross-platform shell runner with stdout/stderr capture.
 {$DEFINE FPC_DELPHI_MODE}
-{$I ..\Z.Define.inc}
+{$I Z.Define.inc}
 
 interface
 

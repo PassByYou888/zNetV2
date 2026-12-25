@@ -76,7 +76,7 @@ SOFTWARE.
 }
 unit sec.Snappy;
 
-{$I ..\Z.Define.inc}
+{$I Z.Define.inc}
 
 interface
 

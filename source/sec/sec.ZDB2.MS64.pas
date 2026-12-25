@@ -27,7 +27,7 @@ SOFTWARE.
 unit sec.ZDB2.MS64;
 
 {$DEFINE FPC_DELPHI_MODE}
-{$I ..\Z.Define.inc}
+{$I Z.Define.inc}
 
 interface
 

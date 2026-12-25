@@ -26,7 +26,7 @@ SOFTWARE.
 { ****************************************************************************** }
 unit sec.Pascal_Rewrite_Model_Data;
 
-{$I ..\Z.Define.inc}
+{$I Z.Define.inc}
 interface
 
 uses sec.Core;

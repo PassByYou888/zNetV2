@@ -27,7 +27,7 @@ SOFTWARE.
 unit sec.Net.C4_XNAT_Cluster_Port_Mapping;
 
 {$DEFINE FPC_DELPHI_MODE}
-{$I ..\Z.Define.inc}
+{$I Z.Define.inc}
 
 interface
 

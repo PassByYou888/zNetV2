@@ -27,7 +27,7 @@ SOFTWARE.
 unit sec.Net.C4_NetDisk_Directory;
 
 {$DEFINE FPC_DELPHI_MODE}
-{$I ..\Z.Define.inc}
+{$I Z.Define.inc}
 
 interface
 

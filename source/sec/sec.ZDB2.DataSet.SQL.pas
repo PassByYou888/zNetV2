@@ -64,7 +64,7 @@ unit sec.ZDB2.DataSet.SQL;
   stores the wrong text. }
 
 {$DEFINE FPC_DELPHI_MODE}
-{$I ..\Z.Define.inc}
+{$I Z.Define.inc}
 
 interface
 

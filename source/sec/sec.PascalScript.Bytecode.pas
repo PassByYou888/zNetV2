@@ -40,7 +40,7 @@ SOFTWARE.
 unit sec.PascalScript.Bytecode;
 
 {$DEFINE FPC_DELPHI_MODE}
-{$I ..\Z.Define.inc}
+{$I Z.Define.inc}
 
 interface
 

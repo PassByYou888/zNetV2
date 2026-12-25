@@ -27,7 +27,7 @@ SOFTWARE.
 unit sec.Pascal_Code_Tool;
 
 {$DEFINE FPC_DELPHI_MODE}
-{$I ..\Z.Define.inc}
+{$I Z.Define.inc}
 
 interface
 

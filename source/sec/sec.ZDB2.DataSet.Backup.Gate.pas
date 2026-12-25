@@ -44,7 +44,7 @@ unit sec.ZDB2.DataSet.Backup.Gate;
   thread, so nesting never deadlocks. }
 
 {$DEFINE FPC_DELPHI_MODE}
-{$I ..\Z.Define.inc}
+{$I Z.Define.inc}
 
 interface
 

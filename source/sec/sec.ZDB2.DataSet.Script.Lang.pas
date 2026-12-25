@@ -107,7 +107,7 @@ unit sec.ZDB2.DataSet.Script.Lang;
   and impossible to get wrong when they nest. }
 
 {$DEFINE FPC_DELPHI_MODE}
-{$I ..\Z.Define.inc}
+{$I Z.Define.inc}
 
 interface
 

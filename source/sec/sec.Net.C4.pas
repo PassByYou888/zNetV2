@@ -24,7 +24,7 @@ SOFTWARE.
 unit sec.Net.C4;
 
 {$DEFINE FPC_DELPHI_MODE}
-{$I ..\Z.Define.inc}
+{$I Z.Define.inc}
 
 interface
 

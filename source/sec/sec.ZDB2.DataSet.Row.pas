@@ -56,7 +56,7 @@ unit sec.ZDB2.DataSet.Row;
   us and cannot leak into the relational design. }
 
 {$DEFINE FPC_DELPHI_MODE}
-{$I ..\Z.Define.inc}
+{$I Z.Define.inc}
 
 interface
 

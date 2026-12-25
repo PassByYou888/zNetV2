@@ -67,7 +67,7 @@ SOFTWARE.
 unit sec.LZ4_Pas;
 
 {$DEFINE FPC_DELPHI_MODE}
-{$I ..\Z.Define.inc}
+{$I Z.Define.inc}
 {$POINTERMATH ON} // Allow pointer arithmetic (e.g., PByte + offset)
 
 interface

@@ -39,7 +39,7 @@ SOFTWARE.
 unit sec.Net.XNAT.Client;
 
 {$DEFINE FPC_DELPHI_MODE}
-{$I ..\Z.Define.inc}
+{$I Z.Define.inc}
 
 interface
 

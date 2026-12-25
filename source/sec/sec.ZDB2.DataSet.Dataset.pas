@@ -50,7 +50,7 @@ unit sec.ZDB2.DataSet.Dataset;
       represent yet instead of showing them as empty strings. }
 
 {$DEFINE FPC_DELPHI_MODE}
-{$I ..\Z.Define.inc}
+{$I Z.Define.inc}
 
 interface
 

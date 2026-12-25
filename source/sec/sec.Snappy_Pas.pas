@@ -63,7 +63,7 @@ SOFTWARE.
 unit sec.Snappy_Pas;
 
 {$UNDEF FPC_DELPHI_MODE}
-{$I ..\Z.Define.inc}
+{$I Z.Define.inc}
 
 interface
 

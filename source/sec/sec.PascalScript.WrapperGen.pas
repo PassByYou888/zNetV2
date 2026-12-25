@@ -36,7 +36,7 @@ SOFTWARE.
 unit sec.PascalScript.WrapperGen;
 
 {$DEFINE FPC_DELPHI_MODE}
-{$I ..\Z.Define.inc}
+{$I Z.Define.inc}
 
 interface
 

@@ -57,7 +57,7 @@ unit sec.FP.Net.CrossSocket.Epoll;
 }
 
 {$DEFINE FPC_DELPHI_MODE}
-{$I ..\Z.Define.inc}
+{$I Z.Define.inc}
 
 {$UNDEF Debug_Log} // uncomment for detailed debug output
 

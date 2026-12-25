@@ -42,7 +42,7 @@ unit sec.Diagnostics;
   nobody silently gets a millisecond value where Delphi hands out 100ns ticks. }
 
 {$DEFINE FPC_DELPHI_MODE}
-{$I ..\Z.Define.inc}
+{$I Z.Define.inc}
 
 interface
 

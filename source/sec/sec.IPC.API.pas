@@ -40,7 +40,7 @@ SOFTWARE.
 unit sec.IPC.API;
 
 {$DEFINE FPC_DELPHI_MODE}
-{$I ..\Z.Define.inc}
+{$I Z.Define.inc}
 
 (* Force 4‑byte enumeration and C‑compatible record packing to match
    the C compiler’s layout for structures passed to the library. *)

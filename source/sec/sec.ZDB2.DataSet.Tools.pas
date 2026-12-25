@@ -51,7 +51,7 @@ unit sec.ZDB2.DataSet.Tools;
       migration, not a restore, and doing it implicitly would mix row ids. }
 
 {$DEFINE FPC_DELPHI_MODE}
-{$I ..\Z.Define.inc}
+{$I Z.Define.inc}
 
 interface
 
