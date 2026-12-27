@@ -19,8 +19,11 @@ uses
   Interfaces, // pulls in the LCL widgetset for this platform
   Forms,
   _1404_ChunkServerForm;
+{$R *.res}
 
 begin
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := 'ZNet 大流分片监视台 · 服务端';
   Application.CreateForm(TFormChunkServer, FormChunkServer);

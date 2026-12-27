@@ -11,8 +11,11 @@ program _1431_JobClient;
 uses
   {$IFDEF UNIX}cthreads,{$ENDIF}
   Interfaces, Forms, _1431_JobClientForm;
+{$R *.res}
 
 begin
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := '_1431_JobClient';
   Application.CreateForm(TFormJobClient, FormJobClient);

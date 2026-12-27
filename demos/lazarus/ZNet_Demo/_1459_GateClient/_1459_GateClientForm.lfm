@@ -10,6 +10,7 @@ object FormGateClient: TFormGateClient
   DoubleBuffered = True
   Font.Color = 2105376
   Font.Height = -16
+  Font.Quality = fqCleartypeNatural
   Font.Name = 'Microsoft YaHei UI'
   Font.Style = []
   Position = poScreenCenter
@@ -35,6 +36,7 @@ object FormGateClient: TFormGateClient
       Caption = 'C4 门禁台 · 客户端'
       Font.Color = 2105376
       Font.Height = -29
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -47,6 +49,7 @@ object FormGateClient: TFormGateClient
       Caption = '刷一次卡，验过人才去问地址：门禁不是界面上的字，是这两步的先后'
       Font.Color = 5921370
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = []
       ParentFont = False
@@ -62,6 +65,7 @@ object FormGateClient: TFormGateClient
       Caption = ''
       Font.Color = 5921370
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = []
       ParentFont = False
@@ -87,6 +91,7 @@ object FormGateClient: TFormGateClient
       Caption = ''
       Font.Color = 5921370
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = []
       ParentFont = False
@@ -102,6 +107,7 @@ object FormGateClient: TFormGateClient
       Caption = ''
       Font.Color = 5921370
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = []
       ParentFont = False
@@ -154,6 +160,7 @@ object FormGateClient: TFormGateClient
         Caption = '连接'
         Font.Color = 2105376
         Font.Height = -17
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -178,6 +185,7 @@ object FormGateClient: TFormGateClient
           Caption = '门禁地址'
           Font.Color = 9211020
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -190,6 +198,7 @@ object FormGateClient: TFormGateClient
           Height = 32
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -203,6 +212,7 @@ object FormGateClient: TFormGateClient
           Caption = '端口'
           Font.Color = 9211020
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -215,6 +225,7 @@ object FormGateClient: TFormGateClient
           Height = 32
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -229,6 +240,7 @@ object FormGateClient: TFormGateClient
           Caption = '连接'
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = [fsBold]
           ParentFont = False
@@ -244,6 +256,7 @@ object FormGateClient: TFormGateClient
           Enabled = False
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -266,6 +279,7 @@ object FormGateClient: TFormGateClient
           Caption = '未连接'
           Font.Color = 5921370
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -278,6 +292,7 @@ object FormGateClient: TFormGateClient
           Caption = '先起 1458，再点「连接」：先只挂 UserDB 把人验过，验过了才换 DP 通道问地址'
           Font.Color = 9211020
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -317,6 +332,7 @@ object FormGateClient: TFormGateClient
         Caption = '刷卡'
         Font.Color = 2105376
         Font.Height = -17
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -341,6 +357,7 @@ object FormGateClient: TFormGateClient
           Caption = '工号'
           Font.Color = 9211020
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -353,6 +370,7 @@ object FormGateClient: TFormGateClient
           Height = 32
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -366,6 +384,7 @@ object FormGateClient: TFormGateClient
           Caption = '口令'
           Font.Color = 9211020
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -378,6 +397,7 @@ object FormGateClient: TFormGateClient
           Height = 32
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -393,6 +413,7 @@ object FormGateClient: TFormGateClient
           Caption = '刷卡进站'
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = [fsBold]
           ParentFont = False
@@ -406,6 +427,7 @@ object FormGateClient: TFormGateClient
           Caption = '口令故意填错一次试试：验不过的人拿不到地址，日志里会写清楚卡在哪一步'
           Font.Color = 9211020
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -445,6 +467,7 @@ object FormGateClient: TFormGateClient
         Caption = '闸机'
         Font.Color = 2105376
         Font.Height = -17
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -470,6 +493,7 @@ object FormGateClient: TFormGateClient
           Caption = '还没有人刷卡'
           Font.Color = 5921370
           Font.Height = -27
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -484,6 +508,7 @@ object FormGateClient: TFormGateClient
           Color = 16777215
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Consolas'
           Font.Style = []
           ParentFont = False
@@ -525,6 +550,7 @@ object FormGateClient: TFormGateClient
         Caption = '计数'
         Font.Color = 2105376
         Font.Height = -17
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -561,6 +587,7 @@ object FormGateClient: TFormGateClient
             Caption = '刷过几次'
             Font.Color = 9211020
             Font.Height = -16
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = []
             ParentFont = False
@@ -573,6 +600,7 @@ object FormGateClient: TFormGateClient
             Caption = '—'
             Font.Color = 2105376
             Font.Height = -32
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = [fsBold]
             ParentFont = False
@@ -585,6 +613,7 @@ object FormGateClient: TFormGateClient
             Caption = '放行'
             Font.Color = 9211020
             Font.Height = -16
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = []
             ParentFont = False
@@ -597,6 +626,7 @@ object FormGateClient: TFormGateClient
             Caption = '—'
             Font.Color = 2105376
             Font.Height = -32
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = [fsBold]
             ParentFont = False
@@ -609,6 +639,7 @@ object FormGateClient: TFormGateClient
             Caption = '拒绝'
             Font.Color = 9211020
             Font.Height = -16
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = []
             ParentFont = False
@@ -621,6 +652,7 @@ object FormGateClient: TFormGateClient
             Caption = '—'
             Font.Color = 2105376
             Font.Height = -32
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = [fsBold]
             ParentFont = False
@@ -633,6 +665,7 @@ object FormGateClient: TFormGateClient
             Caption = '门禁状态'
             Font.Color = 9211020
             Font.Height = -16
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = []
             ParentFont = False
@@ -645,6 +678,7 @@ object FormGateClient: TFormGateClient
             Caption = '—'
             Font.Color = 2105376
             Font.Height = -32
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = [fsBold]
             ParentFont = False
@@ -686,6 +720,7 @@ object FormGateClient: TFormGateClient
         Caption = '日志'
         Font.Color = 2105376
         Font.Height = -17
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -713,6 +748,7 @@ object FormGateClient: TFormGateClient
           Color = 16777215
           Font.Color = 2105376
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Consolas'
           Font.Style = []
           ParentFont = False

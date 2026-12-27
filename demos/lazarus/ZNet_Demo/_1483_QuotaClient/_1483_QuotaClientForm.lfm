@@ -10,6 +10,7 @@ object FormQuotaClient: TFormQuotaClient
   DoubleBuffered = True
   Font.Color = 2105376
   Font.Height = -16
+  Font.Quality = fqCleartypeNatural
   Font.Name = 'Microsoft YaHei UI'
   Font.Style = []
   Position = poScreenCenter
@@ -35,6 +36,7 @@ object FormQuotaClient: TFormQuotaClient
       Caption = 'C4 限流配额 · 控制台'
       Font.Color = 2105376
       Font.Height = -29
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -47,6 +49,7 @@ object FormQuotaClient: TFormQuotaClient
       Caption = '猛打一轮看令牌桶：先通过一小撮，再成片被拒，等几秒又有零星放行；用量每分钟落盘，重启不清零'
       Font.Color = 5921370
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = []
       ParentFont = False
@@ -62,6 +65,7 @@ object FormQuotaClient: TFormQuotaClient
       Caption = ''
       Font.Color = 5921370
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = []
       ParentFont = False
@@ -87,6 +91,7 @@ object FormQuotaClient: TFormQuotaClient
       Caption = ''
       Font.Color = 5921370
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = []
       ParentFont = False
@@ -102,6 +107,7 @@ object FormQuotaClient: TFormQuotaClient
       Caption = ''
       Font.Color = 5921370
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = []
       ParentFont = False
@@ -154,6 +160,7 @@ object FormQuotaClient: TFormQuotaClient
         Caption = '连接'
         Font.Color = 2105376
         Font.Height = -17
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -178,6 +185,7 @@ object FormQuotaClient: TFormQuotaClient
           Caption = '服务端点'
           Font.Color = 9211020
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -190,6 +198,7 @@ object FormQuotaClient: TFormQuotaClient
           Height = 32
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -203,6 +212,7 @@ object FormQuotaClient: TFormQuotaClient
           Caption = '端口'
           Font.Color = 9211020
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -215,6 +225,7 @@ object FormQuotaClient: TFormQuotaClient
           Height = 32
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -229,6 +240,7 @@ object FormQuotaClient: TFormQuotaClient
           Caption = '连接'
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = [fsBold]
           ParentFont = False
@@ -244,6 +256,7 @@ object FormQuotaClient: TFormQuotaClient
           Enabled = False
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -266,6 +279,7 @@ object FormQuotaClient: TFormQuotaClient
           Caption = '未连接'
           Font.Color = 5921370
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -278,6 +292,7 @@ object FormQuotaClient: TFormQuotaClient
           Caption = '点「连接」→ 1482「启动服务」→ 填桶参数「应用策略」→「猛打一轮」或「慢速连发」'
           Font.Color = 9211020
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -317,6 +332,7 @@ object FormQuotaClient: TFormQuotaClient
         Caption = '策略与压测（改的是服务端的桶，立刻生效）'
         Font.Color = 2105376
         Font.Height = -17
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -341,6 +357,7 @@ object FormQuotaClient: TFormQuotaClient
           Caption = '桶容量'
           Font.Color = 9211020
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -353,6 +370,7 @@ object FormQuotaClient: TFormQuotaClient
           Height = 32
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -366,6 +384,7 @@ object FormQuotaClient: TFormQuotaClient
           Caption = '每秒补'
           Font.Color = 9211020
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -378,6 +397,7 @@ object FormQuotaClient: TFormQuotaClient
           Height = 32
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -391,6 +411,7 @@ object FormQuotaClient: TFormQuotaClient
           Caption = '日配额（0=不限）'
           Font.Color = 9211020
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -403,6 +424,7 @@ object FormQuotaClient: TFormQuotaClient
           Height = 32
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -417,6 +439,7 @@ object FormQuotaClient: TFormQuotaClient
           Caption = '应用策略'
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = [fsBold]
           ParentFont = False
@@ -430,6 +453,7 @@ object FormQuotaClient: TFormQuotaClient
           Caption = '租户名'
           Font.Color = 9211020
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -442,6 +466,7 @@ object FormQuotaClient: TFormQuotaClient
           Height = 32
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -455,6 +480,7 @@ object FormQuotaClient: TFormQuotaClient
           Caption = '连打次数'
           Font.Color = 9211020
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -467,6 +493,7 @@ object FormQuotaClient: TFormQuotaClient
           Height = 32
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -481,6 +508,7 @@ object FormQuotaClient: TFormQuotaClient
           Caption = '猛打一轮'
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = [fsBold]
           ParentFont = False
@@ -495,6 +523,7 @@ object FormQuotaClient: TFormQuotaClient
           Caption = '慢速连发'
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -509,6 +538,7 @@ object FormQuotaClient: TFormQuotaClient
           Caption = '清零今天'
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -522,6 +552,7 @@ object FormQuotaClient: TFormQuotaClient
           Caption = '桶满时允许一次突发（容量那么大），之后每秒补几个；配额到顶后令牌再多也一律拒绝'
           Font.Color = 9211020
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -561,6 +592,7 @@ object FormQuotaClient: TFormQuotaClient
         Caption = '每秒放行 / 拒绝（服务端自己数）'
         Font.Color = 2105376
         Font.Height = -17
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -619,6 +651,7 @@ object FormQuotaClient: TFormQuotaClient
         Caption = '租户（今天用得多的在上面）'
         Font.Color = 2105376
         Font.Height = -17
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -677,6 +710,7 @@ object FormQuotaClient: TFormQuotaClient
         Caption = '计数'
         Font.Color = 2105376
         Font.Height = -17
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -713,6 +747,7 @@ object FormQuotaClient: TFormQuotaClient
             Caption = '租户数'
             Font.Color = 9211020
             Font.Height = -16
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = []
             ParentFont = False
@@ -725,6 +760,7 @@ object FormQuotaClient: TFormQuotaClient
             Caption = '—'
             Font.Color = 2105376
             Font.Height = -35
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = [fsBold]
             ParentFont = False
@@ -737,6 +773,7 @@ object FormQuotaClient: TFormQuotaClient
             Caption = '窗口秒数'
             Font.Color = 9211020
             Font.Height = -16
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = []
             ParentFont = False
@@ -749,6 +786,7 @@ object FormQuotaClient: TFormQuotaClient
             Caption = '—'
             Font.Color = 2105376
             Font.Height = -35
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = [fsBold]
             ParentFont = False
@@ -761,6 +799,7 @@ object FormQuotaClient: TFormQuotaClient
             Caption = '落盘块'
             Font.Color = 9211020
             Font.Height = -16
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = []
             ParentFont = False
@@ -773,6 +812,7 @@ object FormQuotaClient: TFormQuotaClient
             Caption = '—'
             Font.Color = 2105376
             Font.Height = -35
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = [fsBold]
             ParentFont = False
@@ -785,6 +825,7 @@ object FormQuotaClient: TFormQuotaClient
             Caption = '本轮放行'
             Font.Color = 9211020
             Font.Height = -16
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = []
             ParentFont = False
@@ -797,6 +838,7 @@ object FormQuotaClient: TFormQuotaClient
             Caption = '—'
             Font.Color = 2105376
             Font.Height = -35
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = [fsBold]
             ParentFont = False
@@ -809,6 +851,7 @@ object FormQuotaClient: TFormQuotaClient
             Caption = '本轮拒绝'
             Font.Color = 9211020
             Font.Height = -16
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = []
             ParentFont = False
@@ -821,6 +864,7 @@ object FormQuotaClient: TFormQuotaClient
             Caption = '—'
             Font.Color = 2105376
             Font.Height = -35
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = [fsBold]
             ParentFont = False
@@ -862,6 +906,7 @@ object FormQuotaClient: TFormQuotaClient
         Caption = '日志'
         Font.Color = 2105376
         Font.Height = -17
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -889,6 +934,7 @@ object FormQuotaClient: TFormQuotaClient
           Color = 16777215
           Font.Color = 2105376
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Consolas'
           Font.Style = []
           ParentFont = False

@@ -11,8 +11,11 @@ program _1476_LogHubServer;
 uses
   {$IFDEF UNIX}cthreads,{$ENDIF}
   Interfaces, Forms, _1476_LogHubServerForm;
+{$R *.res}
 
 begin
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := '_1476_LogHubServer';
   Application.CreateForm(TFormLogHubServer, FormLogHubServer);

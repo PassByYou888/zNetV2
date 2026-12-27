@@ -11,8 +11,11 @@ program _1458_GateServer;
 uses
   {$IFDEF UNIX}cthreads,{$ENDIF}
   SysUtils, Classes, Interfaces, Forms, _1458_GateServerForm;
+{$R *.res}
 
 begin
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := '_1458_GateServer';
   { Stream failures happen before any log file exists, so the reason goes to a

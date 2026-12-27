@@ -10,6 +10,7 @@ object FormDemo: TFormDemo
   Font.Charset = DEFAULT_CHARSET
   Font.Color = 2105376
   Font.Height = -16
+  Font.Quality = fqCleartypeNatural
   Font.Name = 'Segoe UI'
   Font.Style = []
   Position = poScreenCenter
@@ -37,6 +38,7 @@ object FormDemo: TFormDemo
       AutoSize = False
       Caption = 'CrossSocket 1150 - Scale lab'
       Font.Height = -27
+      Font.Quality = fqCleartypeNatural
       Font.Style = [fsBold]
       ParentFont = False
       Layout = tlCenter
@@ -224,6 +226,7 @@ object FormDemo: TFormDemo
         AutoSize = False
         Caption = '0'
         Font.Height = -27
+        Font.Quality = fqCleartypeNatural
         Font.Style = [fsBold]
         ParentFont = False
       end
@@ -258,6 +261,7 @@ object FormDemo: TFormDemo
         AutoSize = False
         Caption = '0'
         Font.Height = -27
+        Font.Quality = fqCleartypeNatural
         Font.Style = [fsBold]
         ParentFont = False
       end
@@ -292,6 +296,7 @@ object FormDemo: TFormDemo
         AutoSize = False
         Caption = '0'
         Font.Height = -27
+        Font.Quality = fqCleartypeNatural
         Font.Style = [fsBold]
         ParentFont = False
       end
@@ -326,6 +331,7 @@ object FormDemo: TFormDemo
         AutoSize = False
         Caption = '0'
         Font.Height = -27
+        Font.Quality = fqCleartypeNatural
         Font.Style = [fsBold]
         ParentFont = False
       end
@@ -360,6 +366,7 @@ object FormDemo: TFormDemo
         AutoSize = False
         Caption = '0'
         Font.Height = -27
+        Font.Quality = fqCleartypeNatural
         Font.Style = [fsBold]
         ParentFont = False
       end
@@ -394,6 +401,7 @@ object FormDemo: TFormDemo
         AutoSize = False
         Caption = '0 / 0'
         Font.Height = -27
+        Font.Quality = fqCleartypeNatural
         Font.Style = [fsBold]
         ParentFont = False
       end
@@ -431,6 +439,7 @@ object FormDemo: TFormDemo
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Consolas'
       Font.Style = []
       ParentFont = False

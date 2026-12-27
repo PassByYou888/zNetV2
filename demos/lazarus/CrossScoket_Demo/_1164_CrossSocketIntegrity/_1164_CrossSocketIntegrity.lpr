@@ -13,6 +13,7 @@ uses
   Interfaces, Forms, SysUtils, LCLProc,
   _CS_Kit,
   _1164_CrossSocketIntegrityForm in '_1164_CrossSocketIntegrityForm.pas' {FormIntegrity};
+{$R *.res}
 
 type
   { FPC only accepts a method here, not a plain procedure. The handler also
@@ -49,6 +50,8 @@ begin
   { Absorb the one guaranteed locale-comparison failure of FPC 3.2.2 + win32
     before anything else touches a string list. See _CS_Kit.CS_Init_Strings. }
   CS_Init_Strings;
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := 'CrossSocket 1164 - Integrity';
   LLogger := TExcLogger.Create;

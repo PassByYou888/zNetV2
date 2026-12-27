@@ -11,8 +11,11 @@ program _1479_ConfigHubClient;
 uses
   {$IFDEF UNIX}cthreads,{$ENDIF}
   Interfaces, Forms, _1479_ConfigHubClientForm;
+{$R *.res}
 
 begin
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := '_1479_ConfigHubClient';
   Application.CreateForm(TFormConfigHubClient, FormConfigHubClient);

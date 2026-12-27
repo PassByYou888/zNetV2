@@ -11,9 +11,12 @@ program _1418_PushServer;
 uses
   {$IFDEF UNIX}cthreads,{$ENDIF}
   Interfaces, Forms, _1418_PushServerForm;
+{$R *.res}
 
 
 begin
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := '_1418_PushServer';
   Application.CreateForm(TFormPushServer, FormPushServer);

@@ -10,8 +10,11 @@ program _1495_C4Templet;
 uses
   {$IFDEF UNIX}cthreads,{$ENDIF}
   SysUtils, Classes, Interfaces, Forms, _1495_C4TempletForm;
+{$R *.res}
 
 begin
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := '_1495_C4Templet';
   { Stream failures happen before any log file exists, so the reason goes to a

@@ -11,8 +11,11 @@ program _1453_AccClient;
 uses
   {$IFDEF UNIX}cthreads,{$ENDIF}
   SysUtils, Classes, Interfaces, Forms, _1453_AccClientForm;
+{$R *.res}
 
 begin
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := '_1453_AccClient';
   { Stream failures happen before any log file exists, so the reason goes to a

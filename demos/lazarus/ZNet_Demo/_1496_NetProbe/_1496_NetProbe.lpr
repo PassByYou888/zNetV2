@@ -11,8 +11,11 @@ program _1496_NetProbe;
 uses
   {$IFDEF UNIX}cthreads,{$ENDIF}
   SysUtils, Classes, Interfaces, Forms, _1496_NetProbeForm;
+{$R *.res}
 
 begin
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := '_1496_NetProbe';
   { Stream failures happen before any log file exists, so the reason goes to a

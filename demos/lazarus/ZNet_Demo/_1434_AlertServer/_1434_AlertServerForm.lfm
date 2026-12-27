@@ -10,6 +10,7 @@ object FormAlertServer: TFormAlertServer
   DoubleBuffered = True
   Font.Color = 2105376
   Font.Height = -16
+  Font.Quality = fqCleartypeNatural
   Font.Name = 'Microsoft YaHei UI'
   Font.Style = []
   Position = poScreenCenter
@@ -35,6 +36,7 @@ object FormAlertServer: TFormAlertServer
       Caption = 'C4 告警台 · 服务端'
       Font.Color = 2105376
       Font.Height = -29
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -47,6 +49,7 @@ object FormAlertServer: TFormAlertServer
       Caption = '自研 C4 库 OpsAlert：同源同文的重复告警在 5 秒内并成一条，并立刻推给所有客户端'
       Font.Color = 5921370
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = []
       ParentFont = False
@@ -62,6 +65,7 @@ object FormAlertServer: TFormAlertServer
       Caption = ''
       Font.Color = 5921370
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = []
       ParentFont = False
@@ -87,6 +91,7 @@ object FormAlertServer: TFormAlertServer
       Caption = ''
       Font.Color = 5921370
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = []
       ParentFont = False
@@ -102,6 +107,7 @@ object FormAlertServer: TFormAlertServer
       Caption = ''
       Font.Color = 5921370
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = []
       ParentFont = False
@@ -154,6 +160,7 @@ object FormAlertServer: TFormAlertServer
         Caption = '服务端点'
         Font.Color = 2105376
         Font.Height = -17
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -178,6 +185,7 @@ object FormAlertServer: TFormAlertServer
           Caption = '监听地址'
           Font.Color = 9211020
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -190,6 +198,7 @@ object FormAlertServer: TFormAlertServer
           Height = 32
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -203,6 +212,7 @@ object FormAlertServer: TFormAlertServer
           Caption = '端口'
           Font.Color = 9211020
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -215,6 +225,7 @@ object FormAlertServer: TFormAlertServer
           Height = 32
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -229,6 +240,7 @@ object FormAlertServer: TFormAlertServer
           Caption = '启动服务'
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = [fsBold]
           ParentFont = False
@@ -244,6 +256,7 @@ object FormAlertServer: TFormAlertServer
           Enabled = False
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -258,6 +271,7 @@ object FormAlertServer: TFormAlertServer
           Caption = '清空告警板'
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -280,6 +294,7 @@ object FormAlertServer: TFormAlertServer
           Caption = '未启动'
           Font.Color = 5921370
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -292,6 +307,7 @@ object FormAlertServer: TFormAlertServer
           Caption = '点「启动服务」→ 客户端「连接」→ 客户端在「制造一条告警」里连点同一个按钮，看它并成 ×N'
           Font.Color = 9211020
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -331,6 +347,7 @@ object FormAlertServer: TFormAlertServer
         Caption = '告警板'
         Font.Color = 2105376
         Font.Height = -17
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -389,6 +406,7 @@ object FormAlertServer: TFormAlertServer
         Caption = '计数'
         Font.Color = 2105376
         Font.Height = -17
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -425,6 +443,7 @@ object FormAlertServer: TFormAlertServer
             Caption = '提示'
             Font.Color = 9211020
             Font.Height = -16
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = []
             ParentFont = False
@@ -437,6 +456,7 @@ object FormAlertServer: TFormAlertServer
             Caption = '—'
             Font.Color = 2105376
             Font.Height = -32
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = [fsBold]
             ParentFont = False
@@ -449,6 +469,7 @@ object FormAlertServer: TFormAlertServer
             Caption = '警告'
             Font.Color = 9211020
             Font.Height = -16
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = []
             ParentFont = False
@@ -461,6 +482,7 @@ object FormAlertServer: TFormAlertServer
             Caption = '—'
             Font.Color = 2105376
             Font.Height = -32
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = [fsBold]
             ParentFont = False
@@ -473,6 +495,7 @@ object FormAlertServer: TFormAlertServer
             Caption = '严重'
             Font.Color = 9211020
             Font.Height = -16
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = []
             ParentFont = False
@@ -485,6 +508,7 @@ object FormAlertServer: TFormAlertServer
             Caption = '—'
             Font.Color = 2105376
             Font.Height = -32
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = [fsBold]
             ParentFont = False
@@ -497,6 +521,7 @@ object FormAlertServer: TFormAlertServer
             Caption = '合并掉的重复'
             Font.Color = 9211020
             Font.Height = -16
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = []
             ParentFont = False
@@ -509,6 +534,7 @@ object FormAlertServer: TFormAlertServer
             Caption = '—'
             Font.Color = 2105376
             Font.Height = -32
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = [fsBold]
             ParentFont = False
@@ -550,6 +576,7 @@ object FormAlertServer: TFormAlertServer
         Caption = '日志'
         Font.Color = 2105376
         Font.Height = -17
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -577,6 +604,7 @@ object FormAlertServer: TFormAlertServer
           Color = 16777215
           Font.Color = 2105376
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Consolas'
           Font.Style = []
           ParentFont = False

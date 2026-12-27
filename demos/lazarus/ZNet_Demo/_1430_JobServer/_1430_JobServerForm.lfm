@@ -26,6 +26,7 @@ object FormJobServer: TFormJobServer
       Caption = '远程任务队列 · 工作端'
       Font.Color = 2105376
       Font.Height = -29
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -40,6 +41,7 @@ object FormJobServer: TFormJobServer
       Caption = '任务从派活端来：这里排队、限流、执行、记账，板上每个数字都是真的'
       Font.Color = 5921370
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = []
       ParentFont = False
@@ -54,6 +56,7 @@ object FormJobServer: TFormJobServer
       Caption = '1430'
       Font.Color = 12607488
       Font.Height = -17
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -90,6 +93,7 @@ object FormJobServer: TFormJobServer
       Caption = '工作台'
       Font.Color = 2105376
       Font.Height = -17
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -117,6 +121,7 @@ object FormJobServer: TFormJobServer
         Caption = '监听端口'
         Font.Color = 9211020
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -129,6 +134,7 @@ object FormJobServer: TFormJobServer
         Height = 32
         Font.Color = 2105376
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -143,6 +149,7 @@ object FormJobServer: TFormJobServer
         Caption = '同时执行'
         Font.Color = 9211020
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -155,6 +162,7 @@ object FormJobServer: TFormJobServer
         Height = 32
         Font.Color = 2105376
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -168,6 +176,7 @@ object FormJobServer: TFormJobServer
         Caption = '起服务'
         Font.Color = 2105376
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -181,6 +190,7 @@ object FormJobServer: TFormJobServer
         Caption = '停止'
         Font.Color = 2105376
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -195,6 +205,7 @@ object FormJobServer: TFormJobServer
         Caption = '清空板子'
         Font.Color = 2105376
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -218,6 +229,7 @@ object FormJobServer: TFormJobServer
         Caption = '还没起服务'
         Font.Color = 5921370
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -233,6 +245,7 @@ object FormJobServer: TFormJobServer
         Caption = '并发上限决定同一时刻能有几个任务在跑，其余的在左边排队。'
         Font.Color = 9211020
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -271,6 +284,7 @@ object FormJobServer: TFormJobServer
       Caption = '任务看板'
       Font.Color = 2105376
       Font.Height = -17
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -321,6 +335,7 @@ object FormJobServer: TFormJobServer
       Caption = '吞吐'
       Font.Color = 2105376
       Font.Height = -17
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -348,6 +363,7 @@ object FormJobServer: TFormJobServer
         Caption = '已完成'
         Font.Color = 9211020
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -362,6 +378,7 @@ object FormJobServer: TFormJobServer
         Caption = '0'
         Font.Color = 2105376
         Font.Height = -27
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -376,6 +393,7 @@ object FormJobServer: TFormJobServer
         Caption = '平均耗时'
         Font.Color = 9211020
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -390,6 +408,7 @@ object FormJobServer: TFormJobServer
         Caption = '—'
         Font.Color = 2105376
         Font.Height = -27
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -404,6 +423,7 @@ object FormJobServer: TFormJobServer
         Caption = '峰值并发'
         Font.Color = 9211020
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -418,6 +438,7 @@ object FormJobServer: TFormJobServer
         Caption = '0'
         Font.Color = 2105376
         Font.Height = -27
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -432,6 +453,7 @@ object FormJobServer: TFormJobServer
         Caption = '平均耗时统计的是任务真的被占用的时间，不含排队等待。'
         Font.Color = 9211020
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -470,6 +492,7 @@ object FormJobServer: TFormJobServer
       Caption = '事件'
       Font.Color = 2105376
       Font.Height = -17
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -497,6 +520,7 @@ object FormJobServer: TFormJobServer
         Color = 16579836
         Font.Color = 2105376
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Consolas'
         Font.Style = []
         ParentFont = False
@@ -529,6 +553,7 @@ object FormJobServer: TFormJobServer
       Caption = '1430 · 工作端 · 任务在这里被真正执行'
       Font.Color = 9211020
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = []
       ParentFont = False
@@ -543,6 +568,7 @@ object FormJobServer: TFormJobServer
       Caption = ''
       Font.Color = 9211020
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = []
       ParentFont = False

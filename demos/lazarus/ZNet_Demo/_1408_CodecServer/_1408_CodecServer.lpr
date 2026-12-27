@@ -20,8 +20,11 @@ uses
   Interfaces, // pulls in the LCL widgetset for this platform
   Forms,
   _1408_CodecServerForm;
+{$R *.res}
 
 begin
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := 'ZNet 结构化字段编解码台 · 服务端';
   Application.CreateForm(TFormCodecServer, FormCodecServer);

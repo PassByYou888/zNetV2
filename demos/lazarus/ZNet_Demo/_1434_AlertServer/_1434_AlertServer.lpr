@@ -11,8 +11,11 @@ program _1434_AlertServer;
 uses
   {$IFDEF UNIX}cthreads,{$ENDIF}
   SysUtils, Classes, Interfaces, Forms, _1434_AlertServerForm;
+{$R *.res}
 
 begin
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := '_1434_AlertServer';
   { Stream failures happen before any log file exists, so the reason goes to a

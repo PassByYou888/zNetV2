@@ -11,8 +11,11 @@ program _1485_ImageClient;
 uses
   {$IFDEF UNIX}cthreads,{$ENDIF}
   SysUtils, Classes, Interfaces, Forms, _1485_ImageClientForm;
+{$R *.res}
 
 begin
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := '_1485_ImageClient';
   { Stream failures happen before any log file exists, so the reason goes to a

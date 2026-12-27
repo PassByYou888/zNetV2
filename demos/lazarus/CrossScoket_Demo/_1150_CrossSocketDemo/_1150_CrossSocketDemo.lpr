@@ -16,6 +16,7 @@ uses
   _CS_Kit,
   _1150_CrossSocketDemoMain in '_1150_CrossSocketDemoMain.pas' {FormDemo},
   _1150_CrossSocketDemoEngine in '_1150_CrossSocketDemoEngine.pas';
+{$R *.res}
 
 type
   { FPC will not assign a plain procedure to TExceptionEvent, it has to be a
@@ -57,6 +58,8 @@ begin
   { Absorb the one guaranteed locale-comparison failure of FPC 3.2.2 + win32
     before anything else touches a string list. See _CS_Kit.CS_Init_Strings. }
   CS_Init_Strings;
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := 'CrossSocket 1150 - Scale lab';
   LLogger := TExcLogger.Create;

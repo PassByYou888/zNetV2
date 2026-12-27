@@ -10,6 +10,7 @@ object FormConfigHubClient: TFormConfigHubClient
   DoubleBuffered = True
   Font.Color = 2105376
   Font.Height = -16
+  Font.Quality = fqCleartypeNatural
   Font.Name = 'Microsoft YaHei UI'
   Font.Style = []
   Position = poScreenCenter
@@ -35,6 +36,7 @@ object FormConfigHubClient: TFormConfigHubClient
       Caption = 'C4 配置中心 · 控制台'
       Font.Color = 2105376
       Font.Height = -29
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -47,6 +49,7 @@ object FormConfigHubClient: TFormConfigHubClient
       Caption = '左边改、右边发：每次发布是一份完整快照；回滚不删历史，而是把旧内容发成新版本'
       Font.Color = 5921370
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = []
       ParentFont = False
@@ -62,6 +65,7 @@ object FormConfigHubClient: TFormConfigHubClient
       Caption = ''
       Font.Color = 5921370
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = []
       ParentFont = False
@@ -87,6 +91,7 @@ object FormConfigHubClient: TFormConfigHubClient
       Caption = ''
       Font.Color = 5921370
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = []
       ParentFont = False
@@ -102,6 +107,7 @@ object FormConfigHubClient: TFormConfigHubClient
       Caption = ''
       Font.Color = 5921370
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = []
       ParentFont = False
@@ -154,6 +160,7 @@ object FormConfigHubClient: TFormConfigHubClient
         Caption = '连接'
         Font.Color = 2105376
         Font.Height = -17
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -178,6 +185,7 @@ object FormConfigHubClient: TFormConfigHubClient
           Caption = '服务端点'
           Font.Color = 9211020
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -190,6 +198,7 @@ object FormConfigHubClient: TFormConfigHubClient
           Height = 32
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -203,6 +212,7 @@ object FormConfigHubClient: TFormConfigHubClient
           Caption = '端口'
           Font.Color = 9211020
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -215,6 +225,7 @@ object FormConfigHubClient: TFormConfigHubClient
           Height = 32
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -229,6 +240,7 @@ object FormConfigHubClient: TFormConfigHubClient
           Caption = '连接'
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = [fsBold]
           ParentFont = False
@@ -244,6 +256,7 @@ object FormConfigHubClient: TFormConfigHubClient
           Enabled = False
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -266,6 +279,7 @@ object FormConfigHubClient: TFormConfigHubClient
           Caption = '未连接'
           Font.Color = 5921370
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -278,6 +292,7 @@ object FormConfigHubClient: TFormConfigHubClient
           Caption = '点「连接」→ 1478「启动服务」→ 改键值「写入本地表」→「发布这一版」；每 1.5 秒只探版本号，变了才拉全表'
           Font.Color = 9211020
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -317,6 +332,7 @@ object FormConfigHubClient: TFormConfigHubClient
         Caption = '编辑并发布（改的是本地副本，发布才生效）'
         Font.Color = 2105376
         Font.Height = -17
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -341,6 +357,7 @@ object FormConfigHubClient: TFormConfigHubClient
           Caption = '键'
           Font.Color = 9211020
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -353,6 +370,7 @@ object FormConfigHubClient: TFormConfigHubClient
           Height = 32
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -366,6 +384,7 @@ object FormConfigHubClient: TFormConfigHubClient
           Caption = '值'
           Font.Color = 9211020
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -378,6 +397,7 @@ object FormConfigHubClient: TFormConfigHubClient
           Height = 32
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -392,6 +412,7 @@ object FormConfigHubClient: TFormConfigHubClient
           Caption = '写入本地表'
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = [fsBold]
           ParentFont = False
@@ -406,6 +427,7 @@ object FormConfigHubClient: TFormConfigHubClient
           Caption = '删掉这个键'
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -419,6 +441,7 @@ object FormConfigHubClient: TFormConfigHubClient
           Caption = '发布备注'
           Font.Color = 9211020
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -431,6 +454,7 @@ object FormConfigHubClient: TFormConfigHubClient
           Height = 32
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -445,6 +469,7 @@ object FormConfigHubClient: TFormConfigHubClient
           Caption = '发布这一版'
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -459,6 +484,7 @@ object FormConfigHubClient: TFormConfigHubClient
           Caption = '丢掉改动·重新拉取'
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -472,6 +498,7 @@ object FormConfigHubClient: TFormConfigHubClient
           Caption = '发布送的是整张表；本地有未发布改动时，服务端来了新版本只提示、不覆盖你的表'
           Font.Color = 9211020
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -511,6 +538,7 @@ object FormConfigHubClient: TFormConfigHubClient
         Caption = '当前生效配置（* 表示本地未发布）'
         Font.Color = 2105376
         Font.Height = -17
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -569,6 +597,7 @@ object FormConfigHubClient: TFormConfigHubClient
         Caption = '版本历史（新的在上面）'
         Font.Color = 2105376
         Font.Height = -17
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -600,6 +629,7 @@ object FormConfigHubClient: TFormConfigHubClient
           Caption = '回滚到版本'
           Font.Color = 9211020
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -612,6 +642,7 @@ object FormConfigHubClient: TFormConfigHubClient
           Height = 32
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -626,6 +657,7 @@ object FormConfigHubClient: TFormConfigHubClient
           Caption = '回滚到此版（发成新版本）'
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -639,6 +671,7 @@ object FormConfigHubClient: TFormConfigHubClient
           Caption = '回滚读的是库里那一版的快照；旧版本不会被删掉，历史只会更长'
           Font.Color = 9211020
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -678,6 +711,7 @@ object FormConfigHubClient: TFormConfigHubClient
         Caption = '计数'
         Font.Color = 2105376
         Font.Height = -17
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -714,6 +748,7 @@ object FormConfigHubClient: TFormConfigHubClient
             Caption = '当前版本'
             Font.Color = 9211020
             Font.Height = -16
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = []
             ParentFont = False
@@ -726,6 +761,7 @@ object FormConfigHubClient: TFormConfigHubClient
             Caption = '—'
             Font.Color = 2105376
             Font.Height = -35
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = [fsBold]
             ParentFont = False
@@ -738,6 +774,7 @@ object FormConfigHubClient: TFormConfigHubClient
             Caption = '键数量'
             Font.Color = 9211020
             Font.Height = -16
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = []
             ParentFont = False
@@ -750,6 +787,7 @@ object FormConfigHubClient: TFormConfigHubClient
             Caption = '—'
             Font.Color = 2105376
             Font.Height = -35
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = [fsBold]
             ParentFont = False
@@ -762,6 +800,7 @@ object FormConfigHubClient: TFormConfigHubClient
             Caption = '历史版本'
             Font.Color = 9211020
             Font.Height = -16
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = []
             ParentFont = False
@@ -774,6 +813,7 @@ object FormConfigHubClient: TFormConfigHubClient
             Caption = '—'
             Font.Color = 2105376
             Font.Height = -35
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = [fsBold]
             ParentFont = False
@@ -786,6 +826,7 @@ object FormConfigHubClient: TFormConfigHubClient
             Caption = '发布次数'
             Font.Color = 9211020
             Font.Height = -16
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = []
             ParentFont = False
@@ -798,6 +839,7 @@ object FormConfigHubClient: TFormConfigHubClient
             Caption = '—'
             Font.Color = 2105376
             Font.Height = -35
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = [fsBold]
             ParentFont = False
@@ -810,6 +852,7 @@ object FormConfigHubClient: TFormConfigHubClient
             Caption = '探测次数'
             Font.Color = 9211020
             Font.Height = -16
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = []
             ParentFont = False
@@ -822,6 +865,7 @@ object FormConfigHubClient: TFormConfigHubClient
             Caption = '—'
             Font.Color = 2105376
             Font.Height = -35
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = [fsBold]
             ParentFont = False
@@ -863,6 +907,7 @@ object FormConfigHubClient: TFormConfigHubClient
         Caption = '日志'
         Font.Color = 2105376
         Font.Height = -17
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -890,6 +935,7 @@ object FormConfigHubClient: TFormConfigHubClient
           Color = 16777215
           Font.Color = 2105376
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Consolas'
           Font.Style = []
           ParentFont = False

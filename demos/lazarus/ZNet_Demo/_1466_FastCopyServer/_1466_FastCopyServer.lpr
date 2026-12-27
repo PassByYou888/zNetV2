@@ -11,8 +11,11 @@ program _1466_FastCopyServer;
 uses
   {$IFDEF UNIX}cthreads,{$ENDIF}
   SysUtils, Classes, Interfaces, Forms, _1466_FastCopyServerForm;
+{$R *.res}
 
 begin
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := '_1466_FastCopyServer';
   { Stream failures happen before any log file exists, so the reason goes to a

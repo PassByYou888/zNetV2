@@ -11,8 +11,11 @@ program _1489_DigestClient;
 uses
   {$IFDEF UNIX}cthreads,{$ENDIF}
   SysUtils, Classes, Interfaces, Forms, _1489_DigestClientForm;
+{$R *.res}
 
 begin
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := '_1489_DigestClient';
   { Stream failures happen before any log file exists, so the reason goes to a

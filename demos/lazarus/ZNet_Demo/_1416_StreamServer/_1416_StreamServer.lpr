@@ -17,8 +17,11 @@ uses
   Interfaces, // pulls in the LCL widgetset for this platform
   Forms,
   _1416_StreamServerForm;
+{$R *.res}
 
 begin
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := 'ZNet 遥测订阅台 · 服务端';
   Application.CreateForm(TFormStreamServer, FormStreamServer);

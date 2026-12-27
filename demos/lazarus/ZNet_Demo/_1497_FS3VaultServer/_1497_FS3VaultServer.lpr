@@ -11,8 +11,11 @@ program _1497_FS3VaultServer;
 uses
   {$IFDEF UNIX}cthreads,{$ENDIF}
   SysUtils, Classes, Interfaces, Forms, _1497_FS3VaultServerForm;
+{$R *.res}
 
 begin
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := '_1497_FS3VaultServer';
   { Stream failures happen before any log file exists, so the reason goes to a

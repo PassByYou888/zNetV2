@@ -20,8 +20,11 @@ uses
   Interfaces, // pulls in the LCL widgetset for this platform
   Forms,
   _1406_RadioServerForm;
+{$R *.res}
 
 begin
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := 'ZNet 广播台 · 服务端';
   Application.CreateForm(TFormRadioServer, FormRadioServer);

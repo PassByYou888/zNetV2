@@ -11,8 +11,11 @@ program _1493_CrossSocketLab;
 uses
   {$IFDEF UNIX}cthreads,{$ENDIF}
   SysUtils, Classes, Interfaces, Forms, _1493_CrossSocketLabForm;
+{$R *.res}
 
 begin
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := '_1493_CrossSocketLab';
   { Stream failures happen before any log file exists, so the reason goes to a

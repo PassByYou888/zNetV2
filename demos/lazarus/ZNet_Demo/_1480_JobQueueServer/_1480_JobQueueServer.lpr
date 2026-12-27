@@ -11,8 +11,11 @@ program _1480_JobQueueServer;
 uses
   {$IFDEF UNIX}cthreads,{$ENDIF}
   Interfaces, Forms, _1480_JobQueueServerForm;
+{$R *.res}
 
 begin
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := '_1480_JobQueueServer';
   Application.CreateForm(TFormJobQueueServer, FormJobQueueServer);

@@ -17,8 +17,11 @@ uses
   Interfaces, // pulls in the LCL widgetset for this platform
   Forms,
   _1415_SessionClientForm;
+{$R *.res}
 
 begin
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := 'ZNet 多会话定向台 · 客户端';
   Application.CreateForm(TFormSessionClient, FormSessionClient);

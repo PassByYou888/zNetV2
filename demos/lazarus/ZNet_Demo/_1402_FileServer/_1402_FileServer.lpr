@@ -17,8 +17,11 @@ uses
   Interfaces, // pulls in the LCL widgetset for this platform
   Forms,
   _1402_FileServerForm;
+{$R *.res}
 
 begin
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := 'ZNet 双隧道文件服务 · 服务端';
   Application.CreateForm(TFormFileServer, FormFileServer);

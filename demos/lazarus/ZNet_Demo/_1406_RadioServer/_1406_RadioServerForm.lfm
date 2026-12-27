@@ -26,6 +26,7 @@ object FormRadioServer: TFormRadioServer
       Caption = 'ZNet 广播台'
       Font.Color = 2105376
       Font.Height = -29
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -40,6 +41,7 @@ object FormRadioServer: TFormRadioServer
       Caption = '一对多：一条命令同时下发到全部在线客户端'
       Font.Color = 5921370
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = []
       ParentFont = False
@@ -54,6 +56,7 @@ object FormRadioServer: TFormRadioServer
       Caption = '1406'
       Font.Color = 12607488
       Font.Height = -17
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -90,6 +93,7 @@ object FormRadioServer: TFormRadioServer
       Caption = '监听设置'
       Font.Color = 2105376
       Font.Height = -17
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -117,6 +121,7 @@ object FormRadioServer: TFormRadioServer
         Caption = '主机'
         Font.Color = 9211020
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -129,6 +134,7 @@ object FormRadioServer: TFormRadioServer
         Height = 32
         Font.Color = 2105376
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -144,6 +150,7 @@ object FormRadioServer: TFormRadioServer
         Caption = '端口'
         Font.Color = 9211020
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -156,6 +163,7 @@ object FormRadioServer: TFormRadioServer
         Height = 32
         Font.Color = 2105376
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -169,6 +177,7 @@ object FormRadioServer: TFormRadioServer
         Caption = '开始监听'
         Font.Color = 2105376
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -182,6 +191,7 @@ object FormRadioServer: TFormRadioServer
         Caption = '停止监听'
         Font.Color = 2105376
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -206,6 +216,7 @@ object FormRadioServer: TFormRadioServer
         Caption = '未启动'
         Font.Color = 5921370
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -220,6 +231,7 @@ object FormRadioServer: TFormRadioServer
         Caption = '启动后可以开多个 1407 客户端；每个客户端连上会自动通报一次。'
         Font.Color = 9211020
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -257,6 +269,7 @@ object FormRadioServer: TFormRadioServer
       Caption = '广播内容'
       Font.Color = 2105376
       Font.Height = -17
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -284,6 +297,7 @@ object FormRadioServer: TFormRadioServer
         Caption = '消息'
         Font.Color = 9211020
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -296,6 +310,7 @@ object FormRadioServer: TFormRadioServer
         Height = 32
         Font.Color = 2105376
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -310,6 +325,7 @@ object FormRadioServer: TFormRadioServer
         Caption = '广播给所有客户端'
         Font.Color = 2105376
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -325,6 +341,7 @@ object FormRadioServer: TFormRadioServer
         Caption = '在线 0 个；一条通知同时发给全部连接，服务端不等待任何回执。'
         Font.Color = 9211020
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -363,6 +380,7 @@ object FormRadioServer: TFormRadioServer
       Caption = '客户端名册'
       Font.Color = 2105376
       Font.Height = -17
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -390,6 +408,7 @@ object FormRadioServer: TFormRadioServer
         Caption = '还没有客户端通报。'
         Font.Color = 9211020
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -405,6 +424,7 @@ object FormRadioServer: TFormRadioServer
         Color = 16579836
         Font.Color = 2105376
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Consolas'
         Font.Style = []
         ParentFont = False
@@ -446,6 +466,7 @@ object FormRadioServer: TFormRadioServer
       Caption = '服务日志'
       Font.Color = 2105376
       Font.Height = -17
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -473,6 +494,7 @@ object FormRadioServer: TFormRadioServer
         Color = 16579836
         Font.Color = 2105376
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Consolas'
         Font.Style = []
         ParentFont = False
@@ -505,6 +527,7 @@ object FormRadioServer: TFormRadioServer
       Caption = '1406 · 服务端 · 广播通知'
       Font.Color = 9211020
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = []
       ParentFont = False
@@ -519,6 +542,7 @@ object FormRadioServer: TFormRadioServer
       Caption = ''
       Font.Color = 9211020
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = []
       ParentFont = False

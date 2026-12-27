@@ -11,8 +11,11 @@ program _1428_C4NatServer;
 uses
   {$IFDEF UNIX}cthreads,{$ENDIF}
   Interfaces, Forms, _1428_C4NatServerForm;
+{$R *.res}
 
 begin
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := '_1428_C4NatServer';
   Application.CreateForm(TFormC4NatServer, FormC4NatServer);

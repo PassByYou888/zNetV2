@@ -7,6 +7,7 @@ object FormC4Templet: TFormC4Templet
   Color = 15922165
   Font.Color = 2105376
   Font.Height = -16
+  Font.Quality = fqCleartypeNatural
   Font.Name = 'Microsoft YaHei UI'
   Font.Style = []
   Position = poScreenCenter
@@ -35,6 +36,7 @@ object FormC4Templet: TFormC4Templet
       Caption = 'C4 应用模板生成器'
       Font.Color = 2105376
       Font.Height = -29
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -48,6 +50,7 @@ object FormC4Templet: TFormC4Templet
       Caption = '类清单直接读 C4 注册表（C40_Registed），勾选后生成一份带注释的 templet；不联网、不写注册表，只产出文本'
       Font.Color = 5921370
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = []
       ParentFont = False
@@ -62,6 +65,7 @@ object FormC4Templet: TFormC4Templet
       Caption = '只读注册表'
       Font.Color = 11842740
       Font.Height = -17
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -86,6 +90,7 @@ object FormC4Templet: TFormC4Templet
       Caption = '应用参数'
       Font.Color = 2105376
       Font.Height = -21
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -99,6 +104,7 @@ object FormC4Templet: TFormC4Templet
       Caption = '应用名'
       Font.Color = 9211020
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = []
       ParentFont = False
@@ -120,6 +126,7 @@ object FormC4Templet: TFormC4Templet
       Caption = '主机'
       Font.Color = 9211020
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = []
       ParentFont = False
@@ -141,6 +148,7 @@ object FormC4Templet: TFormC4Templet
       Caption = '端口'
       Font.Color = 9211020
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = []
       ParentFont = False
@@ -162,6 +170,7 @@ object FormC4Templet: TFormC4Templet
       Caption = '服务依赖（逗号分隔，可空）'
       Font.Color = 9211020
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = []
       ParentFont = False
@@ -212,6 +221,7 @@ object FormC4Templet: TFormC4Templet
       Caption = '注册表里的类（勾选后进模板）'
       Font.Color = 2105376
       Font.Height = -21
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -225,6 +235,7 @@ object FormC4Templet: TFormC4Templet
       Caption = '客户端类'
       Font.Color = 9211020
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = []
       ParentFont = False
@@ -238,6 +249,7 @@ object FormC4Templet: TFormC4Templet
       Caption = '服务端类'
       Font.Color = 9211020
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = []
       ParentFont = False
@@ -280,6 +292,7 @@ object FormC4Templet: TFormC4Templet
       Caption = '生成的 templet 片段'
       Font.Color = 2105376
       Font.Height = -21
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -291,6 +304,7 @@ object FormC4Templet: TFormC4Templet
       Width = 1100
       Height = 96
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       ParentFont = False
       ScrollBars = ssBoth
@@ -323,6 +337,7 @@ object FormC4Templet: TFormC4Templet
       Caption = '保存成 _1495_C4Templet_templet.pas，就在 exe 同目录'
       Font.Color = 9211020
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = []
       ParentFont = False
@@ -347,6 +362,7 @@ object FormC4Templet: TFormC4Templet
       Caption = '日志'
       Font.Color = 2105376
       Font.Height = -19
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -358,6 +374,7 @@ object FormC4Templet: TFormC4Templet
       Width = 1100
       Height = 96
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       ParentFont = False
       ScrollBars = ssVertical
@@ -383,6 +400,7 @@ object FormC4Templet: TFormC4Templet
       Caption = '勾选左边两列，点「生成」；勾几项就写几项，模板只反映这一次的选择'
       Font.Color = 9211020
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = []
       ParentFont = False
@@ -397,6 +415,7 @@ object FormC4Templet: TFormC4Templet
       Caption = '--:--:--'
       Font.Color = 9211020
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = []
       ParentFont = False

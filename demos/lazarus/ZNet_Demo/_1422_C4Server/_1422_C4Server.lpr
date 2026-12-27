@@ -11,8 +11,11 @@ program _1422_C4Server;
 uses
   {$IFDEF UNIX}cthreads,{$ENDIF}
   Interfaces, Forms, _1422_C4ServerForm;
+{$R *.res}
 
 begin
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := '_1422_C4Server';
   Application.CreateForm(TFormC4Server, FormC4Server);

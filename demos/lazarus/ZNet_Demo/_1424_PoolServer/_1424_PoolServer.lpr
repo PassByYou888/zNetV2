@@ -11,8 +11,11 @@ program _1424_PoolServer;
 uses
   {$IFDEF UNIX}cthreads,{$ENDIF}
   Interfaces, Forms, _1424_PoolServerForm;
+{$R *.res}
 
 begin
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := '_1424_PoolServer';
   Application.CreateForm(TFormPoolServer, FormPoolServer);

@@ -9,6 +9,7 @@ object FormSuite: TFormSuite
   Constraints.MinWidth = 1160
   Font.Color = 2105376
   Font.Height = -16
+  Font.Quality = fqCleartypeNatural
   Font.Name = 'Microsoft YaHei UI'
   Font.Style = []
   Position = poScreenCenter
@@ -35,6 +36,7 @@ object FormSuite: TFormSuite
       Caption = 'ZNet 套件'
       Font.Color = 2105376
       Font.Height = -27
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -48,6 +50,7 @@ object FormSuite: TFormSuite
       Caption = '一个窗口走完五层：监听 → 连接 → 命令 → 批量 → 日志'
       Font.Color = 5921370
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = []
       ParentFont = False
@@ -63,6 +66,7 @@ object FormSuite: TFormSuite
       Caption = '1400'
       Font.Color = 12607488
       Font.Height = -20
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -79,6 +83,7 @@ object FormSuite: TFormSuite
     Color = 16777215
     Font.Color = 2105376
     Font.Height = -17
+    Font.Quality = fqCleartypeNatural
     Font.Name = 'Microsoft YaHei UI'
     Font.Style = []
     ItemHeight = 44
@@ -113,6 +118,7 @@ object FormSuite: TFormSuite
       Caption = '未做任何操作'
       Font.Color = 5921370
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = []
       ParentFont = False
@@ -128,6 +134,7 @@ object FormSuite: TFormSuite
       Caption = '--:--:--'
       Font.Color = 5921370
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = []
       ParentFont = False
@@ -142,6 +149,7 @@ object FormSuite: TFormSuite
     Align = alClient
     Font.Color = 2105376
     Font.Height = -16
+    Font.Quality = fqCleartypeNatural
     Font.Name = 'Microsoft YaHei UI'
     Font.Style = []
     ParentFont = False
@@ -181,6 +189,7 @@ object FormSuite: TFormSuite
           Caption = '五层与基础库'
           Font.Color = 2105376
           Font.Height = -17
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = [fsBold]
           ParentFont = False
@@ -200,6 +209,7 @@ object FormSuite: TFormSuite
           Color = 16777215
           Font.Color = 2105376
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ItemHeight = 38
@@ -233,6 +243,7 @@ object FormSuite: TFormSuite
           Caption = '这一层负责什么'
           Font.Color = 2105376
           Font.Height = -17
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = [fsBold]
           ParentFont = False
@@ -261,6 +272,7 @@ object FormSuite: TFormSuite
           Color = 16777215
           Font.Color = 4210752
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           Lines.Strings = (
@@ -307,6 +319,7 @@ object FormSuite: TFormSuite
           Caption = '端点'
           Font.Color = 2105376
           Font.Height = -17
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = [fsBold]
           ParentFont = False
@@ -320,6 +333,7 @@ object FormSuite: TFormSuite
           Caption = '监听端口'
           Font.Color = 9211020
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -332,6 +346,7 @@ object FormSuite: TFormSuite
           Height = 28
           Font.Color = 2105376
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -346,6 +361,7 @@ object FormSuite: TFormSuite
           Caption = '启动监听'
           Font.Color = 2105376
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = [fsBold]
           ParentFont = False
@@ -360,6 +376,7 @@ object FormSuite: TFormSuite
           Caption = '停止监听'
           Font.Color = 2105376
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -374,6 +391,7 @@ object FormSuite: TFormSuite
           Caption = '连接本机'
           Font.Color = 2105376
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -388,6 +406,7 @@ object FormSuite: TFormSuite
           Caption = '断开'
           Font.Color = 2105376
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -412,6 +431,7 @@ object FormSuite: TFormSuite
           Caption = '未启动监听'
           Font.Color = 5921370
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = [fsBold]
           ParentFont = False
@@ -426,6 +446,7 @@ object FormSuite: TFormSuite
           Caption = '顺序：启动监听 → 连接本机 → 回到「往返一次」按一下；服务端和客户端都在这个进程里。'
           Font.Color = 9211020
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -464,6 +485,7 @@ object FormSuite: TFormSuite
           Caption = '往返一次'
           Font.Color = 2105376
           Font.Height = -17
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = [fsBold]
           ParentFont = False
@@ -477,6 +499,7 @@ object FormSuite: TFormSuite
           Caption = '发一条'
           Font.Color = 2105376
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = [fsBold]
           ParentFont = False
@@ -491,6 +514,7 @@ object FormSuite: TFormSuite
           Caption = '已发'
           Font.Color = 9211020
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -504,6 +528,7 @@ object FormSuite: TFormSuite
           Caption = '0'
           Font.Color = 2105376
           Font.Height = -24
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = [fsBold]
           ParentFont = False
@@ -517,6 +542,7 @@ object FormSuite: TFormSuite
           Caption = '最后一次往返'
           Font.Color = 9211020
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -530,6 +556,7 @@ object FormSuite: TFormSuite
           Caption = '—'
           Font.Color = 2105376
           Font.Height = -24
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = [fsBold]
           ParentFont = False
@@ -543,6 +570,7 @@ object FormSuite: TFormSuite
           Caption = '平均往返'
           Font.Color = 9211020
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -556,6 +584,7 @@ object FormSuite: TFormSuite
           Caption = '—'
           Font.Color = 2105376
           Font.Height = -24
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = [fsBold]
           ParentFont = False
@@ -570,6 +599,7 @@ object FormSuite: TFormSuite
           Caption = '服务端回话'
           Font.Color = 9211020
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -584,6 +614,7 @@ object FormSuite: TFormSuite
           Caption = '—'
           Font.Color = 5921370
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -622,6 +653,7 @@ object FormSuite: TFormSuite
           Caption = '日志'
           Font.Color = 2105376
           Font.Height = -17
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = [fsBold]
           ParentFont = False
@@ -641,6 +673,7 @@ object FormSuite: TFormSuite
           Color = 16777215
           Font.Color = 4210752
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Consolas'
           Font.Style = []
           Lines.Strings = (
@@ -687,6 +720,7 @@ object FormSuite: TFormSuite
           Caption = '跑一批'
           Font.Color = 2105376
           Font.Height = -17
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = [fsBold]
           ParentFont = False
@@ -700,6 +734,7 @@ object FormSuite: TFormSuite
           Caption = '次数'
           Font.Color = 9211020
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -712,6 +747,7 @@ object FormSuite: TFormSuite
           Height = 28
           Font.Color = 2105376
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -726,6 +762,7 @@ object FormSuite: TFormSuite
           Caption = '每次字节'
           Font.Color = 9211020
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -738,6 +775,7 @@ object FormSuite: TFormSuite
           Height = 28
           Font.Color = 2105376
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -752,6 +790,7 @@ object FormSuite: TFormSuite
           Caption = '开始'
           Font.Color = 2105376
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = [fsBold]
           ParentFont = False
@@ -766,6 +805,7 @@ object FormSuite: TFormSuite
           Caption = '停止批量'
           Font.Color = 2105376
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -813,6 +853,7 @@ object FormSuite: TFormSuite
           Caption = '这一批的结果'
           Font.Color = 2105376
           Font.Height = -17
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = [fsBold]
           ParentFont = False
@@ -826,6 +867,7 @@ object FormSuite: TFormSuite
           Caption = '总耗时'
           Font.Color = 9211020
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -839,6 +881,7 @@ object FormSuite: TFormSuite
           Caption = '—'
           Font.Color = 2105376
           Font.Height = -24
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = [fsBold]
           ParentFont = False
@@ -852,6 +895,7 @@ object FormSuite: TFormSuite
           Caption = '平均每次'
           Font.Color = 9211020
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -865,6 +909,7 @@ object FormSuite: TFormSuite
           Caption = '—'
           Font.Color = 2105376
           Font.Height = -24
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = [fsBold]
           ParentFont = False
@@ -878,6 +923,7 @@ object FormSuite: TFormSuite
           Caption = '最快'
           Font.Color = 9211020
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -891,6 +937,7 @@ object FormSuite: TFormSuite
           Caption = '—'
           Font.Color = 2105376
           Font.Height = -24
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = [fsBold]
           ParentFont = False
@@ -904,6 +951,7 @@ object FormSuite: TFormSuite
           Caption = '最慢'
           Font.Color = 9211020
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -917,6 +965,7 @@ object FormSuite: TFormSuite
           Caption = '—'
           Font.Color = 2105376
           Font.Height = -24
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = [fsBold]
           ParentFont = False
@@ -931,6 +980,7 @@ object FormSuite: TFormSuite
           Caption = '吞吐（按载荷算）'
           Font.Color = 9211020
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -945,6 +995,7 @@ object FormSuite: TFormSuite
           Caption = '—'
           Font.Color = 2105376
           Font.Height = -24
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = [fsBold]
           ParentFont = False
@@ -959,6 +1010,7 @@ object FormSuite: TFormSuite
           Caption = '一条一条发、收到答复才发下一条，所以这里测的是同步往返；数字里含本机调度开销。'
           Font.Color = 9211020
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -997,6 +1049,7 @@ object FormSuite: TFormSuite
           Caption = '这是什么意思'
           Font.Color = 2105376
           Font.Height = -17
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = [fsBold]
           ParentFont = False
@@ -1016,6 +1069,7 @@ object FormSuite: TFormSuite
           Color = 16777215
           Font.Color = 4210752
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           Lines.Strings = (
@@ -1062,6 +1116,7 @@ object FormSuite: TFormSuite
           Caption = '手打一条命令'
           Font.Color = 2105376
           Font.Height = -17
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = [fsBold]
           ParentFont = False
@@ -1075,6 +1130,7 @@ object FormSuite: TFormSuite
           Caption = '命令'
           Font.Color = 9211020
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -1087,6 +1143,7 @@ object FormSuite: TFormSuite
           Height = 28
           Font.Color = 2105376
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Consolas'
           Font.Style = []
           ParentFont = False
@@ -1102,6 +1159,7 @@ object FormSuite: TFormSuite
           Caption = '载荷'
           Font.Color = 9211020
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -1114,6 +1172,7 @@ object FormSuite: TFormSuite
           Height = 28
           Font.Color = 2105376
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -1129,6 +1188,7 @@ object FormSuite: TFormSuite
           Caption = '发送'
           Font.Color = 2105376
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = [fsBold]
           ParentFont = False
@@ -1144,6 +1204,7 @@ object FormSuite: TFormSuite
           Caption = '可用：suite/echo · suite/time · suite/upper · suite/add（载荷写两个数字，空格分开）'
           Font.Color = 9211020
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -1182,6 +1243,7 @@ object FormSuite: TFormSuite
           Caption = '会话'
           Font.Color = 2105376
           Font.Height = -17
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = [fsBold]
           ParentFont = False
@@ -1201,6 +1263,7 @@ object FormSuite: TFormSuite
           Color = 16777215
           Font.Color = 4210752
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Consolas'
           Font.Style = []
           Lines.Strings = (
@@ -1247,6 +1310,7 @@ object FormSuite: TFormSuite
           Caption = '这个窗口是什么'
           Font.Color = 2105376
           Font.Height = -17
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = [fsBold]
           ParentFont = False
@@ -1266,6 +1330,7 @@ object FormSuite: TFormSuite
           Color = 16777215
           Font.Color = 4210752
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           Lines.Strings = (

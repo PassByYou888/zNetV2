@@ -10,6 +10,7 @@ object FormSyncServer: TFormSyncServer
   DoubleBuffered = True
   Font.Color = 2105376
   Font.Height = -16
+  Font.Quality = fqCleartypeNatural
   Font.Name = 'Microsoft YaHei UI'
   Font.Style = []
   Position = poScreenCenter
@@ -35,6 +36,7 @@ object FormSyncServer: TFormSyncServer
       Caption = 'C4 增量同步站 · 服务端（源）'
       Font.Color = 2105376
       Font.Height = -29
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -47,6 +49,7 @@ object FormSyncServer: TFormSyncServer
       Caption = '这里放"正确的"那份目录树；客户端拿着自己的清单来比，只要 CRC 对不上的块，取走补上——整棵树能对齐，流量只有那几块'
       Font.Color = 5921370
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = []
       ParentFont = False
@@ -62,6 +65,7 @@ object FormSyncServer: TFormSyncServer
       Caption = ''
       Font.Color = 5921370
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = []
       ParentFont = False
@@ -87,6 +91,7 @@ object FormSyncServer: TFormSyncServer
       Caption = ''
       Font.Color = 5921370
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = []
       ParentFont = False
@@ -102,6 +107,7 @@ object FormSyncServer: TFormSyncServer
       Caption = ''
       Font.Color = 5921370
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = []
       ParentFont = False
@@ -154,6 +160,7 @@ object FormSyncServer: TFormSyncServer
         Caption = '服务端点（c4-vm：先起服务，再点扫描）'
         Font.Color = 2105376
         Font.Height = -17
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -178,6 +185,7 @@ object FormSyncServer: TFormSyncServer
           Caption = '监听地址'
           Font.Color = 9211020
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -190,6 +198,7 @@ object FormSyncServer: TFormSyncServer
           Height = 32
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -203,6 +212,7 @@ object FormSyncServer: TFormSyncServer
           Caption = '端口'
           Font.Color = 9211020
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -215,6 +225,7 @@ object FormSyncServer: TFormSyncServer
           Height = 32
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -229,6 +240,7 @@ object FormSyncServer: TFormSyncServer
           Caption = '启动服务'
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = [fsBold]
           ParentFont = False
@@ -244,6 +256,7 @@ object FormSyncServer: TFormSyncServer
           Enabled = False
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -266,6 +279,7 @@ object FormSyncServer: TFormSyncServer
           Caption = '未启动'
           Font.Color = 5921370
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -280,6 +294,7 @@ object FormSyncServer: TFormSyncServer
           Anchors = [akLeft, akTop, akRight]
           Font.Color = 9211020
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -319,6 +334,7 @@ object FormSyncServer: TFormSyncServer
         Caption = '源目录（要被同步出去的那一棵树）'
         Font.Color = 2105376
         Font.Height = -17
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -343,6 +359,7 @@ object FormSyncServer: TFormSyncServer
           Caption = '目录'
           Font.Color = 9211020
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -355,6 +372,7 @@ object FormSyncServer: TFormSyncServer
           Height = 32
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -368,6 +386,7 @@ object FormSyncServer: TFormSyncServer
           Caption = '线程'
           Font.Color = 9211020
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -380,6 +399,7 @@ object FormSyncServer: TFormSyncServer
           Height = 32
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -393,6 +413,7 @@ object FormSyncServer: TFormSyncServer
           Caption = '块大小'
           Font.Color = 9211020
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -405,6 +426,7 @@ object FormSyncServer: TFormSyncServer
           Height = 32
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -419,6 +441,7 @@ object FormSyncServer: TFormSyncServer
           Caption = '扫描源目录'
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = [fsBold]
           ParentFont = False
@@ -433,6 +456,7 @@ object FormSyncServer: TFormSyncServer
           Caption = '取消'
           Font.Color = clWindowText
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Microsoft YaHei UI'
           Font.Style = []
           ParentFont = False
@@ -473,6 +497,7 @@ object FormSyncServer: TFormSyncServer
         Caption = '源清单（文件数 / 块数 / 字节 / 块大小 / 扫描时刻）'
         Font.Color = 2105376
         Font.Height = -17
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -509,6 +534,7 @@ object FormSyncServer: TFormSyncServer
             Caption = '文件数'
             Font.Color = 9211020
             Font.Height = -16
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = []
             ParentFont = False
@@ -521,6 +547,7 @@ object FormSyncServer: TFormSyncServer
             Caption = '—'
             Font.Color = 2105376
             Font.Height = -35
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = [fsBold]
             ParentFont = False
@@ -533,6 +560,7 @@ object FormSyncServer: TFormSyncServer
             Caption = '块数'
             Font.Color = 9211020
             Font.Height = -16
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = []
             ParentFont = False
@@ -545,6 +573,7 @@ object FormSyncServer: TFormSyncServer
             Caption = '—'
             Font.Color = 2105376
             Font.Height = -35
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = [fsBold]
             ParentFont = False
@@ -557,6 +586,7 @@ object FormSyncServer: TFormSyncServer
             Caption = '字节'
             Font.Color = 9211020
             Font.Height = -16
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = []
             ParentFont = False
@@ -569,6 +599,7 @@ object FormSyncServer: TFormSyncServer
             Caption = '—'
             Font.Color = 2105376
             Font.Height = -35
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = [fsBold]
             ParentFont = False
@@ -581,6 +612,7 @@ object FormSyncServer: TFormSyncServer
             Caption = '块大小'
             Font.Color = 9211020
             Font.Height = -16
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = []
             ParentFont = False
@@ -593,6 +625,7 @@ object FormSyncServer: TFormSyncServer
             Caption = '—'
             Font.Color = 2105376
             Font.Height = -35
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = [fsBold]
             ParentFont = False
@@ -605,6 +638,7 @@ object FormSyncServer: TFormSyncServer
             Caption = '扫描时刻'
             Font.Color = 9211020
             Font.Height = -16
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = []
             ParentFont = False
@@ -617,6 +651,7 @@ object FormSyncServer: TFormSyncServer
             Caption = '—'
             Font.Color = 2105376
             Font.Height = -35
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = [fsBold]
             ParentFont = False
@@ -657,6 +692,7 @@ object FormSyncServer: TFormSyncServer
         Caption = '计数（运行时长 / 请求 / 块 / 字节 / 拒收）'
         Font.Color = 2105376
         Font.Height = -17
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -693,6 +729,7 @@ object FormSyncServer: TFormSyncServer
             Caption = '运行时长'
             Font.Color = 9211020
             Font.Height = -16
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = []
             ParentFont = False
@@ -705,6 +742,7 @@ object FormSyncServer: TFormSyncServer
             Caption = '—'
             Font.Color = 2105376
             Font.Height = -35
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = [fsBold]
             ParentFont = False
@@ -717,6 +755,7 @@ object FormSyncServer: TFormSyncServer
             Caption = '取块请求'
             Font.Color = 9211020
             Font.Height = -16
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = []
             ParentFont = False
@@ -729,6 +768,7 @@ object FormSyncServer: TFormSyncServer
             Caption = '—'
             Font.Color = 2105376
             Font.Height = -35
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = [fsBold]
             ParentFont = False
@@ -741,6 +781,7 @@ object FormSyncServer: TFormSyncServer
             Caption = '发出块数'
             Font.Color = 9211020
             Font.Height = -16
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = []
             ParentFont = False
@@ -753,6 +794,7 @@ object FormSyncServer: TFormSyncServer
             Caption = '—'
             Font.Color = 2105376
             Font.Height = -35
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = [fsBold]
             ParentFont = False
@@ -765,6 +807,7 @@ object FormSyncServer: TFormSyncServer
             Caption = '发出字节'
             Font.Color = 9211020
             Font.Height = -16
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = []
             ParentFont = False
@@ -777,6 +820,7 @@ object FormSyncServer: TFormSyncServer
             Caption = '—'
             Font.Color = 2105376
             Font.Height = -35
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = [fsBold]
             ParentFont = False
@@ -789,6 +833,7 @@ object FormSyncServer: TFormSyncServer
             Caption = '拒收+错误'
             Font.Color = 9211020
             Font.Height = -16
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = []
             ParentFont = False
@@ -801,6 +846,7 @@ object FormSyncServer: TFormSyncServer
             Caption = '—'
             Font.Color = 2105376
             Font.Height = -35
+            Font.Quality = fqCleartypeNatural
             Font.Name = 'Microsoft YaHei UI'
             Font.Style = [fsBold]
             ParentFont = False
@@ -841,6 +887,7 @@ object FormSyncServer: TFormSyncServer
         Caption = '清单预览（前 40 个文件）'
         Font.Color = 2105376
         Font.Height = -17
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -900,6 +947,7 @@ object FormSyncServer: TFormSyncServer
         Caption = '日志'
         Font.Color = 2105376
         Font.Height = -17
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -927,6 +975,7 @@ object FormSyncServer: TFormSyncServer
           Color = 16777215
           Font.Color = 2105376
           Font.Height = -16
+          Font.Quality = fqCleartypeNatural
           Font.Name = 'Consolas'
           Font.Style = []
           ParentFont = False

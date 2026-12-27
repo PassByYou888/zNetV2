@@ -18,8 +18,11 @@ uses
   Interfaces, // pulls in the LCL widgetset for this platform
   Forms,
   _1400_HelloServerForm;
+{$R *.res}
 
 begin
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := 'ZNet 命令实验台 · 服务端';
   Application.CreateForm(TFormHelloServer, FormHelloServer);

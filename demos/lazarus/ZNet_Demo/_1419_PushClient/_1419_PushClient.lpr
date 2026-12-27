@@ -11,9 +11,12 @@ program _1419_PushClient;
 uses
   {$IFDEF UNIX}cthreads,{$ENDIF}
   Interfaces, Forms, _1419_PushClientForm;
+{$R *.res}
 
 
 begin
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := '_1419_PushClient';
   Application.CreateForm(TFormPushClient, FormPushClient);

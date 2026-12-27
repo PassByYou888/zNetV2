@@ -11,8 +11,11 @@ program _1441_AuditClient;
 uses
   {$IFDEF UNIX}cthreads,{$ENDIF}
   SysUtils, Classes, Interfaces, Forms, _1441_AuditClientForm;
+{$R *.res}
 
 begin
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := '_1441_AuditClient';
   { Stream failures happen before any log file exists, so the reason goes to a

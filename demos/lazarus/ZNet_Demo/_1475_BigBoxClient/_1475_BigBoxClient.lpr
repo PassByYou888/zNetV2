@@ -11,8 +11,11 @@ program _1475_BigBoxClient;
 uses
   {$IFDEF UNIX}cthreads,{$ENDIF}
   Interfaces, Forms, _1475_BigBoxClientForm;
+{$R *.res}
 
 begin
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := '_1475_BigBoxClient';
   Application.CreateForm(TFormBigBoxClient, FormBigBoxClient);

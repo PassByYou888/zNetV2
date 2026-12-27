@@ -11,8 +11,11 @@ program _1463_SweepStaffClient;
 uses
   {$IFDEF UNIX}cthreads,{$ENDIF}
   SysUtils, Classes, Interfaces, Forms, _1463_SweepStaffClientForm;
+{$R *.res}
 
 begin
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := '_1463_SweepStaffClient';
   { Stream failures happen before any log file exists, so the reason goes to a

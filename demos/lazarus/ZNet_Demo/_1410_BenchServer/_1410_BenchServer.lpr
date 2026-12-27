@@ -18,8 +18,11 @@ uses
   Interfaces, // pulls in the LCL widgetset for this platform
   Forms,
   _1410_BenchServerForm;
+{$R *.res}
 
 begin
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := 'ZNet 延迟压测台 · 服务端';
   Application.CreateForm(TFormBenchServer, FormBenchServer);

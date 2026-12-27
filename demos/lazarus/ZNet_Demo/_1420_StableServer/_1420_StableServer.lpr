@@ -11,8 +11,11 @@ program _1420_StableServer;
 uses
   {$IFDEF UNIX}cthreads,{$ENDIF}
   Interfaces, Forms, _1420_StableServerForm;
+{$R *.res}
 
 begin
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := '_1420_StableServer';
   Application.CreateForm(TFormStableServer, FormStableServer);

@@ -11,8 +11,11 @@ program _1449_KVClient;
 uses
   {$IFDEF UNIX}cthreads,{$ENDIF}
   SysUtils, Classes, Interfaces, Forms, _1449_KVClientForm;
+{$R *.res}
 
 begin
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := '_1449_KVClient';
   { Stream failures happen before any log file exists, so the reason goes to a

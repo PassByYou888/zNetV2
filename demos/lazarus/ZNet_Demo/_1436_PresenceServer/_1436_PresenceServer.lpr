@@ -11,8 +11,11 @@ program _1436_PresenceServer;
 uses
   {$IFDEF UNIX}cthreads,{$ENDIF}
   SysUtils, Classes, Interfaces, Forms, _1436_PresenceServerForm;
+{$R *.res}
 
 begin
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := '_1436_PresenceServer';
   { Stream failures happen before any log file exists, so the reason goes to a

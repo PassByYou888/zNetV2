@@ -11,8 +11,11 @@ program _1492_DualMain;
 uses
   {$IFDEF UNIX}cthreads,{$ENDIF}
   SysUtils, Classes, Interfaces, Forms, _1492_DualMainForm;
+{$R *.res}
 
 begin
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := '_1492_DualMain';
   { Stream failures happen before any log file exists, so the reason goes to a

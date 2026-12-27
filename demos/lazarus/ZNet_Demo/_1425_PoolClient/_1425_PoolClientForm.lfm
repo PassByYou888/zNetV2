@@ -26,6 +26,7 @@ object FormPoolClient: TFormPoolClient
       Caption = '服务池客户端'
       Font.Color = 2105376
       Font.Height = -29
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -40,6 +41,7 @@ object FormPoolClient: TFormPoolClient
       Caption = '声明一个依赖名，拿回三条隧道；派活时由池子轮转决定谁接'
       Font.Color = 5921370
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = []
       ParentFont = False
@@ -54,6 +56,7 @@ object FormPoolClient: TFormPoolClient
       Caption = '1425'
       Font.Color = 12607488
       Font.Height = -17
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -90,6 +93,7 @@ object FormPoolClient: TFormPoolClient
       Caption = '连接 C4 物理服务'
       Font.Color = 2105376
       Font.Height = -17
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -117,6 +121,7 @@ object FormPoolClient: TFormPoolClient
         Caption = '主机'
         Font.Color = 9211020
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -129,6 +134,7 @@ object FormPoolClient: TFormPoolClient
         Height = 32
         Font.Color = 2105376
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -144,6 +150,7 @@ object FormPoolClient: TFormPoolClient
         Caption = '端口'
         Font.Color = 9211020
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -156,6 +163,7 @@ object FormPoolClient: TFormPoolClient
         Height = 32
         Font.Color = 2105376
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -169,6 +177,7 @@ object FormPoolClient: TFormPoolClient
         Caption = '连接并建立依赖'
         Font.Color = 2105376
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -182,6 +191,7 @@ object FormPoolClient: TFormPoolClient
         Caption = '断开'
         Font.Color = 2105376
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -206,6 +216,7 @@ object FormPoolClient: TFormPoolClient
         Caption = '未连接'
         Font.Color = 5921370
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -220,6 +231,7 @@ object FormPoolClient: TFormPoolClient
         Caption = '依赖名只写一次 DemoWorker；C4 会按目录里的三条记录各建一条隧道，池子里就有三个客户端。'
         Font.Color = 9211020
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -257,6 +269,7 @@ object FormPoolClient: TFormPoolClient
       Caption = '池子与派活'
       Font.Color = 2105376
       Font.Height = -17
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -284,6 +297,7 @@ object FormPoolClient: TFormPoolClient
         Caption = '池内隧道数'
         Font.Color = 9211020
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -298,6 +312,7 @@ object FormPoolClient: TFormPoolClient
         Caption = '0'
         Font.Color = 2105376
         Font.Height = -29
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -311,6 +326,7 @@ object FormPoolClient: TFormPoolClient
         Caption = '派一个活'
         Font.Color = 2105376
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -325,6 +341,7 @@ object FormPoolClient: TFormPoolClient
         Caption = '连派五个'
         Font.Color = 2105376
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -340,6 +357,7 @@ object FormPoolClient: TFormPoolClient
         Caption = 'W1 接单'
         Font.Color = 9211020
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -354,6 +372,7 @@ object FormPoolClient: TFormPoolClient
         Caption = '0'
         Font.Color = 2105376
         Font.Height = -27
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -368,6 +387,7 @@ object FormPoolClient: TFormPoolClient
         Caption = 'W2 接单'
         Font.Color = 9211020
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -382,6 +402,7 @@ object FormPoolClient: TFormPoolClient
         Caption = '0'
         Font.Color = 2105376
         Font.Height = -27
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -396,6 +417,7 @@ object FormPoolClient: TFormPoolClient
         Caption = 'W3 接单'
         Font.Color = 9211020
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -410,6 +432,7 @@ object FormPoolClient: TFormPoolClient
         Caption = '0'
         Font.Color = 2105376
         Font.Height = -27
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -424,6 +447,7 @@ object FormPoolClient: TFormPoolClient
         Caption = '库自带 Select_And_Next_Cycle_Anchor（按锚点选路）；本示例按下标轮转，连续派活就均匀落到三个工位上。'
         Font.Color = 9211020
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -461,6 +485,7 @@ object FormPoolClient: TFormPoolClient
       Caption = '最近一次回包'
       Font.Color = 2105376
       Font.Height = -17
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -488,6 +513,7 @@ object FormPoolClient: TFormPoolClient
         Caption = '还没有派活'
         Font.Color = 9211020
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -502,6 +528,7 @@ object FormPoolClient: TFormPoolClient
         Caption = '—'
         Font.Color = 2105376
         Font.Height = -24
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -539,6 +566,7 @@ object FormPoolClient: TFormPoolClient
       Caption = '客户端日志'
       Font.Color = 2105376
       Font.Height = -17
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -566,6 +594,7 @@ object FormPoolClient: TFormPoolClient
         Color = 16579836
         Font.Color = 2105376
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Consolas'
         Font.Style = []
         ParentFont = False
@@ -598,6 +627,7 @@ object FormPoolClient: TFormPoolClient
       Caption = '1425 · 客户端 · 服务池轮转'
       Font.Color = 9211020
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = []
       ParentFont = False
@@ -612,6 +642,7 @@ object FormPoolClient: TFormPoolClient
       Caption = ''
       Font.Color = 9211020
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = []
       ParentFont = False

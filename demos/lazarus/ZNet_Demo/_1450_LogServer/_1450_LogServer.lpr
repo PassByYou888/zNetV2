@@ -11,8 +11,11 @@ program _1450_LogServer;
 uses
   {$IFDEF UNIX}cthreads,{$ENDIF}
   SysUtils, Classes, Interfaces, Forms, _1450_LogServerForm;
+{$R *.res}
 
 begin
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := '_1450_LogServer';
   { Stream failures happen before any log file exists, so the reason goes to a

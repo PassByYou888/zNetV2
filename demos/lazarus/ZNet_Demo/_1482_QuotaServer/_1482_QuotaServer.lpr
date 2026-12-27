@@ -11,8 +11,11 @@ program _1482_QuotaServer;
 uses
   {$IFDEF UNIX}cthreads,{$ENDIF}
   SysUtils, Classes, Interfaces, Forms, _1482_QuotaServerForm;
+{$R *.res}
 
 begin
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := '_1482_QuotaServer';
   { Stream failures happen before any log file exists, so the reason goes to a

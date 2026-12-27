@@ -26,6 +26,7 @@ object FormCodecServer: TFormCodecServer
       Caption = 'ZNet 结构化字段编解码台'
       Font.Color = 2105376
       Font.Height = -29
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -40,6 +41,7 @@ object FormCodecServer: TFormCodecServer
       Caption = 'stream：字段自带类型标签，服务端按类型逐个读出'
       Font.Color = 5921370
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = []
       ParentFont = False
@@ -54,6 +56,7 @@ object FormCodecServer: TFormCodecServer
       Caption = '1408'
       Font.Color = 12607488
       Font.Height = -17
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -90,6 +93,7 @@ object FormCodecServer: TFormCodecServer
       Caption = '监听设置'
       Font.Color = 2105376
       Font.Height = -17
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -117,6 +121,7 @@ object FormCodecServer: TFormCodecServer
         Caption = '主机'
         Font.Color = 9211020
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -129,6 +134,7 @@ object FormCodecServer: TFormCodecServer
         Height = 32
         Font.Color = 2105376
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -144,6 +150,7 @@ object FormCodecServer: TFormCodecServer
         Caption = '端口'
         Font.Color = 9211020
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -156,6 +163,7 @@ object FormCodecServer: TFormCodecServer
         Height = 32
         Font.Color = 2105376
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -169,6 +177,7 @@ object FormCodecServer: TFormCodecServer
         Caption = '开始监听'
         Font.Color = 2105376
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -182,6 +191,7 @@ object FormCodecServer: TFormCodecServer
         Caption = '停止监听'
         Font.Color = 2105376
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -206,6 +216,7 @@ object FormCodecServer: TFormCodecServer
         Caption = '未启动'
         Font.Color = 5921370
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -220,6 +231,7 @@ object FormCodecServer: TFormCodecServer
         Caption = '启动后请打开 1409 客户端，三种报文各发一次，比对左右两侧的字段。'
         Font.Color = 9211020
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -257,6 +269,7 @@ object FormCodecServer: TFormCodecServer
       Caption = '最近一次报文'
       Font.Color = 2105376
       Font.Height = -17
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -284,6 +297,7 @@ object FormCodecServer: TFormCodecServer
         Caption = '等待报文'
         Font.Color = 2105376
         Font.Height = -17
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -298,6 +312,7 @@ object FormCodecServer: TFormCodecServer
         Caption = ''
         Font.Color = 9211020
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -312,6 +327,7 @@ object FormCodecServer: TFormCodecServer
         Caption = ''
         Font.Color = 9211020
         Font.Height = -17
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -326,6 +342,7 @@ object FormCodecServer: TFormCodecServer
         Caption = ''
         Font.Color = 11843774
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -340,6 +357,7 @@ object FormCodecServer: TFormCodecServer
         Caption = ''
         Font.Color = 2105376
         Font.Height = -17
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -354,6 +372,7 @@ object FormCodecServer: TFormCodecServer
         Caption = ''
         Font.Color = 9211020
         Font.Height = -17
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -368,6 +387,7 @@ object FormCodecServer: TFormCodecServer
         Caption = ''
         Font.Color = 11843774
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -382,6 +402,7 @@ object FormCodecServer: TFormCodecServer
         Caption = ''
         Font.Color = 2105376
         Font.Height = -17
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -396,6 +417,7 @@ object FormCodecServer: TFormCodecServer
         Caption = ''
         Font.Color = 9211020
         Font.Height = -17
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -410,6 +432,7 @@ object FormCodecServer: TFormCodecServer
         Caption = ''
         Font.Color = 11843774
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -424,6 +447,7 @@ object FormCodecServer: TFormCodecServer
         Caption = ''
         Font.Color = 2105376
         Font.Height = -17
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -438,6 +462,7 @@ object FormCodecServer: TFormCodecServer
         Caption = ''
         Font.Color = 9211020
         Font.Height = -17
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -452,6 +477,7 @@ object FormCodecServer: TFormCodecServer
         Caption = ''
         Font.Color = 11843774
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -466,6 +492,7 @@ object FormCodecServer: TFormCodecServer
         Caption = ''
         Font.Color = 2105376
         Font.Height = -17
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -503,6 +530,7 @@ object FormCodecServer: TFormCodecServer
       Caption = '实时计数'
       Font.Color = 2105376
       Font.Height = -17
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -530,6 +558,7 @@ object FormCodecServer: TFormCodecServer
         Caption = '收到报文'
         Font.Color = 9211020
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -545,6 +574,7 @@ object FormCodecServer: TFormCodecServer
         Caption = '上行字节'
         Font.Color = 9211020
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -560,6 +590,7 @@ object FormCodecServer: TFormCodecServer
         Caption = '下行字节'
         Font.Color = 9211020
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -575,6 +606,7 @@ object FormCodecServer: TFormCodecServer
         Caption = '0'
         Font.Color = 2105376
         Font.Height = -27
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -590,6 +622,7 @@ object FormCodecServer: TFormCodecServer
         Caption = '0 B'
         Font.Color = 2105376
         Font.Height = -27
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -605,6 +638,7 @@ object FormCodecServer: TFormCodecServer
         Caption = '0 B'
         Font.Color = 2105376
         Font.Height = -27
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -643,6 +677,7 @@ object FormCodecServer: TFormCodecServer
       Caption = '服务日志'
       Font.Color = 2105376
       Font.Height = -17
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -670,6 +705,7 @@ object FormCodecServer: TFormCodecServer
         Color = 16579836
         Font.Color = 2105376
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Consolas'
         Font.Style = []
         ParentFont = False
@@ -702,6 +738,7 @@ object FormCodecServer: TFormCodecServer
       Caption = '1408 · 服务端 · TDFE 字段解码'
       Font.Color = 9211020
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = []
       ParentFont = False
@@ -716,6 +753,7 @@ object FormCodecServer: TFormCodecServer
       Caption = ''
       Font.Color = 9211020
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = []
       ParentFont = False

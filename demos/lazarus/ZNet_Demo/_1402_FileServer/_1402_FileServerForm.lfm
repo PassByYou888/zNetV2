@@ -10,6 +10,7 @@ object FormFileServer: TFormFileServer
   Constraints.MinHeight = 740
   Constraints.MinWidth = 900
   Font.Height = -16
+  Font.Quality = fqCleartypeNatural
   Font.Name = 'Microsoft YaHei UI'
   Font.Style = []
   Position = poScreenCenter
@@ -37,6 +38,7 @@ object FormFileServer: TFormFileServer
       Caption = 'ZNet 双隧道文件服务'
       Font.Color = 2105376
       Font.Height = -29
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -51,6 +53,7 @@ object FormFileServer: TFormFileServer
       Caption = '接收隧道走命令，发送隧道走文件字节，互不阻塞'
       Font.Color = 5921370
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = []
       ParentFont = False
@@ -65,6 +68,7 @@ object FormFileServer: TFormFileServer
       Caption = '1402'
       Font.Color = 12607488
       Font.Height = -17
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -100,6 +104,7 @@ object FormFileServer: TFormFileServer
       Caption = '双隧道与共享目录'
       Font.Color = 2105376
       Font.Height = -17
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -126,6 +131,7 @@ object FormFileServer: TFormFileServer
         Caption = '主机'
         Font.Color = 9211020
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -138,6 +144,7 @@ object FormFileServer: TFormFileServer
         Height = 32
         Font.Color = 2105376
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -153,6 +160,7 @@ object FormFileServer: TFormFileServer
         Caption = '接收隧道'
         Font.Color = 9211020
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -165,6 +173,7 @@ object FormFileServer: TFormFileServer
         Height = 32
         Font.Color = 2105376
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -180,6 +189,7 @@ object FormFileServer: TFormFileServer
         Caption = '发送隧道'
         Font.Color = 9211020
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -192,6 +202,7 @@ object FormFileServer: TFormFileServer
         Height = 32
         Font.Color = 2105376
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -206,6 +217,7 @@ object FormFileServer: TFormFileServer
         Caption = '启动文件服务'
         Font.Color = 2105376
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -219,6 +231,7 @@ object FormFileServer: TFormFileServer
         Caption = '停止文件服务'
         Font.Color = 2105376
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -243,6 +256,7 @@ object FormFileServer: TFormFileServer
         Caption = '未启动'
         Font.Color = 5921370
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -257,6 +271,7 @@ object FormFileServer: TFormFileServer
         Caption = ''
         Font.Color = 9211020
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -272,6 +287,7 @@ object FormFileServer: TFormFileServer
         Caption = ''
         Font.Color = 9211020
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -309,6 +325,7 @@ object FormFileServer: TFormFileServer
       Caption = '库状态流（协议拒绝原因只出现在这里）'
       Font.Color = 2105376
       Font.Height = -17
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -335,6 +352,7 @@ object FormFileServer: TFormFileServer
         Caption = '等待启动。'
         Font.Color = 9211020
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = []
         ParentFont = False
@@ -350,6 +368,7 @@ object FormFileServer: TFormFileServer
         Color = 16579836
         Font.Color = 2105376
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Consolas'
         Font.Style = []
         ParentFont = False
@@ -390,6 +409,7 @@ object FormFileServer: TFormFileServer
       Caption = '服务日志'
       Font.Color = 2105376
       Font.Height = -17
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -416,6 +436,7 @@ object FormFileServer: TFormFileServer
         Color = 16579836
         Font.Color = 2105376
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Consolas'
         Font.Style = []
         ParentFont = False
@@ -447,6 +468,7 @@ object FormFileServer: TFormFileServer
       Caption = '1402 · 服务端 · 双隧道 + 文件系统'
       Font.Color = 9211020
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = []
       ParentFont = False
@@ -461,6 +483,7 @@ object FormFileServer: TFormFileServer
       Caption = ''
       Font.Color = 9211020
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = []
       ParentFont = False

@@ -11,8 +11,11 @@ program _1427_NatClient;
 uses
   {$IFDEF UNIX}cthreads,{$ENDIF}
   Interfaces, Forms, _1427_NatClientForm;
+{$R *.res}
 
 begin
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := '_1427_NatClient';
   Application.CreateForm(TFormNatClient, FormNatClient);

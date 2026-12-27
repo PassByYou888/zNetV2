@@ -10,6 +10,7 @@ object FormHelloServer: TFormHelloServer
   Constraints.MinHeight = 600
   Constraints.MinWidth = 900
   Font.Height = -16
+  Font.Quality = fqCleartypeNatural
   Font.Name = 'Microsoft YaHei UI'
   Font.Style = []
   Position = poScreenCenter
@@ -36,6 +37,7 @@ object FormHelloServer: TFormHelloServer
       AutoSize = False
       Caption = 'ZNet 命令实验台'
       Font.Height = -24
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -48,6 +50,7 @@ object FormHelloServer: TFormHelloServer
       AutoSize = False
       Caption = '演示 ZNet 六种命令类型 · 服务端'
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       ParentFont = False
     end
@@ -61,6 +64,7 @@ object FormHelloServer: TFormHelloServer
       Alignment = taRightJustify
       Caption = '1400'
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -101,6 +105,7 @@ object FormHelloServer: TFormHelloServer
       AutoSize = False
       Caption = '监听设置'
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -113,6 +118,7 @@ object FormHelloServer: TFormHelloServer
       AutoSize = False
       Caption = '主机'
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       ParentFont = False
     end
@@ -122,6 +128,7 @@ object FormHelloServer: TFormHelloServer
       Top = 58
       Width = 190
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       ParentFont = False
       TabOrder = 1
@@ -135,6 +142,7 @@ object FormHelloServer: TFormHelloServer
       AutoSize = False
       Caption = '端口'
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       ParentFont = False
     end
@@ -144,6 +152,7 @@ object FormHelloServer: TFormHelloServer
       Top = 58
       Width = 90
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       ParentFont = False
       TabOrder = 2
@@ -157,6 +166,7 @@ object FormHelloServer: TFormHelloServer
       Caption = '开始监听'
       Default = True
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       ParentFont = False
       TabOrder = 3
@@ -170,6 +180,7 @@ object FormHelloServer: TFormHelloServer
       Caption = '停止监听'
       Enabled = False
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       ParentFont = False
       TabOrder = 4
@@ -192,6 +203,7 @@ object FormHelloServer: TFormHelloServer
       AutoSize = False
       Caption = '未启动'
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -205,6 +217,7 @@ object FormHelloServer: TFormHelloServer
       AutoSize = False
       Caption = '启动后请打开 1401 客户端连接本端口；六种命令均已注册。'
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       ParentFont = False
     end
@@ -244,6 +257,7 @@ object FormHelloServer: TFormHelloServer
       AutoSize = False
       Caption = '实时计数'
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -267,6 +281,7 @@ object FormHelloServer: TFormHelloServer
         AutoSize = False
         Caption = '在线连接'
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         ParentFont = False
       end
@@ -278,6 +293,7 @@ object FormHelloServer: TFormHelloServer
         AutoSize = False
         Caption = '0'
         Font.Height = -21
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -302,6 +318,7 @@ object FormHelloServer: TFormHelloServer
         AutoSize = False
         Caption = '收到命令'
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         ParentFont = False
       end
@@ -313,6 +330,7 @@ object FormHelloServer: TFormHelloServer
         AutoSize = False
         Caption = '0'
         Font.Height = -21
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -337,6 +355,7 @@ object FormHelloServer: TFormHelloServer
         AutoSize = False
         Caption = '上行字节'
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         ParentFont = False
       end
@@ -348,6 +367,7 @@ object FormHelloServer: TFormHelloServer
         AutoSize = False
         Caption = '0 B'
         Font.Height = -21
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -372,6 +392,7 @@ object FormHelloServer: TFormHelloServer
         AutoSize = False
         Caption = '下行字节'
         Font.Height = -16
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         ParentFont = False
       end
@@ -383,6 +404,7 @@ object FormHelloServer: TFormHelloServer
         AutoSize = False
         Caption = '0 B'
         Font.Height = -21
+        Font.Quality = fqCleartypeNatural
         Font.Name = 'Microsoft YaHei UI'
         Font.Style = [fsBold]
         ParentFont = False
@@ -424,6 +446,7 @@ object FormHelloServer: TFormHelloServer
       AutoSize = False
       Caption = '服务日志'
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -441,6 +464,7 @@ object FormHelloServer: TFormHelloServer
       BorderStyle = bsNone
       Color = 16777215
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Consolas'
       ParentFont = False
       ReadOnly = True
@@ -467,6 +491,7 @@ object FormHelloServer: TFormHelloServer
       AutoSize = False
       Caption = '1400 · 服务端 · ZNet over Synapse'
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       ParentFont = False
     end
@@ -479,6 +504,7 @@ object FormHelloServer: TFormHelloServer
       AutoSize = False
       Alignment = taRightJustify
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Microsoft YaHei UI'
       ParentFont = False
     end

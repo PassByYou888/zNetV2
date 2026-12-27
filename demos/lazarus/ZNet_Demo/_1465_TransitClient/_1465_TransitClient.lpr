@@ -11,8 +11,11 @@ program _1465_TransitClient;
 uses
   {$IFDEF UNIX}cthreads,{$ENDIF}
   SysUtils, Classes, Interfaces, Forms, _1465_TransitClientForm;
+{$R *.res}
 
 begin
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := '_1465_TransitClient';
   { Stream failures happen before any log file exists, so the reason goes to a

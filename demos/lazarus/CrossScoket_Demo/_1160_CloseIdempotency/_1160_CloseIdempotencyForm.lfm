@@ -10,6 +10,7 @@ object FormCloseIdem: TFormCloseIdem
   Font.Charset = DEFAULT_CHARSET
   Font.Color = 2105376
   Font.Height = -16
+  Font.Quality = fqCleartypeNatural
   Font.Name = 'Segoe UI'
   Font.Style = []
   Position = poScreenCenter
@@ -50,6 +51,7 @@ object FormCloseIdem: TFormCloseIdem
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Consolas'
       Font.Style = []
       ParentFont = False
@@ -78,6 +80,7 @@ object FormCloseIdem: TFormCloseIdem
       AutoSize = False
       Caption = 'CrossSocket 1160 - Close idempotency'
       Font.Height = -27
+      Font.Quality = fqCleartypeNatural
       Font.Style = [fsBold]
       ParentFont = False
       Layout = tlCenter
@@ -265,6 +268,7 @@ object FormCloseIdem: TFormCloseIdem
         AutoSize = False
         Caption = '0 / 0'
         Font.Height = -27
+        Font.Quality = fqCleartypeNatural
         Font.Style = [fsBold]
         ParentFont = False
       end
@@ -299,6 +303,7 @@ object FormCloseIdem: TFormCloseIdem
         AutoSize = False
         Caption = '0'
         Font.Height = -27
+        Font.Quality = fqCleartypeNatural
         Font.Style = [fsBold]
         ParentFont = False
       end
@@ -333,6 +338,7 @@ object FormCloseIdem: TFormCloseIdem
         AutoSize = False
         Caption = '-'
         Font.Height = -27
+        Font.Quality = fqCleartypeNatural
         Font.Style = [fsBold]
         ParentFont = False
       end
@@ -367,6 +373,7 @@ object FormCloseIdem: TFormCloseIdem
         AutoSize = False
         Caption = '-'
         Font.Height = -27
+        Font.Quality = fqCleartypeNatural
         Font.Style = [fsBold]
         ParentFont = False
       end
@@ -401,6 +408,7 @@ object FormCloseIdem: TFormCloseIdem
         AutoSize = False
         Caption = '0'
         Font.Height = -27
+        Font.Quality = fqCleartypeNatural
         Font.Style = [fsBold]
         ParentFont = False
       end
@@ -435,6 +443,7 @@ object FormCloseIdem: TFormCloseIdem
         AutoSize = False
         Caption = '0'
         Font.Height = -27
+        Font.Quality = fqCleartypeNatural
         Font.Style = [fsBold]
         ParentFont = False
       end

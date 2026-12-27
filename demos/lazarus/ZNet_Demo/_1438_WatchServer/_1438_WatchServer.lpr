@@ -11,8 +11,11 @@ program _1438_WatchServer;
 uses
   {$IFDEF UNIX}cthreads,{$ENDIF}
   SysUtils, Classes, Interfaces, Forms, _1438_WatchServerForm;
+{$R *.res}
 
 begin
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := '_1438_WatchServer';
   { Stream failures happen before any log file exists, so the reason goes to a

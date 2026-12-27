@@ -11,8 +11,11 @@ program _1423_C4Client;
 uses
   {$IFDEF UNIX}cthreads,{$ENDIF}
   Interfaces, Forms, _1423_C4ClientForm;
+{$R *.res}
 
 begin
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := '_1423_C4Client';
   Application.CreateForm(TFormC4Client, FormC4Client);

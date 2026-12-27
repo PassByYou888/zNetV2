@@ -11,8 +11,11 @@ program _1490_SyncServer;
 uses
   {$IFDEF UNIX}cthreads,{$ENDIF}
   SysUtils, Classes, Interfaces, Forms, _1490_SyncServerForm;
+{$R *.res}
 
 begin
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := '_1490_SyncServer';
   { Stream failures happen before any log file exists, so the reason goes to a

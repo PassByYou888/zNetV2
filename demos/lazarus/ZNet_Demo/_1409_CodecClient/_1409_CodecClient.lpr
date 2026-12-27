@@ -18,8 +18,11 @@ uses
   Interfaces, // pulls in the LCL widgetset for this platform
   Forms,
   _1409_CodecClientForm;
+{$R *.res}
 
 begin
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := 'ZNet 结构化字段编解码台 · 客户端';
   Application.CreateForm(TFormCodecClient, FormCodecClient);

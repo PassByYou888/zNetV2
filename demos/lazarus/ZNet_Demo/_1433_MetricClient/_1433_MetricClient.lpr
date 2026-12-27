@@ -11,8 +11,11 @@ program _1433_MetricClient;
 uses
   {$IFDEF UNIX}cthreads,{$ENDIF}
   SysUtils, Classes, Interfaces, Forms, _1433_MetricClientForm;
+{$R *.res}
 
 begin
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := '_1433_MetricClient';
   { CreateFormBootGuard: a form that fails to stream leaves no trace on a headless
